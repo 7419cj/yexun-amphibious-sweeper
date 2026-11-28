@@ -1,0 +1,135 @@
+{
+  "channels": {
+    "front_near": "STOP_FRONT",
+    "front_missing": "HOLD_RING_front",
+    "front_stale": "HOLD_RING_front",
+    "front_left_near": "STOP_FRONT_LEFT",
+    "front_left_missing": "HOLD_RING_front_left",
+    "front_left_stale": "HOLD_RING_front_left",
+    "left_near": "STOP_LEFT",
+    "left_missing": "HOLD_RING_left",
+    "left_stale": "HOLD_RING_left",
+    "rear_left_near": "STOP_REAR_LEFT",
+    "rear_left_missing": "HOLD_RING_rear_left",
+    "rear_left_stale": "HOLD_RING_rear_left",
+    "rear_near": "STOP_REAR",
+    "rear_missing": "HOLD_RING_rear",
+    "rear_stale": "HOLD_RING_rear",
+    "rear_right_near": "STOP_REAR_RIGHT",
+    "rear_right_missing": "HOLD_RING_rear_right",
+    "rear_right_stale": "HOLD_RING_rear_right",
+    "right_near": "STOP_RIGHT",
+    "right_missing": "HOLD_RING_right",
+    "right_stale": "HOLD_RING_right",
+    "front_right_near": "STOP_FRONT_RIGHT",
+    "front_right_missing": "HOLD_RING_front_right",
+    "front_right_stale": "HOLD_RING_front_right",
+    "up_near": "STOP_UP",
+    "up_missing": "HOLD_RING_up",
+    "up_stale": "HOLD_RING_up",
+    "down_near": "STOP_EDGE",
+    "down_missing": "HOLD_RING_down",
+    "down_stale": "HOLD_RING_down"
+  },
+  "down_drop": "STOP_EDGE",
+  "gap_simulation": {
+    "recover": [
+      [
+        0,
+        "RUN",
+        18.0
+      ],
+      [
+        1875,
+        "WAIT_OPEN",
+        18.0
+      ],
+      [
+        2050,
+        "OPEN",
+        18.0
+      ],
+      [
+        4375,
+        "VERIFY",
+        41.0
+      ],
+      [
+        5300,
+        "WAIT_CLOSE",
+        41.0
+      ],
+      [
+        5475,
+        "CLOSE",
+        41.0
+      ],
+      [
+        7700,
+        "RUN",
+        19.0
+      ]
+    ],
+    "persistent": [
+      [
+        0,
+        "RUN",
+        18.0
+      ],
+      [
+        1875,
+        "WAIT_OPEN",
+        18.0
+      ],
+      [
+        2050,
+        "OPEN",
+        18.0
+      ],
+      [
+        4375,
+        "VERIFY",
+        41.0
+      ],
+      [
+        5400,
+        "FAULT",
+        41.0
+      ]
+    ],
+    "axis": [
+      [
+        0,
+        "RUN",
+        18.0
+      ],
+      [
+        1875,
+        "WAIT_OPEN",
+        18.0
+      ],
+      [
+        2050,
+        "OPEN",
+        18.0
+      ],
+      [
+        6075,
+        "FAULT",
+        18.0
+      ]
+    ],
+    "encoder": [
+      [
+        0,
+        "RUN",
+        18.0
+      ],
+      [
+        1825,
+        "FAULT",
+        18.0
+      ]
+    ]
+  }
+}

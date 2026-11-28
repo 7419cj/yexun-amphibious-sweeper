@@ -1,0 +1,652 @@
+{
+  "flank_louver_-1": {
+    "material": "gr",
+    "group": "shell",
+    "bbox_mm": [
+      -956.0,
+      -1135.503,
+      545.0,
+      333.0,
+      -1132.497,
+      727.0
+    ],
+    "volume_cm3": 147.7868
+  },
+  "lifting_eye_-390_-1": {
+    "material": "st",
+    "group": "frame",
+    "bbox_mm": [
+      -428.004,
+      -736.004,
+      733.996,
+      -351.996,
+      -667.996,
+      891.52
+    ],
+    "volume_cm3": 109.4501
+  },
+  "lifting_eye_550_-1": {
+    "material": "st",
+    "group": "frame",
+    "bbox_mm": [
+      511.996,
+      -736.004,
+      733.996,
+      588.004,
+      -667.996,
+      891.52
+    ],
+    "volume_cm3": 109.4501
+  },
+  "wheel_carrier_-282_-1": {
+    "material": "al",
+    "group": "wheel",
+    "bbox_mm": [
+      -322.024,
+      -491.027,
+      115.0,
+      -241.976,
+      -461.968,
+      195.032
+    ],
+    "volume_cm3": 47.9156
+  },
+  "wheel_outer_race_-282_-1_0": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      -308.015,
+      -489.021,
+      129.0,
+      -255.985,
+      -478.979,
+      181.021
+    ],
+    "volume_cm3": 3.5912
+  },
+  "wheel_inner_race_-282_-1_0": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      -301.512,
+      -489.015,
+      135.5,
+      -262.488,
+      -478.985,
+      174.515
+    ],
+    "volume_cm3": 3.9034
+  },
+  "wheel_outer_race_-282_-1_1": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      -308.015,
+      -475.021,
+      129.0,
+      -255.985,
+      -464.979,
+      181.021
+    ],
+    "volume_cm3": 3.5912
+  },
+  "wheel_inner_race_-282_-1_1": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      -301.512,
+      -475.015,
+      135.5,
+      -262.488,
+      -464.985,
+      174.515
+    ],
+    "volume_cm3": 3.9034
+  },
+  "wheel_mud_lip_-282_-1": {
+    "material": "blk",
+    "group": "wheel",
+    "bbox_mm": [
+      -308.015,
+      -491.021,
+      129.0,
+      -255.985,
+      -489.179,
+      181.021
+    ],
+    "volume_cm3": 2.3386
+  },
+  "wheel_carrier_664_-1": {
+    "material": "al",
+    "group": "wheel",
+    "bbox_mm": [
+      623.976,
+      -491.027,
+      115.0,
+      704.024,
+      -461.968,
+      195.032
+    ],
+    "volume_cm3": 47.9156
+  },
+  "wheel_outer_race_664_-1_0": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      637.985,
+      -489.021,
+      129.0,
+      690.015,
+      -478.979,
+      181.021
+    ],
+    "volume_cm3": 3.5912
+  },
+  "wheel_inner_race_664_-1_0": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      644.488,
+      -489.015,
+      135.5,
+      683.512,
+      -478.985,
+      174.515
+    ],
+    "volume_cm3": 3.9034
+  },
+  "wheel_outer_race_664_-1_1": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      637.985,
+      -475.021,
+      129.0,
+      690.015,
+      -464.979,
+      181.021
+    ],
+    "volume_cm3": 3.5912
+  },
+  "wheel_inner_race_664_-1_1": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      644.488,
+      -475.015,
+      135.5,
+      683.512,
+      -464.985,
+      174.515
+    ],
+    "volume_cm3": 3.9034
+  },
+  "wheel_mud_lip_664_-1": {
+    "material": "blk",
+    "group": "wheel",
+    "bbox_mm": [
+      637.985,
+      -491.021,
+      129.0,
+      690.015,
+      -489.179,
+      181.021
+    ],
+    "volume_cm3": 2.3386
+  },
+  "flank_louver_1": {
+    "material": "gr",
+    "group": "shell",
+    "bbox_mm": [
+      -956.0,
+      1132.497,
+      545.0,
+      333.0,
+      1135.503,
+      727.0
+    ],
+    "volume_cm3": 147.7868
+  },
+  "lifting_eye_-390_1": {
+    "material": "st",
+    "group": "frame",
+    "bbox_mm": [
+      -428.004,
+      667.996,
+      733.996,
+      -351.996,
+      736.004,
+      891.52
+    ],
+    "volume_cm3": 109.4501
+  },
+  "lifting_eye_550_1": {
+    "material": "st",
+    "group": "frame",
+    "bbox_mm": [
+      511.996,
+      667.996,
+      733.996,
+      588.004,
+      736.004,
+      891.52
+    ],
+    "volume_cm3": 109.4501
+  },
+  "wheel_carrier_-282_1": {
+    "material": "al",
+    "group": "wheel",
+    "bbox_mm": [
+      -322.024,
+      461.968,
+      114.968,
+      -241.976,
+      491.027,
+      195.0
+    ],
+    "volume_cm3": 47.9156
+  },
+  "wheel_outer_race_-282_1_0": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      -308.015,
+      478.979,
+      128.979,
+      -255.985,
+      489.021,
+      181.0
+    ],
+    "volume_cm3": 3.5912
+  },
+  "wheel_inner_race_-282_1_0": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      -301.512,
+      478.985,
+      135.485,
+      -262.488,
+      489.015,
+      174.5
+    ],
+    "volume_cm3": 3.9034
+  },
+  "wheel_outer_race_-282_1_1": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      -308.015,
+      464.979,
+      128.979,
+      -255.985,
+      475.021,
+      181.0
+    ],
+    "volume_cm3": 3.5912
+  },
+  "wheel_inner_race_-282_1_1": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      -301.512,
+      464.985,
+      135.485,
+      -262.488,
+      475.015,
+      174.5
+    ],
+    "volume_cm3": 3.9034
+  },
+  "wheel_mud_lip_-282_1": {
+    "material": "blk",
+    "group": "wheel",
+    "bbox_mm": [
+      -308.015,
+      489.179,
+      128.979,
+      -255.985,
+      491.021,
+      181.0
+    ],
+    "volume_cm3": 2.3386
+  },
+  "wheel_carrier_664_1": {
+    "material": "al",
+    "group": "wheel",
+    "bbox_mm": [
+      623.976,
+      461.968,
+      114.968,
+      704.024,
+      491.027,
+      195.0
+    ],
+    "volume_cm3": 47.9156
+  },
+  "wheel_outer_race_664_1_0": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      637.985,
+      478.979,
+      128.979,
+      690.015,
+      489.021,
+      181.0
+    ],
+    "volume_cm3": 3.5912
+  },
+  "wheel_inner_race_664_1_0": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      644.488,
+      478.985,
+      135.485,
+      683.512,
+      489.015,
+      174.5
+    ],
+    "volume_cm3": 3.9034
+  },
+  "wheel_outer_race_664_1_1": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      637.985,
+      464.979,
+      128.979,
+      690.015,
+      475.021,
+      181.0
+    ],
+    "volume_cm3": 3.5912
+  },
+  "wheel_inner_race_664_1_1": {
+    "material": "st",
+    "group": "wheel",
+    "bbox_mm": [
+      644.488,
+      464.985,
+      135.485,
+      683.512,
+      475.015,
+      174.5
+    ],
+    "volume_cm3": 3.9034
+  },
+  "wheel_mud_lip_664_1": {
+    "material": "blk",
+    "group": "wheel",
+    "bbox_mm": [
+      637.985,
+      489.179,
+      128.979,
+      690.015,
+      491.021,
+      181.0
+    ],
+    "volume_cm3": 2.3386
+  },
+  "pdu_coldplate": {
+    "material": "al",
+    "group": "pdu",
+    "bbox_mm": [
+      30.497,
+      414.997,
+      640.497,
+      121.503,
+      497.003,
+      646.503
+    ],
+    "volume_cm3": 44.1399
+  },
+  "station_lock_bracket": {
+    "material": "al",
+    "group": "dock",
+    "bbox_mm": [
+      1903.496,
+      575.992,
+      693.996,
+      2020.504,
+      590.008,
+      826.004
+    ],
+    "volume_cm3": 205.4642
+  },
+  "station_foot_1135_-1": {
+    "material": "gr",
+    "group": "dock",
+    "bbox_mm": [
+      1079.995,
+      -960.005,
+      3.995,
+      1190.005,
+      -849.995,
+      14.005
+    ],
+    "volume_cm3": 116.7781
+  },
+  "station_foot_1135_1": {
+    "material": "gr",
+    "group": "dock",
+    "bbox_mm": [
+      1079.995,
+      849.995,
+      3.995,
+      1190.005,
+      960.005,
+      14.005
+    ],
+    "volume_cm3": 116.7781
+  },
+  "station_foot_2280_-1": {
+    "material": "gr",
+    "group": "dock",
+    "bbox_mm": [
+      2224.995,
+      -960.005,
+      3.995,
+      2335.005,
+      -849.995,
+      14.005
+    ],
+    "volume_cm3": 116.7781
+  },
+  "station_foot_2280_1": {
+    "material": "gr",
+    "group": "dock",
+    "bbox_mm": [
+      2224.995,
+      849.995,
+      3.995,
+      2335.005,
+      960.005,
+      14.005
+    ],
+    "volume_cm3": 116.7781
+  },
+  "station_foot_3390_-1": {
+    "material": "gr",
+    "group": "dock",
+    "bbox_mm": [
+      3334.995,
+      -960.005,
+      3.995,
+      3445.005,
+      -849.995,
+      14.005
+    ],
+    "volume_cm3": 116.7781
+  },
+  "station_foot_3390_1": {
+    "material": "gr",
+    "group": "dock",
+    "bbox_mm": [
+      3334.995,
+      849.995,
+      3.995,
+      3445.005,
+      960.005,
+      14.005
+    ],
+    "volume_cm3": 116.7781
+  },
+  "reserve_block_-1_0_-1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      -992.071,
+      -1079.071,
+      232.429,
+      -404.0,
+      -962.99,
+      787.5
+    ],
+    "volume_cm3": 35266.0025
+  },
+  "reserve_block_1_0_-1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      -992.071,
+      788.929,
+      232.429,
+      -404.0,
+      905.01,
+      787.5
+    ],
+    "volume_cm3": 35266.0025
+  },
+  "reserve_block_-1_0_1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      -992.079,
+      -905.01,
+      232.421,
+      -404.0,
+      -788.921,
+      787.5
+    ],
+    "volume_cm3": 35266.0025
+  },
+  "reserve_block_1_0_1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      -992.079,
+      962.99,
+      232.421,
+      -404.0,
+      1079.079,
+      787.5
+    ],
+    "volume_cm3": 35266.0025
+  },
+  "reserve_block_-1_1_-1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      -376.0,
+      -1079.0,
+      232.5,
+      296.0,
+      -963.0,
+      787.5
+    ],
+    "volume_cm3": 43263.36
+  },
+  "reserve_block_1_1_-1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      -376.0,
+      789.0,
+      232.5,
+      296.0,
+      905.0,
+      787.5
+    ],
+    "volume_cm3": 43263.36
+  },
+  "reserve_block_-1_1_1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      -376.0,
+      -905.0,
+      232.5,
+      296.0,
+      -789.0,
+      787.5
+    ],
+    "volume_cm3": 43263.36
+  },
+  "reserve_block_1_1_1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      -376.0,
+      963.0,
+      232.5,
+      296.0,
+      1079.0,
+      787.5
+    ],
+    "volume_cm3": 43263.36
+  },
+  "reserve_block_-1_2_-1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      324.0,
+      -1079.079,
+      232.421,
+      918.079,
+      -962.99,
+      787.574
+    ],
+    "volume_cm3": 36909.2841
+  },
+  "reserve_block_1_2_-1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      324.0,
+      788.921,
+      232.421,
+      918.079,
+      905.01,
+      787.574
+    ],
+    "volume_cm3": 36909.2841
+  },
+  "reserve_block_-1_2_1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      324.0,
+      -905.01,
+      232.429,
+      918.078,
+      -788.922,
+      787.578
+    ],
+    "volume_cm3": 36909.2841
+  },
+  "reserve_block_1_2_1": {
+    "material": "iv",
+    "group": "reserve",
+    "bbox_mm": [
+      324.0,
+      962.99,
+      232.429,
+      918.078,
+      1079.078,
+      787.578
+    ],
+    "volume_cm3": 36909.2841
+  }
+}

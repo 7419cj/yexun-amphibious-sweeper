@@ -1,0 +1,48 @@
+{
+  "assumptions": "575 kg x 1.5; six lumped forces; projected rigid joints; assumed 4 mm other tubes, F crossarms 5 mm; no dynamic contact; negative reaction invalidates a wheel-only support case.",
+  "nodes": 39,
+  "elements": 42,
+  "cases": [
+    {
+      "case": "four-wheel",
+      "peak_vertical_displacement_mm": 5.122,
+      "max_beam_stress_MPa": 38.07,
+      "critical_member": "crossmember",
+      "assumed_110MPa_ratio": 2.89,
+      "reactions_N": [
+        2644.77,
+        2644.77,
+        1585.79,
+        1585.79
+      ],
+      "all_vertical_supports_compressive": true
+    },
+    {
+      "case": "three-wheel-front-left-clear",
+      "peak_vertical_displacement_mm": 49.21,
+      "max_beam_stress_MPa": 90.32,
+      "critical_member": "crossmember",
+      "assumed_110MPa_ratio": 1.22,
+      "reactions_N": [
+        5289.54,
+        4230.56,
+        -1058.98
+      ],
+      "all_vertical_supports_compressive": false
+    },
+    {
+      "case": "four-eyes-vertical",
+      "peak_vertical_displacement_mm": 12.63,
+      "max_beam_stress_MPa": 63.7,
+      "critical_member": "crossmember",
+      "assumed_110MPa_ratio": 1.73,
+      "reactions_N": [
+        2148.59,
+        2148.59,
+        2081.98,
+        2081.98
+      ],
+      "all_vertical_supports_compressive": true
+    }
+  ]
+}

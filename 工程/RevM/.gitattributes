@@ -1,0 +1,4 @@
+*.step -diff -text
+*.dxf -diff -text
+*.hdr -diff -text
+*.csv text eol=lf

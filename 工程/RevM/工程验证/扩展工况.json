@@ -1,0 +1,224 @@
+{
+  "reserve_total_L": 461.75,
+  "foam_mass_at_30kg_m3": 13.85,
+  "assumed_cg_x_mm": -36.59880590534834,
+  "hydro": [
+    {
+      "case": "intact-centred",
+      "mass_kg": 450,
+      "converged": true,
+      "dimensionless_residual": 1.5909005864700533e-14,
+      "roll_deg": 0.0,
+      "trim_deg": 0.04,
+      "water_z": 566.5,
+      "min_sampled_deck_margin_mm": 243.1
+    },
+    {
+      "case": "intact-centred",
+      "mass_kg": 520,
+      "converged": true,
+      "dimensionless_residual": 1.2159647696721477e-14,
+      "roll_deg": 0.0,
+      "trim_deg": 0.0,
+      "water_z": 621.6,
+      "min_sampled_deck_margin_mm": 188.4
+    },
+    {
+      "case": "intact-centred",
+      "mass_kg": 575,
+      "converged": true,
+      "dimensionless_residual": 3.075783581021376e-15,
+      "roll_deg": 0.0,
+      "trim_deg": -0.35,
+      "water_z": 665.8,
+      "min_sampled_deck_margin_mm": 141.8
+    },
+    {
+      "case": "wet-load-stern-offset",
+      "mass_kg": 520,
+      "converged": true,
+      "dimensionless_residual": 3.6850037977097515e-10,
+      "roll_deg": 1.42,
+      "trim_deg": 5.5,
+      "water_z": 621.9,
+      "min_sampled_deck_margin_mm": 104.9
+    },
+    {
+      "case": "starboard-free-flood-fore",
+      "mass_kg": 520,
+      "converged": false,
+      "dimensionless_residual": 0.12733351246645652,
+      "roll_deg": null,
+      "trim_deg": null,
+      "water_z": null,
+      "min_sampled_deck_margin_mm": null,
+      "failed_iterate_diagnostic": {
+        "roll_deg": 11.98,
+        "trim_deg": -22.05,
+        "water_z": 747.8,
+        "min_sampled_deck_margin_mm": -366.0
+      }
+    },
+    {
+      "case": "starboard-free-flood-fore",
+      "mass_kg": 575,
+      "converged": false,
+      "dimensionless_residual": 0.168225729471599,
+      "roll_deg": null,
+      "trim_deg": null,
+      "water_z": null,
+      "min_sampled_deck_margin_mm": null,
+      "failed_iterate_diagnostic": {
+        "roll_deg": 10.1,
+        "trim_deg": -14.54,
+        "water_z": 786.1,
+        "min_sampled_deck_margin_mm": -294.1
+      }
+    },
+    {
+      "case": "M-with-reserve-fore",
+      "mass_kg": 520,
+      "converged": true,
+      "dimensionless_residual": 1.5213521876760773e-15,
+      "roll_deg": 2.27,
+      "trim_deg": -7.36,
+      "water_z": 649.2,
+      "min_sampled_deck_margin_mm": 61.6
+    },
+    {
+      "case": "M-with-reserve-fore",
+      "mass_kg": 575,
+      "converged": false,
+      "dimensionless_residual": 0.007951936319176007,
+      "roll_deg": null,
+      "trim_deg": null,
+      "water_z": null,
+      "min_sampled_deck_margin_mm": null,
+      "failed_iterate_diagnostic": {
+        "roll_deg": 3.63,
+        "trim_deg": -13.54,
+        "water_z": 710.3,
+        "min_sampled_deck_margin_mm": -81.5
+      }
+    },
+    {
+      "case": "starboard-free-flood-mid",
+      "mass_kg": 520,
+      "converged": false,
+      "dimensionless_residual": 0.09647388031225228,
+      "roll_deg": null,
+      "trim_deg": null,
+      "water_z": null,
+      "min_sampled_deck_margin_mm": null,
+      "failed_iterate_diagnostic": {
+        "roll_deg": 6.48,
+        "trim_deg": -0.11,
+        "water_z": 713.4,
+        "min_sampled_deck_margin_mm": -30.3
+      }
+    },
+    {
+      "case": "starboard-free-flood-mid",
+      "mass_kg": 575,
+      "converged": false,
+      "dimensionless_residual": 0.15905711184833254,
+      "roll_deg": null,
+      "trim_deg": null,
+      "water_z": null,
+      "min_sampled_deck_margin_mm": null,
+      "failed_iterate_diagnostic": {
+        "roll_deg": 5.12,
+        "trim_deg": -0.55,
+        "water_z": 741.9,
+        "min_sampled_deck_margin_mm": -34.5
+      }
+    },
+    {
+      "case": "M-with-reserve-mid",
+      "mass_kg": 520,
+      "converged": true,
+      "dimensionless_residual": 2.9448725240016433e-15,
+      "roll_deg": 2.21,
+      "trim_deg": -0.35,
+      "water_z": 653.1,
+      "min_sampled_deck_margin_mm": 112.6
+    },
+    {
+      "case": "M-with-reserve-mid",
+      "mass_kg": 575,
+      "converged": true,
+      "dimensionless_residual": 5.165107614844988e-11,
+      "roll_deg": 2.55,
+      "trim_deg": -1.18,
+      "water_z": 702.0,
+      "min_sampled_deck_margin_mm": 51.3
+    },
+    {
+      "case": "starboard-free-flood-aft",
+      "mass_kg": 520,
+      "converged": false,
+      "dimensionless_residual": 0.11347744180200177,
+      "roll_deg": null,
+      "trim_deg": null,
+      "water_z": null,
+      "min_sampled_deck_margin_mm": null,
+      "failed_iterate_diagnostic": {
+        "roll_deg": 13.85,
+        "trim_deg": 22.63,
+        "water_z": 784.0,
+        "min_sampled_deck_margin_mm": -506.7
+      }
+    },
+    {
+      "case": "starboard-free-flood-aft",
+      "mass_kg": 575,
+      "converged": false,
+      "dimensionless_residual": 0.16256646695392912,
+      "roll_deg": null,
+      "trim_deg": null,
+      "water_z": null,
+      "min_sampled_deck_margin_mm": null,
+      "failed_iterate_diagnostic": {
+        "roll_deg": 10.61,
+        "trim_deg": 16.23,
+        "water_z": 796.0,
+        "min_sampled_deck_margin_mm": -374.8
+      }
+    },
+    {
+      "case": "M-with-reserve-aft",
+      "mass_kg": 520,
+      "converged": true,
+      "dimensionless_residual": 7.359643293944186e-10,
+      "roll_deg": 2.18,
+      "trim_deg": 5.75,
+      "water_z": 653.2,
+      "min_sampled_deck_margin_mm": 56.5
+    },
+    {
+      "case": "M-with-reserve-aft",
+      "mass_kg": 575,
+      "converged": true,
+      "dimensionless_residual": 3.604649392116937e-14,
+      "roll_deg": 2.95,
+      "trim_deg": 7.82,
+      "water_z": 705.2,
+      "min_sampled_deck_margin_mm": -33.3
+    }
+  ],
+  "budgets": {
+    "traction_at_6deg": {
+      "demand_N": 842.1,
+      "available_N": 1402.5,
+      "minimum_mu": 0.15,
+      "wheel_torque_equal_load_Nm": 32.63
+    },
+    "tilt_gravity_Nm": 366.89,
+    "tilt_hold_screen_Nm": 660.41,
+    "precharge_i_peak_A": 0.546,
+    "precharge_tau_s": 0.47,
+    "precharge_t90_s": 1.082,
+    "precharge_energy_J": 7.006,
+    "max_plate_to_air_K_W": 0.857
+  }
+}
