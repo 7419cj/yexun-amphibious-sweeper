@@ -1,0 +1,151 @@
+{
+  "papers": [
+    {
+      "id": "P01",
+      "doi": "10.1016/j.wasman.2009.09.036",
+      "title": "Effectiveness of gutter brushes in removing street sweeping waste",
+      "authors": "Libardo V. Vanegas Useche, Magd M. Abdel Wahab, Graham A. Parker",
+      "journal": "Waste Management",
+      "year": "2010",
+      "volume": "30",
+      "pages": "174-184",
+      "note": "在台架上改变盘刷工况，比较湿薄杂物等不同物料的清除表现。可借用物料分组与受控比较方法；本机滚刷与导流板几何不同。"
+    },
+    {
+      "id": "P02",
+      "doi": "10.1016/j.wasman.2010.12.014",
+      "title": "Experimental determination of optimum gutter brush parameters and road sweeping criteria for different types of waste",
+      "authors": "Magd M. Abdel-Wahab, Chong Wang, Libardo V. Vanegas-Useche et al.",
+      "journal": "Waste Management",
+      "year": "2011",
+      "volume": "31",
+      "pages": "1109-1120",
+      "note": "比较刷速、刷毛压入量、路面和物料对清扫的影响。叶巡应分别记录刷毛接地状态与进料喉口，避免把两个长度混成同一变量。"
+    },
+    {
+      "id": "P03",
+      "doi": "10.1038/35086574",
+      "title": "Crossflow filtration in suspension-feeding fishes",
+      "authors": "S. Laurie Sanderson, Angela Y. Cheer, Jennifer S. Goodrich et al.",
+      "journal": "Nature",
+      "year": "2001",
+      "volume": "412",
+      "pages": "439-441",
+      "note": "以流场计算和活体内窥观察研究鱼类鳃耙的横流分离。叶巡尾堰加筛箱借鉴其固液分流思路，实际沿筛流速和穿筛流量仍需测量。"
+    },
+    {
+      "id": "P04",
+      "doi": "10.1038/ncomms11092",
+      "title": "Fish mouths as engineering structures for vortical cross-step filtration",
+      "authors": "S. Laurie Sanderson, Erin Roberts, Jillian Lineburg et al.",
+      "journal": "Nature Communications",
+      "year": "2016",
+      "volume": "7",
+      "pages": "11092",
+      "note": "台阶、横流与多孔表面组合可形成持续涡流。叶巡尚无对应流场证据；用该研究界定“仿鳃”一词可以支持到哪一步。"
+    },
+    {
+      "id": "P05",
+      "doi": "10.3390/jmse10111620",
+      "title": "SMURF: A Fully Autonomous Water Surface Cleaning Robot with A Novel Coverage Path Planning Method",
+      "authors": "Jiannan Zhu, Yixin Yang, Yuwei Cheng",
+      "journal": "Journal of Marine Science and Engineering",
+      "year": "2022",
+      "volume": "10",
+      "pages": "1620",
+      "note": "将浮面垃圾收集与覆盖航线规划合并研究。可比较作业路线和漏扫区域，需分别报告航迹覆盖及实际捕获的物料。"
+    },
+    {
+      "id": "P06",
+      "doi": "10.1023/A:1008958800904",
+      "title": "Coverage of Known Spaces: The Boustrophedon Cellular Decomposition",
+      "authors": "Howie Choset",
+      "journal": "Autonomous Robots",
+      "year": "2000",
+      "volume": "9",
+      "pages": "247–253",
+      "note": "在已知自由空间中，通过分解单元并往返扫掠完成几何覆盖。叶巡可借用覆盖率定义；自己的控制器与转弯半径应独立评估。"
+    },
+    {
+      "id": "P07",
+      "doi": "10.1016/j.robot.2018.02.017",
+      "title": "Stereo obstacle detection for unmanned surface vehicles by IMU-assisted semantic segmentation",
+      "authors": "Borja Bovcon, Rok Mandeljc, Janez Perš et al.",
+      "journal": "Robotics and Autonomous Systems",
+      "year": "2018",
+      "volume": "104",
+      "pages": "1–13",
+      "note": "用双目验证、语义分割和惯性姿态处理水上障碍。反光、波动和低纹理会限制双目；其研究为水面降级设计提供依据。"
+    },
+    {
+      "id": "P08",
+      "doi": "10.1109/TITS.2021.3124192",
+      "title": "MODS—A USV-Oriented Object Detection and Obstacle Segmentation Benchmark",
+      "authors": "Borja Bovcon, Jon Muhovic, Dusko Vranac et al.",
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "year": "2022",
+      "volume": "23",
+      "pages": "13403-13418",
+      "note": "给出面向无人水面船的障碍检测与分割基准。叶巡可分别标注水线、危险区障碍与误报；落叶识别需另建真值集。"
+    },
+    {
+      "id": "P09",
+      "doi": "10.19693/j.issn.1673-3185.03407",
+      "title": "Design of unmanned surface vehicle docking system based on multi-source observation",
+      "authors": "Dian Kong, Shaolong Yang, Lichun Yang et al.",
+      "journal": "Chinese Journal of Ship Research",
+      "year": "2024",
+      "volume": "19",
+      "pages": "214–222",
+      "note": "研究多源观测下无人艇的进站导引并作试验。可借用对进站与末端对位分段评价的方法；两项目站体和锁紧方式不同。"
+    },
+    {
+      "id": "P10",
+      "doi": "10.1177/09596518231198186",
+      "title": "Experimental study on autonomous docking and hook-locking control for unmanned surface vehicle platforms",
+      "authors": "Nailong Wu, Tianming Gao, Meng Wang et al.",
+      "journal": "Proceedings of the Institution of Mechanical Engineers, Part I: Journal of Systems and Control Engineering",
+      "year": "2024",
+      "volume": "238",
+      "pages": "448-464",
+      "note": "研究自主靠泊与挂钩锁紧，强调连接状态反馈。叶巡应分别记录驻车到位、箱钩确认和动作许可，独立验证失电保持。"
+    }
+  ],
+  "standards": [
+    {
+      "id": "S01",
+      "code": "ISO 12217-3:2022",
+      "title": "Small craft — Stability and buoyancy assessment and categorization — Part 3: Boats of hull length less than 6 m",
+      "url": "https://www.iso.org/standard/79074.html",
+      "note": "参考完整短艇静稳性、浮力的评估范围。叶巡为两栖作业装备，适用性须单独判定，受损舱、偏载作业及岸站卸料另核。"
+    },
+    {
+      "id": "S02",
+      "code": "IEC 60529:1989+AMD1:1999+AMD2:2013",
+      "title": "Degrees of protection provided by enclosures (IP Code)",
+      "url": "https://webstore.iec.ch/en/publication/2452",
+      "note": "IP 分级对应规定状态的电气外壳。须记录格兰、线束、呼吸阀、浸没条件与检验结果。整车浮稳和轮端动密封另测。"
+    },
+    {
+      "id": "S03",
+      "code": "IEC 60204-1:2016+AMD1:2021",
+      "title": "Safety of machinery — Electrical equipment of machines — Part 1: General requirements",
+      "url": "https://webstore.iec.ch/en/publication/71256",
+      "note": "用来组织供电保护、控制回路和电气核查。48 V 是项目母线等级；岸站和车载各接口的适用范围及故障行为须逐项评审。"
+    },
+    {
+      "id": "S04",
+      "code": "ISO 13850:2015",
+      "title": "Safety of machinery — Emergency stop function — Principles for design",
+      "url": "https://www.iso.org/standard/59970.html",
+      "note": "用作硬线急停设计参照。台架要记录按下、撤销危险运动、人工复位与再次起动的独立过程；仿真日志只覆盖状态转换。"
+    },
+    {
+      "id": "S05",
+      "code": "ISO 14119:2024",
+      "title": "Safety of machinery — Interlocking devices associated with guards — Principles for design and selection",
+      "url": "https://www.iso.org/standard/75942.html",
+      "note": "岸站活动围护和联锁装置的选型参照。需验证开门、锁位反馈失效及防绕过操作；机械防坠与承载能力另有验证。"
+    }
+  ]
+}
