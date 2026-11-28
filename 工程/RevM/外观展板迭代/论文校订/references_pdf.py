@@ -27,7 +27,7 @@ def article(p):
         url = 'https://doi.org/' + p['doi']
     else:
         name, desc, url = p['code'], p['title'], p['url']
-    return (f'<article><h2><i>{tag}</i>{escape(name)}</h2><small>{escape(desc)}</small>'
+    return (f'<article><h2><i>{tag}</i>　{escape(name)}</h2><small>{escape(desc)}</small>'
             f'<p>{escape(p["note"])}</p><a href="{escape(url)}">{escape(url)}</a></article>')
 sections = [
     ('清扫、分流与水面作业', '图 1 · 论文提供机理与对照方法，样机设计值来自项目记录。',sources['papers'][:5]),
@@ -39,11 +39,16 @@ for i, (title, caption, items) in enumerate(sections, 1):
     page = book.new_page(width=595.28, height=841.89)
     header = (f'<div style="color:#9c4d29">YEXUN / RESEARCH NOTES　{i} / 3</div>'
               f'<h1>{title}</h1><p>{caption}</p>')
-    area = fitz.Rect(46, 38, 549, 802)
-    body = header + ''.join(map(article, items))
-    space, scale = page.insert_htmlbox(area, body, css=css)
-    if space < 0 or scale < .88:
-        raise ValueError(f'Page {i} overflow ({scale})')
+    page.insert_htmlbox(fitz.Rect(44, 30, 553, 136), header, css=css)
+    for j, item in enumerate(items):
+        top = 140 + j * 130
+        page.draw_line((45, top-4), (550, top-4), color=(.78,.74,.64), width=.7)
+        text = article(item).replace('<article>', '<div>').replace('</article>','</div>')
+        text = text.replace('</h2><small>', '</h2><div><small>').replace('</small><p>','</small></div><p>')
+        area = fitz.Rect(45, top, 550, top+119)
+        space, scale = page.insert_htmlbox(area, text, css=css)
+        if space < 0 or scale < .85:
+            raise ValueError(f'Entry overflow: {item["id"]}')
 book.subset_fonts()
 book.set_metadata({'title':'叶巡｜十篇研究与五项工程标准'})
 book.save(root/'研究依据.pdf', garbage=4, deflate=True)
