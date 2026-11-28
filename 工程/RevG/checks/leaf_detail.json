@@ -1,0 +1,12 @@
+{
+  "photo": "single_leaf",
+  "ref_xyxy_norm": [
+    0.312,
+    0.248,
+    0.743,
+    0.841
+  ],
+  "candidate_count": 3,
+  "best_box_iou": 0.938,
+  "gray_control_count": 0
+}

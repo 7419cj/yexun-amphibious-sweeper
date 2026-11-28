@@ -1,0 +1,45 @@
+{
+  "force_N": 1912.9499999999998,
+  "elastic_E_MPa": 69000.0,
+  "poisson": 0.33,
+  "beam_tip_mm": 0.7395431665574712,
+  "beam_root_MPa": 35.43507630355231,
+  "meshes": [
+    {
+      "nx": 16,
+      "through_wall": 1,
+      "elements": 480,
+      "nodes": 1020,
+      "end_mean_uz_mm": 0.76717,
+      "max_center_vm_MPa": 28.75,
+      "section_x_mm": 30.19,
+      "section_center_vm_MPa": 28.75,
+      "reaction_z_N": -1912.95,
+      "reaction_y_moment_Nmm": 615969.9
+    },
+    {
+      "nx": 32,
+      "through_wall": 2,
+      "elements": 2560,
+      "nodes": 3960,
+      "end_mean_uz_mm": 0.80243,
+      "max_center_vm_MPa": 34.488,
+      "section_x_mm": 35.22,
+      "section_center_vm_MPa": 29.78,
+      "reaction_z_N": -1912.95,
+      "reaction_y_moment_Nmm": 615969.9
+    },
+    {
+      "nx": 52,
+      "through_wall": 2,
+      "elements": 5408,
+      "nodes": 8268,
+      "end_mean_uz_mm": 0.81402,
+      "max_center_vm_MPa": 37.77,
+      "section_x_mm": 34.06,
+      "section_center_vm_MPa": 30.036,
+      "reaction_z_N": -1912.95,
+      "reaction_y_moment_Nmm": 615969.9
+    }
+  ]
+}

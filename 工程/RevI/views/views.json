@@ -1,0 +1,401 @@
+{
+  "front3q": {
+    "camera": "视图 / front3q",
+    "eye_m": [
+      -3.3999998569488525,
+      -4.5,
+      3.259999990463257
+    ],
+    "euler_rad": [
+      1.1201578378677368,
+      -4.4137017596312944e-08,
+      -0.6327489614486694
+    ],
+    "ortho_width_m": 3.630000114440918,
+    "frame": 1,
+    "raster": [
+      1280,
+      840
+    ],
+    "anchors": {},
+    "unintended_transform_changes": []
+  },
+  "rear3q": {
+    "camera": "视图 / rear3q",
+    "eye_m": [
+      3.4000000953674316,
+      4.300000190734863,
+      3.1599998474121094
+    ],
+    "euler_rad": [
+      1.1323003768920898,
+      7.662455203671925e-08,
+      2.4584014415740967
+    ],
+    "ortho_width_m": 3.630000114440918,
+    "frame": 1,
+    "raster": [
+      790,
+      515
+    ],
+    "anchors": {},
+    "unintended_transform_changes": []
+  },
+  "side": {
+    "camera": "视图 / side",
+    "eye_m": [
+      -0.10000000149011612,
+      -6.0,
+      0.6200000047683716
+    ],
+    "euler_rad": [
+      1.5707964897155762,
+      -0.0,
+      0.0
+    ],
+    "ortho_width_m": 2.700000047683716,
+    "frame": 1,
+    "raster": [
+      760,
+      500
+    ],
+    "anchors": {},
+    "unintended_transform_changes": []
+  },
+  "front": {
+    "camera": "视图 / front",
+    "eye_m": [
+      -6.099999904632568,
+      0.0,
+      0.6200000047683716
+    ],
+    "euler_rad": [
+      1.5707963705062866,
+      -0.0,
+      -1.5707963705062866
+    ],
+    "ortho_width_m": 2.700000047683716,
+    "frame": 1,
+    "raster": [
+      760,
+      500
+    ],
+    "anchors": {},
+    "unintended_transform_changes": []
+  },
+  "plan": {
+    "camera": "视图 / plan",
+    "eye_m": [
+      -0.10000000149011612,
+      0.0,
+      6.619999885559082
+    ],
+    "euler_rad": [
+      0.0,
+      0.0,
+      1.5707963705062866
+    ],
+    "ortho_width_m": 2.700000047683716,
+    "frame": 1,
+    "raster": [
+      760,
+      760
+    ],
+    "anchors": {},
+    "unintended_transform_changes": []
+  },
+  "frame": {
+    "camera": "视图 / frame",
+    "eye_m": [
+      -2.8399999141693115,
+      4.5,
+      3.9499998092651367
+    ],
+    "euler_rad": [
+      0.9741360545158386,
+      1.3827334832683391e-08,
+      -2.584993362426758
+    ],
+    "ortho_width_m": 2.759999990463257,
+    "frame": 1,
+    "raster": [
+      1190,
+      785
+    ],
+    "anchors": {
+      "battery_48V": [
+        648.08,
+        466.7
+      ],
+      "rail_1": [
+        621.15,
+        491.38
+      ],
+      "rail_0": [
+        772.39,
+        354.8
+      ],
+      "crossmember_1": [
+        565.71,
+        389.75
+      ],
+      "float_crossarm_1_550": [
+        242.12,
+        312.21
+      ],
+      "power_housing": [
+        484.41,
+        363.61
+      ],
+      "rubber_tire_0_1": [
+        559.45,
+        605.12
+      ],
+      "slewing_bearing_1_1": [
+        213.13,
+        408.79
+      ]
+    },
+    "unintended_transform_changes": []
+  },
+  "electric": {
+    "camera": "视图 / electric",
+    "eye_m": [
+      -0.02500000037252903,
+      0.04300001263618469,
+      2.36299991607666
+    ],
+    "euler_rad": [
+      0.24220843613147736,
+      -0.0,
+      0.0
+    ],
+    "ortho_width_m": 0.4399999976158142,
+    "frame": 1,
+    "raster": [
+      900,
+      520
+    ],
+    "anchors": {
+      "power_gland_-146": [
+        202.5,
+        261.68
+      ],
+      "power_gland_-114": [
+        267.96,
+        261.68
+      ],
+      "power_housing": [
+        447.95,
+        245.28
+      ],
+      "power_mounting_plate": [
+        447.95,
+        272.26
+      ],
+      "power_contactor_envelope": [
+        384.55,
+        258.77
+      ],
+      "power_stud_-76": [
+        345.68,
+        244.3
+      ],
+      "power_stud_-38": [
+        423.41,
+        244.3
+      ],
+      "power_fuse_envelope": [
+        519.55,
+        263.19
+      ],
+      "power_driver_envelope": [
+        650.45,
+        279.07
+      ],
+      "power_driver_fin_54": [
+        611.59,
+        269.26
+      ],
+      "power_driver_fin_60": [
+        623.86,
+        269.26
+      ],
+      "power_driver_fin_66": [
+        636.14,
+        269.26
+      ],
+      "power_driver_fin_72": [
+        648.41,
+        269.26
+      ],
+      "power_driver_fin_78": [
+        660.68,
+        269.26
+      ],
+      "power_driver_fin_84": [
+        672.95,
+        269.26
+      ],
+      "power_driver_fin_90": [
+        685.23,
+        269.26
+      ],
+      "power_current_sensor": [
+        270.0,
+        310.85
+      ],
+      "power_terminal_strip": [
+        595.23,
+        182.22
+      ],
+      "power_terminal_head_20": [
+        542.05,
+        178.05
+      ],
+      "power_terminal_head_33": [
+        568.64,
+        178.05
+      ],
+      "power_terminal_head_46": [
+        595.23,
+        178.05
+      ],
+      "power_terminal_head_59": [
+        621.82,
+        178.05
+      ],
+      "power_terminal_head_72": [
+        648.41,
+        178.05
+      ]
+    },
+    "unintended_transform_changes": []
+  },
+  "station": {
+    "camera": "视图 / station",
+    "eye_m": [
+      -0.7100000381469727,
+      -4.599999904632568,
+      3.7200000286102295
+    ],
+    "euler_rad": [
+      1.0346338748931885,
+      -1.947572947358367e-08,
+      -0.5467888712882996
+    ],
+    "ortho_width_m": 3.369999885559082,
+    "frame": 1,
+    "raster": [
+      950,
+      595
+    ],
+    "anchors": {
+      "Dock.inductive_transmitter": [
+        302.62,
+        393.13
+      ],
+      "Dock.receiving_skip": [
+        619.48,
+        339.33
+      ],
+      "Dock.charger_and_station_controls": [
+        226.87,
+        258.87
+      ],
+      "Dock.tilt_worm_gear_brake": [
+        534.76,
+        312.34
+      ],
+      "Dock.alignment_socket-1": [
+        281.22,
+        439.39
+      ]
+    },
+    "unintended_transform_changes": []
+  },
+  "docked": {
+    "camera": "视图 / docked",
+    "eye_m": [
+      -2.3500001430511475,
+      6.800000190734863,
+      3.7100000381469727
+    ],
+    "euler_rad": [
+      1.1836236715316772,
+      8.442760446314423e-08,
+      -2.677945137023926
+    ],
+    "ortho_width_m": 5.650000095367432,
+    "frame": 1,
+    "raster": [
+      1470,
+      725
+    ],
+    "anchors": {},
+    "unintended_transform_changes": []
+  },
+  "lock": {
+    "camera": "视图 / cycle",
+    "eye_m": [
+      1.5199999809265137,
+      -7.0,
+      2.8899998664855957
+    ],
+    "euler_rad": [
+      1.2598838806152344,
+      1.2142831185002478e-09,
+      0.024280941113829613
+    ],
+    "ortho_width_m": 5.75,
+    "frame": 1,
+    "raster": [
+      950,
+      435
+    ],
+    "anchors": {},
+    "unintended_transform_changes": []
+  },
+  "withdraw": {
+    "camera": "视图 / cycle",
+    "eye_m": [
+      1.5199999809265137,
+      -7.0,
+      2.8899998664855957
+    ],
+    "euler_rad": [
+      1.2598838806152344,
+      1.2142831185002478e-09,
+      0.024280941113829613
+    ],
+    "ortho_width_m": 5.75,
+    "frame": 36,
+    "raster": [
+      950,
+      435
+    ],
+    "anchors": {},
+    "unintended_transform_changes": []
+  },
+  "tip": {
+    "camera": "视图 / cycle",
+    "eye_m": [
+      1.5199999809265137,
+      -7.0,
+      2.8899998664855957
+    ],
+    "euler_rad": [
+      1.2598838806152344,
+      1.2142831185002478e-09,
+      0.024280941113829613
+    ],
+    "ortho_width_m": 5.75,
+    "frame": 82,
+    "raster": [
+      950,
+      435
+    ],
+    "anchors": {},
+    "unintended_transform_changes": []
+  }
+}

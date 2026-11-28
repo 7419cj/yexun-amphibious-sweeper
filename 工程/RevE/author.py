@@ -1,0 +1,20 @@
+from pathlib import Path
+p=Path(__file__).parent;old=p.parent/'RevD/release';r=p/'production'
+s=(old/'boards.py').read_text().replace("dst=p.parent.parent/'shared/downloads'","dst=p.parents[1]/'shared/downloads'").replace('修订 D','修订 E').replace('Yexun_RevD_A3.pdf','Yexun_RevE_A3.pdf')
+s=s.replace("im=Image.open(p/(n+'.png'))","""file=p/(n+'.png')
+ if not file.exists():file=Path('/workspace/RevD/release')/(n+'.png')
+ im=Image.open(file)""")
+s=s.replace("'浮舱为什么要分成三格？'","'浮舱怎样接到车架？'").replace("photo('float',585,994,510,181,True)","photo('frame',584,990,502,184,True)").replace('左舱剖视  /  上半舱壳在此视图中剖去','左侧承力骨架  /  移去肩罩与浮舱外壁').replace("['两道横隔板将单侧浮舱分成三格。浮力经舱壁加强板、','矩形横臂和立柱传到车架。侧向超声波移至舱外侧。','检修口有独立盖板、橡胶垫圈和六颗内六角螺钉。']","['前接点对准舱内隔板；后接点由开口框支承。','两站相隔 940 mm，之间用纵梁相连。横臂下焊接成对','渐变腹板，把载荷传至立柱；外侧肩罩可单独拆下。']")
+s=s.replace("'横臂能承受多大变形？'","'连接刚度与偏载浮稳'");a=s.index("photo('fea'");b=s.index("foot('2 / 2')",a)
+s=s[:a]+"""photo('joint',27,1151,238,189,True)
+tx(279,1187,'0.812 → 0.110 mm',31,green,700)
+tx(280,1223,'同一端载下的竖向位移',18,dark,600)
+lines(279,1261,['旧直臂与双腹板横臂用同一方法复算。','理想固接，单臂端面均布载荷 1.913 kN。'],15,24)
+tx(39,1380,'连接节点  /  加强板、双腹板、立柱',15,dim)
+lines(39,1424,['横臂本体的变形已做有限元比较。焊趾疲劳、','立柱与车架的实际柔度仍需加载试验。'],16,27)
+line(617,1145,617,1496)
+tx(647,1189,'0.84°',48,green,700)
+tx(649,1226,'湿叶偏向一侧时的静水横倾估算',18,dark,600)
+lines(649,1267,['总质量 520 kg，含 70 kg 湿载，向一侧偏移','350 mm；假设整车重心距路面 680 mm。','低侧舱顶距水面约 293 mm。浮舱外形和间距','沿用上版，实际重心及水面扰动需实测。'],16,26)
+"""+s[b:]
+(r/'boards.py').write_text(s)

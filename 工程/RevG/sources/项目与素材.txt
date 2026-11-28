@@ -1,0 +1,57 @@
+叶巡 G | 可核查来源与采用方式
+
+AprilRobotics/apriltag 与 apriltag-imgs：视觉路标的族、编号与使用方式。本软件用 OpenCV 的 DICT_APRILTAG_36h11 解码并生成 7 号码，没有编译上游 C 检测器。7 是岸站停止请求；号码不能直接解除驻车或接通充电。
+https://github.com/AprilRobotics/apriltag
+https://github.com/AprilRobotics/apriltag-imgs
+https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html
+
+NVlabs/SegFormer：ADE20K 的道路、人行道、小径、土路和人车类别；分类表来自模型 config.json。这里在 CPU 上通过 ONNX Runtime 调用 Xenova 量化转换的 NVIDIA B0 权重。土地/草地没有默认列入道路。落叶不在 ADE20K 明细类别中，暖色叶片的独立轮廓方法见 perception.py。ONNX 文件保持原样，适用 NVIDIA 非商业许可证，见同目录完整条款与模型卡。
+https://github.com/NVlabs/SegFormer
+https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512
+https://huggingface.co/Xenova/segformer-b0-finetuned-ade-512-512/tree/d3e5499fa8701ff0453ca940a8dfeae39b2f1504
+path.onnx SHA256 9a98d6daf3d926869ab8cc4c2ed7374a2bc23b889bb7ca3b0915d15e3c4756bb
+
+Luxonis/depthai-python：应用实际调用 v2.30.0.0 的双目、RGB、对齐与同步 API。SDK 3 的节点 API 不同。NG9097 标准视角版 OAK-D Pro PoE 的厂家 STEP 装进 G 总装；上一版选型表仅列举过广角版。制造/连接核对请按标准版订货。
+https://github.com/luxonis/depthai-python
+https://github.com/luxonis/depthai-hardware/tree/master/NG9097_OAK-D-Pro-PoE/3D_Models
+https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-D-Pro-POE/NG9097Pro_enclosure.stp
+https://docs.luxonis.com/hardware/products/OAK-D%20Pro%20PoE
+
+ros-navigation/navigation2：学习代价地图、碰撞余量与全局规划/局部控制的分工。交付的 planning/coverage.py 是独立的教学 A* 演算，地图事先给定，未运行 ROS 2/Nav2 或对实车定位。自然道路的像素中心线没有米制定位意义。
+https://github.com/ros-navigation/navigation2
+https://docs.nav2.org/configuration/packages/configuring-smac-planner.html
+
+台架器件：DFRobot SEN0311，Raspberry Pi Pico，Pololu 713/992，TP-Link TL-POE150S，FTDI 3V3逻辑电缆。
+https://wiki.dfrobot.com/sen0311/docs/21651
+https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+https://www.pololu.com/product/713
+https://www.pololu.com/product/992
+https://www.tp-link.com/en/business-networking/accessory/tl-poe150s/
+https://ftdichip.com/products/ttl-232r-3v3/
+
+真实照片均用于软件回放，没有到校园采集，没有拍摄真实样机。下列网页列作者和原许可。
+avenue.jpg / Autumn path：Wikimedia Commons，CC0
+https://commons.wikimedia.org/wiki/File:Autumn_path.jpg
+forest.jpg / Autumn Forest Pathway with Fallen Leaves：Wikimedia Commons，CC0
+https://commons.wikimedia.org/wiki/File:Autumn_Forest_Pathway_with_Fallen_Leaves.jpg
+park.jpg / Fall in the Park：Curtis MacNewton，CC0
+https://commons.wikimedia.org/wiki/File:Fall_in_the_Park_(Unsplash).jpg
+person.jpg / Pedestrians crossing the street in Barcelona DSF0993：Levi Meir Clancy，CC0。缩放，叠绘模型预测框。
+https://commons.wikimedia.org/wiki/File:Pedestrians_crossing_the_street_in_Barcelona_DSF0993.jpg
+single_leaf.jpg / Red leaf on the asphalt path：AmyBautz，CC BY-SA 3.0。缩放后的带轮廓图 checks/leaf_detail.jpg 和海报中的该幅图沿用 CC BY-SA 3.0。原图与处理结果都在包内。
+https://commons.wikimedia.org/wiki/File:Red_leaf_on_the_asphalt_path.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+双目基准：Middlebury 2014 真实 Motorcycle-perfect 左右照片、相机标定与结构光参考视差。Daniel Scharstein 等，High-Resolution Stereo Datasets with Subpixel-Accurate Ground Truth，GCPR 2014。海报的彩色深度由 OpenCV StereoSGBM 双向匹配计算。只有在计算误差时才读取 disp0.pfm。此项是公开样本回放，OAK 实物未接入。
+https://vision.middlebury.edu/stereo/data/scenes2014/
+https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/
+https://www.cs.middlebury.edu/~schar/papers/datasets-gcpr2014.pdf
+
+十向测距和间隙执行的供应商资料
+https://learn.adafruit.com/adafruit-vl53l1x/python-circuitpython
+https://github.com/adafruit/Adafruit_CircuitPython_VL53L1X
+https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout
+https://learn.adafruit.com/circuitpython-on-any-computer-with-ft232h
+https://www.actuonix.com/l12-30-100-6-p
+https://www.actuonix.com/assets/images/datasheets/ActuonixL12Datasheet.pdf
+https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout

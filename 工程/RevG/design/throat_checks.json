@@ -1,0 +1,20 @@
+[
+  {
+    "target_mm": 18,
+    "swept_brush_clearance_mm": 18.0,
+    "pin_pitch_mm": 108,
+    "overlap": []
+  },
+  {
+    "target_mm": 30,
+    "swept_brush_clearance_mm": 30.0,
+    "pin_pitch_mm": 96,
+    "overlap": []
+  },
+  {
+    "target_mm": 42,
+    "swept_brush_clearance_mm": 42.0,
+    "pin_pitch_mm": 84,
+    "overlap": []
+  }
+]

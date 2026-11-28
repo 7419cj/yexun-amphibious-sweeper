@@ -1,0 +1,17 @@
+{
+  "400": {
+    "waterline_mm": 477.45,
+    "draft_mm": 225.45,
+    "freeboard_mm": 374.55
+  },
+  "460": {
+    "waterline_mm": 510.14,
+    "draft_mm": 258.14,
+    "freeboard_mm": 341.86
+  },
+  "520": {
+    "waterline_mm": 542.84,
+    "draft_mm": 290.84,
+    "freeboard_mm": 309.16
+  }
+}

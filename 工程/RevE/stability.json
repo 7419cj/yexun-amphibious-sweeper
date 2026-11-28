@@ -1,0 +1,46 @@
+{
+  "upright": {
+    "mass_kg": 520,
+    "zG_mm": 680,
+    "yG_mm": 0,
+    "heel_deg": 0.0,
+    "level_world_mm": 542.92,
+    "low_deck_freeboard_mm": 309.1
+  },
+  "GM_mm_at_zG680": 3218.7,
+  "cases": [
+    {
+      "mass_kg": 520,
+      "zG_mm": 550,
+      "yG_mm": 47.11538461538461,
+      "heel_deg": 0.806,
+      "level_world_mm": 542.87,
+      "low_deck_freeboard_mm": 293.2
+    },
+    {
+      "mass_kg": 520,
+      "zG_mm": 680,
+      "yG_mm": 47.11538461538461,
+      "heel_deg": 0.838,
+      "level_world_mm": 542.86,
+      "low_deck_freeboard_mm": 292.6
+    },
+    {
+      "mass_kg": 520,
+      "zG_mm": 800,
+      "yG_mm": 47.11538461538461,
+      "heel_deg": 0.871,
+      "level_world_mm": 542.86,
+      "low_deck_freeboard_mm": 291.9
+    }
+  ],
+  "with_12kg_added": {
+    "mass_kg": 532,
+    "zG_mm": 680,
+    "yG_mm": 46.05263157894737,
+    "heel_deg": 0.839,
+    "level_world_mm": 549.4,
+    "low_deck_freeboard_mm": 286.0
+  },
+  "description": "520 kg total includes 70 kg translated 350 mm; zero trim, calm freshwater, sealed pontoons. CG height is above road z=0."
+}

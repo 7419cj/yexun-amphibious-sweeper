@@ -1,0 +1,57 @@
+{
+  "names": 494,
+  "candidate_pairs": 129,
+  "overlap": [
+    [
+      "float_crossarm_-1_-440",
+      "shoulder_fairing_-1",
+      560.165
+    ],
+    [
+      "fairing_pillar_-1_-462",
+      "fairing_screw_-1_-462",
+      46.244
+    ],
+    [
+      "fairing_pillar_-1_-418",
+      "fairing_screw_-1_-418",
+      46.244
+    ],
+    [
+      "fairing_pillar_-1_528",
+      "fairing_screw_-1_528",
+      46.244
+    ],
+    [
+      "fairing_pillar_-1_572",
+      "fairing_screw_-1_572",
+      46.244
+    ],
+    [
+      "float_crossarm_1_-440",
+      "shoulder_fairing_1",
+      560.165
+    ],
+    [
+      "fairing_pillar_1_-462",
+      "fairing_screw_1_-462",
+      46.244
+    ],
+    [
+      "fairing_pillar_1_-418",
+      "fairing_screw_1_-418",
+      46.244
+    ],
+    [
+      "fairing_pillar_1_528",
+      "fairing_screw_1_528",
+      46.244
+    ],
+    [
+      "fairing_pillar_1_572",
+      "fairing_screw_1_572",
+      46.244
+    ]
+  ],
+  "contact_gaps": []
+}

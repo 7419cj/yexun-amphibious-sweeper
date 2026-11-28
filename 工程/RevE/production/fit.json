@@ -1,0 +1,48 @@
+{
+  "names": 494,
+  "candidate_pairs": 158,
+  "thread_envelope_pairs": [
+    [
+      "fairing_pillar_-1_-412",
+      "fairing_screw_-1_-412",
+      46.244
+    ],
+    [
+      "fairing_pillar_-1_-368",
+      "fairing_screw_-1_-368",
+      46.244
+    ],
+    [
+      "fairing_pillar_-1_528",
+      "fairing_screw_-1_528",
+      46.244
+    ],
+    [
+      "fairing_pillar_-1_572",
+      "fairing_screw_-1_572",
+      46.244
+    ],
+    [
+      "fairing_pillar_1_-412",
+      "fairing_screw_1_-412",
+      46.244
+    ],
+    [
+      "fairing_pillar_1_-368",
+      "fairing_screw_1_-368",
+      46.244
+    ],
+    [
+      "fairing_pillar_1_528",
+      "fairing_screw_1_528",
+      46.244
+    ],
+    [
+      "fairing_pillar_1_572",
+      "fairing_screw_1_572",
+      46.244
+    ]
+  ],
+  "other_overlap": [],
+  "contact_gaps": []
+}

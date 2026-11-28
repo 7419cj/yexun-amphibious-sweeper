@@ -1,0 +1,13 @@
+叶巡 · 修订 D    云端 CAD / 材质渲染 / 局部有限元
+
+CAD/Sweeper.step 可导入 Rhino、FreeCAD 或其他支持 STEP 装配的软件，单位 mm。Dock.step 与整车共用坐标，车尾为 +X，地面 Z=0。模型原生生成源是 CadQuery / OpenCascade，不依赖 Rhino 插件。Deck、浮舱和配电盒已更新，旧版折板浮舱展开图不适用于本版。局部横臂另存为 crossarm.step。
+
+Studio/Yexun_Studio.blend 含本版整车的分件网格、已打包的环境贴图、材质、相机及灯光。隐藏的截面示意件仅供插图。精确曲面和曲面编辑请打开 STEP。场景用 Blender 4.3，渲染引擎 Cycles。
+
+FEA/crossarm.vtk 是三维实体有限元计算结果，可在 ParaView 中选 von_Mises_MPa 或 displacement_mm。fea.py 用 NumPy、SciPy、Matplotlib 计算。输入和三组网格结果见 fea_results.json。源程序使用 mm、N、MPa，未施加塑性、冲击及焊缝模型。
+
+核查/parts.csv 给出 464 个命名件的有效性及几何体积。fit_checks.csv 给出 162 个装配样本的相交体积。只代表已列配对和位置；轴螺纹啮合、整车连续全姿态干涉、公差、IP 等级需另行验证。hydro.json 来自两浮舱外形积分，不计载荷偏心。
+
+供电和采购约束见 Hardware.xlsx。已有模型中含外购件安装包络，厂家工程图、电路针脚、完整线束、焊缝与密封验证、样机试验齐备后方能出生产放行图。样机通电、满载航试和实测材料数据尚未取得。
+
+复算：用 Python + CadQuery、SciPy、NumPy 在可写目录运行 CAD_source/model.py（与 hull.py 同目录），再运行 verify.py。岸站由 dock.py 生成。动态验证目录中的路径规划、转向和联锁是理想化控制算例，不是实机控制软件。

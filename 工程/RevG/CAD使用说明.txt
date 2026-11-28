@@ -1,0 +1,3 @@
+﻿叶巡 G10 / 尺寸单位 mm，前进为全局 −X，竖直为 +Z。
+CAD/Machine_G10.step 是最终总装。CAD/Dock.step 是同坐标的岸站。RangeCrown.step 含十方向测头，Throat.step 含可调导流板、导杆、推杆装配接口和固定框架。VisionHead.step 含 Luxonis 实际厂家外壳与自制支架。可按分件在 Rhino、FreeCAD 等支持 STEP 的软件内查看。Blender/Yexun_G10.blend 有灯光、材质与整机模型；深度/方向/间隙的软件、源码和运行说明另见软件包。
+Rebuild: 使用 CadQuery、NumPy，在 CAD_source/base 目录依次运行 model.py、refine.py，产生底盘 Machine_F.step。然后在 design 目录运行 bracket.py、field_modules.py，产生 Machine_G10.step。design/OAK.stp 是标准相机的厂家输入件。Verification 内 JSON 记录装配校核；前版静水/横臂文件列在 F_reference，不将其当作对新传感器总成的海试或重新有限元认证。浮舱内置方案沿用。厂家件、3D打印或铣制载板及开窗装配仍需样件实测；供应商模组电路细节、全车精确线束、全公差及所有紧固件未释放。

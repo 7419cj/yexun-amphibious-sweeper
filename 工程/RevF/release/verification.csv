@@ -1,0 +1,221 @@
+﻿check,A,B,intersection_mm3
+assembly,internal_tank_-1,continuous_body_skin,0.0
+assembly,internal_tank_-1,flush_service_panel_-1,0.0
+assembly,internal_tank_-1,panel_landing_-1,0.0
+assembly,internal_tank_-1,bin,0.0
+assembly,internal_tank_-1,power_housing,0.0
+assembly,internal_tank_-1,power_cover,0.0
+assembly,internal_tank_-1,thruster_lug_-1,0.0
+assembly,internal_tank_-1,guarded_water_thruster_-1,0.0
+return flange,panel_landing_-1,continuous_body_skin,0.0
+return flange,panel_landing_-1,flush_service_panel_-1,0.0
+full-yaw cylindrical keepout,wheel -282 -1,internal_tank_-1,0.0
+full-yaw cylindrical keepout,wheel -282 -1,continuous_body_skin,0.0
+full-yaw cylindrical keepout,wheel 664 -1,internal_tank_-1,0.0
+full-yaw cylindrical keepout,wheel 664 -1,continuous_body_skin,0.0
+cover removed; vertical access,cap -520 -1,continuous_body_skin,0.0
+cover removed; vertical access,cap -520 -1,panel_landing_-1,0.0
+sensor cable opening,probe_feedthrough_-1_-520,cell_cap_-1_-520,0.0
+probe lead,probe_tail_-1_-520,probe_feedthrough_-1_-520,0.0
+cover removed; vertical access,cap -53 -1,continuous_body_skin,0.0
+cover removed; vertical access,cap -53 -1,panel_landing_-1,0.0
+sensor cable opening,probe_feedthrough_-1_-53,cell_cap_-1_-53,0.0
+probe lead,probe_tail_-1_-53,probe_feedthrough_-1_-53,0.0
+cover removed; vertical access,cap 562 -1,continuous_body_skin,0.0
+cover removed; vertical access,cap 562 -1,panel_landing_-1,0.0
+sensor cable opening,probe_feedthrough_-1_562,cell_cap_-1_562,0.0
+probe lead,probe_tail_-1_562,probe_feedthrough_-1_562,0.0
+openings,outer_sonar_-1,continuous_body_skin,0.0
+openings,outer_sonar_ring_-1,continuous_body_skin,0.0
+openings,bow_sonar_body_-1,continuous_body_skin,0.0
+openings,bow_intake_grid_-1,continuous_body_skin,0.0
+assembly,internal_tank_1,continuous_body_skin,0.0
+assembly,internal_tank_1,flush_service_panel_1,0.0
+assembly,internal_tank_1,panel_landing_1,0.0
+assembly,internal_tank_1,bin,0.0
+assembly,internal_tank_1,power_housing,0.0
+assembly,internal_tank_1,power_cover,0.0
+assembly,internal_tank_1,thruster_lug_1,0.0
+assembly,internal_tank_1,guarded_water_thruster_1,0.0
+return flange,panel_landing_1,continuous_body_skin,0.0
+return flange,panel_landing_1,flush_service_panel_1,0.0
+full-yaw cylindrical keepout,wheel -282 1,internal_tank_1,0.0
+full-yaw cylindrical keepout,wheel -282 1,continuous_body_skin,0.0
+full-yaw cylindrical keepout,wheel 664 1,internal_tank_1,0.0
+full-yaw cylindrical keepout,wheel 664 1,continuous_body_skin,0.0
+cover removed; vertical access,cap -520 1,continuous_body_skin,0.0
+cover removed; vertical access,cap -520 1,panel_landing_1,0.0
+sensor cable opening,probe_feedthrough_1_-520,cell_cap_1_-520,0.0
+probe lead,probe_tail_1_-520,probe_feedthrough_1_-520,0.0
+cover removed; vertical access,cap -53 1,continuous_body_skin,0.0
+cover removed; vertical access,cap -53 1,panel_landing_1,0.0
+sensor cable opening,probe_feedthrough_1_-53,cell_cap_1_-53,0.0
+probe lead,probe_tail_1_-53,probe_feedthrough_1_-53,0.0
+cover removed; vertical access,cap 562 1,continuous_body_skin,0.0
+cover removed; vertical access,cap 562 1,panel_landing_1,0.0
+sensor cable opening,probe_feedthrough_1_562,cell_cap_1_562,0.0
+probe lead,probe_tail_1_562,probe_feedthrough_1_562,0.0
+openings,outer_sonar_1,continuous_body_skin,0.0
+openings,outer_sonar_ring_1,continuous_body_skin,0.0
+openings,bow_sonar_body_1,continuous_body_skin,0.0
+openings,bow_intake_grid_1,continuous_body_skin,0.0
+outside body interfaces,bow_vision_island,continuous_body_skin,0.0
+outside body interfaces,bow_trim,continuous_body_skin,0.0
+outside body interfaces,floating_front_deck,continuous_body_skin,0.0
+outside body interfaces,bonnet_front,continuous_body_skin,0.0
+outside body interfaces,bonnet_rear,continuous_body_skin,0.0
+1050 mm withdrawal envelope,bin sweep,continuous_body_skin,0.0
+1050 mm withdrawal envelope,bin sweep,internal_tank_-1,0.0
+1050 mm withdrawal envelope,bin sweep,internal_tank_1,0.0
+1050 mm withdrawal envelope,bin sweep,bonnet_rear,0.0
+bonnet removed; electrical lid vertical lift,power lid sweep,continuous_body_skin,0.0
+test angle 20,inlet_float_weir,bin,0.0
+test angle 20,inlet_float_weir,bin_rim,0.0
+test angle 20,inlet_float_weir,inlet_cheek_-1,0.0
+test angle 20,inlet_float_weir,inlet_cheek_1,0.0
+test angle 20,inlet_float_weir,dual_bay_partition,0.0
+test angle 20,inlet_float_weir,gill_screen_5mm,0.0
+test angle 20,weir_side_float_-175,bin,0.0
+test angle 20,weir_side_float_-175,bin_rim,0.0
+test angle 20,weir_side_float_-175,inlet_cheek_-1,0.0
+test angle 20,weir_side_float_-175,inlet_cheek_1,0.0
+test angle 20,weir_side_float_-175,dual_bay_partition,0.0
+test angle 20,weir_side_float_-175,gill_screen_5mm,0.0
+test angle 20,weir_side_float_175,bin,0.0
+test angle 20,weir_side_float_175,bin_rim,0.0
+test angle 20,weir_side_float_175,inlet_cheek_-1,0.0
+test angle 20,weir_side_float_175,inlet_cheek_1,0.0
+test angle 20,weir_side_float_175,dual_bay_partition,0.0
+test angle 20,weir_side_float_175,gill_screen_5mm,0.0
+test angle 20,float_saddle_175,bin,0.0
+test angle 20,float_saddle_175,bin_rim,0.0
+test angle 20,float_saddle_175,inlet_cheek_-1,0.0
+test angle 20,float_saddle_175,inlet_cheek_1,0.0
+test angle 20,float_saddle_175,dual_bay_partition,0.0
+test angle 20,float_saddle_175,gill_screen_5mm,0.0
+test angle 20,float_saddle_-175,bin,0.0
+test angle 20,float_saddle_-175,bin_rim,0.0
+test angle 20,float_saddle_-175,inlet_cheek_-1,0.0
+test angle 20,float_saddle_-175,inlet_cheek_1,0.0
+test angle 20,float_saddle_-175,dual_bay_partition,0.0
+test angle 20,float_saddle_-175,gill_screen_5mm,0.0
+test angle 35,inlet_float_weir,bin,0.0
+test angle 35,inlet_float_weir,bin_rim,0.0
+test angle 35,inlet_float_weir,inlet_cheek_-1,0.0
+test angle 35,inlet_float_weir,inlet_cheek_1,0.0
+test angle 35,inlet_float_weir,dual_bay_partition,0.0
+test angle 35,inlet_float_weir,gill_screen_5mm,0.0
+test angle 35,weir_side_float_-175,bin,0.0
+test angle 35,weir_side_float_-175,bin_rim,0.0
+test angle 35,weir_side_float_-175,inlet_cheek_-1,0.0
+test angle 35,weir_side_float_-175,inlet_cheek_1,0.0
+test angle 35,weir_side_float_-175,dual_bay_partition,0.0
+test angle 35,weir_side_float_-175,gill_screen_5mm,0.0
+test angle 35,weir_side_float_175,bin,0.0
+test angle 35,weir_side_float_175,bin_rim,0.0
+test angle 35,weir_side_float_175,inlet_cheek_-1,0.0
+test angle 35,weir_side_float_175,inlet_cheek_1,0.0
+test angle 35,weir_side_float_175,dual_bay_partition,0.0
+test angle 35,weir_side_float_175,gill_screen_5mm,0.0
+test angle 35,float_saddle_175,bin,0.0
+test angle 35,float_saddle_175,bin_rim,0.0
+test angle 35,float_saddle_175,inlet_cheek_-1,0.0
+test angle 35,float_saddle_175,inlet_cheek_1,0.0
+test angle 35,float_saddle_175,dual_bay_partition,0.0
+test angle 35,float_saddle_175,gill_screen_5mm,0.0
+test angle 35,float_saddle_-175,bin,0.0
+test angle 35,float_saddle_-175,bin_rim,0.0
+test angle 35,float_saddle_-175,inlet_cheek_-1,0.0
+test angle 35,float_saddle_-175,inlet_cheek_1,0.0
+test angle 35,float_saddle_-175,dual_bay_partition,0.0
+test angle 35,float_saddle_-175,gill_screen_5mm,0.0
+test angle 42.99,inlet_float_weir,bin,0.0
+test angle 42.99,inlet_float_weir,bin_rim,0.0
+test angle 42.99,inlet_float_weir,inlet_cheek_-1,0.0
+test angle 42.99,inlet_float_weir,inlet_cheek_1,0.0
+test angle 42.99,inlet_float_weir,dual_bay_partition,0.0
+test angle 42.99,inlet_float_weir,gill_screen_5mm,0.0
+test angle 42.99,weir_side_float_-175,bin,0.0
+test angle 42.99,weir_side_float_-175,bin_rim,0.0
+test angle 42.99,weir_side_float_-175,inlet_cheek_-1,0.0
+test angle 42.99,weir_side_float_-175,inlet_cheek_1,0.0
+test angle 42.99,weir_side_float_-175,dual_bay_partition,0.0
+test angle 42.99,weir_side_float_-175,gill_screen_5mm,0.0
+test angle 42.99,weir_side_float_175,bin,0.0
+test angle 42.99,weir_side_float_175,bin_rim,0.0
+test angle 42.99,weir_side_float_175,inlet_cheek_-1,0.0
+test angle 42.99,weir_side_float_175,inlet_cheek_1,0.0
+test angle 42.99,weir_side_float_175,dual_bay_partition,0.0
+test angle 42.99,weir_side_float_175,gill_screen_5mm,0.0
+test angle 42.99,float_saddle_175,bin,0.0
+test angle 42.99,float_saddle_175,bin_rim,0.0
+test angle 42.99,float_saddle_175,inlet_cheek_-1,0.0
+test angle 42.99,float_saddle_175,inlet_cheek_1,0.0
+test angle 42.99,float_saddle_175,dual_bay_partition,0.0
+test angle 42.99,float_saddle_175,gill_screen_5mm,0.0
+test angle 42.99,float_saddle_-175,bin,0.0
+test angle 42.99,float_saddle_-175,bin_rim,0.0
+test angle 42.99,float_saddle_-175,inlet_cheek_-1,0.0
+test angle 42.99,float_saddle_-175,inlet_cheek_1,0.0
+test angle 42.99,float_saddle_-175,dual_bay_partition,0.0
+test angle 42.99,float_saddle_-175,gill_screen_5mm,0.0
+test angle 50,inlet_float_weir,bin,0.0
+test angle 50,inlet_float_weir,bin_rim,0.0
+test angle 50,inlet_float_weir,inlet_cheek_-1,0.0
+test angle 50,inlet_float_weir,inlet_cheek_1,0.0
+test angle 50,inlet_float_weir,dual_bay_partition,0.0
+test angle 50,inlet_float_weir,gill_screen_5mm,0.0
+test angle 50,weir_side_float_-175,bin,0.0
+test angle 50,weir_side_float_-175,bin_rim,0.0
+test angle 50,weir_side_float_-175,inlet_cheek_-1,0.0
+test angle 50,weir_side_float_-175,inlet_cheek_1,0.0
+test angle 50,weir_side_float_-175,dual_bay_partition,0.0
+test angle 50,weir_side_float_-175,gill_screen_5mm,0.0
+test angle 50,weir_side_float_175,bin,0.0
+test angle 50,weir_side_float_175,bin_rim,0.0
+test angle 50,weir_side_float_175,inlet_cheek_-1,0.0
+test angle 50,weir_side_float_175,inlet_cheek_1,0.0
+test angle 50,weir_side_float_175,dual_bay_partition,0.0
+test angle 50,weir_side_float_175,gill_screen_5mm,0.0
+test angle 50,float_saddle_175,bin,0.0
+test angle 50,float_saddle_175,bin_rim,0.0
+test angle 50,float_saddle_175,inlet_cheek_-1,0.0
+test angle 50,float_saddle_175,inlet_cheek_1,0.0
+test angle 50,float_saddle_175,dual_bay_partition,0.0
+test angle 50,float_saddle_175,gill_screen_5mm,0.0
+test angle 50,float_saddle_-175,bin,0.0
+test angle 50,float_saddle_-175,bin_rim,0.0
+test angle 50,float_saddle_-175,inlet_cheek_-1,0.0
+test angle 50,float_saddle_-175,inlet_cheek_1,0.0
+test angle 50,float_saddle_-175,dual_bay_partition,0.0
+test angle 50,float_saddle_-175,gill_screen_5mm,0.0
+test angle 70,inlet_float_weir,bin,0.0
+test angle 70,inlet_float_weir,bin_rim,0.0
+test angle 70,inlet_float_weir,inlet_cheek_-1,0.0
+test angle 70,inlet_float_weir,inlet_cheek_1,0.0
+test angle 70,inlet_float_weir,dual_bay_partition,0.0
+test angle 70,inlet_float_weir,gill_screen_5mm,0.0
+test angle 70,weir_side_float_-175,bin,0.0
+test angle 70,weir_side_float_-175,bin_rim,0.0
+test angle 70,weir_side_float_-175,inlet_cheek_-1,0.0
+test angle 70,weir_side_float_-175,inlet_cheek_1,0.0
+test angle 70,weir_side_float_-175,dual_bay_partition,0.0
+test angle 70,weir_side_float_-175,gill_screen_5mm,0.0
+test angle 70,weir_side_float_175,bin,0.0
+test angle 70,weir_side_float_175,bin_rim,0.0
+test angle 70,weir_side_float_175,inlet_cheek_-1,0.0
+test angle 70,weir_side_float_175,inlet_cheek_1,0.0
+test angle 70,weir_side_float_175,dual_bay_partition,0.0
+test angle 70,weir_side_float_175,gill_screen_5mm,0.0
+test angle 70,float_saddle_175,bin,0.0
+test angle 70,float_saddle_175,bin_rim,0.0
+test angle 70,float_saddle_175,inlet_cheek_-1,0.0
+test angle 70,float_saddle_175,inlet_cheek_1,0.0
+test angle 70,float_saddle_175,dual_bay_partition,0.0
+test angle 70,float_saddle_175,gill_screen_5mm,0.0
+test angle 70,float_saddle_-175,bin,0.0
+test angle 70,float_saddle_-175,bin_rim,0.0
+test angle 70,float_saddle_-175,inlet_cheek_-1,0.0
+test angle 70,float_saddle_-175,inlet_cheek_1,0.0
+test angle 70,float_saddle_-175,dual_bay_partition,0.0
+test angle 70,float_saddle_-175,gill_screen_5mm,0.0

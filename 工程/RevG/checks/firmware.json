@@ -1,0 +1,20 @@
+{
+  "execution": "main.py with simulated pins and UART",
+  "time_ms_to_enable": 40,
+  "checks": [
+    "boot off",
+    "matching command enables",
+    "350 ms command expiry",
+    "fresh command resumes",
+    "short range stops",
+    "no restart until fresh range",
+    "held enable released stops",
+    "finally drops STBY"
+  ],
+  "uart_responses": [
+    "R 3 2400",
+    "R 3 2400",
+    "R 3 750",
+    "R 3 2400"
+  ]
+}

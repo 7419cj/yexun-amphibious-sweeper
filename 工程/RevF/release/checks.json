@@ -1,0 +1,47 @@
+{
+  "names": 514,
+  "evaluated_near_pairs": 420,
+  "dimensions_mm": [
+    2225.5,
+    2286.0,
+    1294.0
+  ],
+  "positive": [
+    [
+      "assembled",
+      "panel_landing_-1",
+      "continuous_body_skin",
+      81942.767
+    ],
+    [
+      "assembled",
+      "panel_landing_1",
+      "continuous_body_skin",
+      81942.834
+    ],
+    [
+      "assembled",
+      "flush_service_panel_1",
+      "panel_landing_1",
+      104822.609
+    ],
+    [
+      "assembled",
+      "continuous_body_skin",
+      "panel_landing_1",
+      81942.777
+    ],
+    [
+      "assembled",
+      "flush_service_panel_-1",
+      "panel_landing_-1",
+      104822.606
+    ],
+    [
+      "assembled",
+      "continuous_body_skin",
+      "panel_landing_-1",
+      81942.706
+    ]
+  ]
+}
