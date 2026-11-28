@@ -2,9 +2,7 @@
 from pathlib import Path
 from html import escape
 import json
-import subprocess
-import tempfile
-import shutil
+import fitz
 
 root = Path(__file__).resolve().parent
 sources = json.loads((root / '来源.json').read_text())
@@ -36,14 +34,16 @@ sections = [
     ('覆盖、感知与靠站', '图 2 · 公开数据集与实船对接研究用于制定叶巡自己的试验。',sources['papers'][5:]),
     ('工程标准与验证范围', '按发布机构的公开范围说明选取参考标准。逐条符合性及整机认证仍待评估。',sources['standards'])
 ]
-html = '<meta charset="utf-8"><style>'+css+'</style>'
-for i,(title,caption,items) in enumerate(sections,1):
-    html += (f'<section><header>YEXUN　／　RESEARCH NOTES　　{i} / 3</header><h1>{title}</h1>'
-             f'<p class="sub">{caption}</p>'+''.join(map(article,items))+'</section>')
-with tempfile.TemporaryDirectory() as tmp:
-    src = Path(tmp)/'sources.html'
-    src.write_text(html)
-    subprocess.run([shutil.which('chromium') or 'google-chrome','--headless','--no-sandbox',
-                    '--disable-dev-shm-usage','--disable-gpu','--no-pdf-header-footer',
-                    '--user-data-dir='+str(Path(tmp)/'profile'),
-                    '--print-to-pdf='+str(root/'研究依据.pdf'),src.as_uri()],check=True)
+book = fitz.open()
+for i, (title, caption, items) in enumerate(sections, 1):
+    page = book.new_page(width=595.28, height=841.89)
+    header = (f'<div style="color:#9c4d29">YEXUN / RESEARCH NOTES　{i} / 3</div>'
+              f'<h1>{title}</h1><p>{caption}</p>')
+    area = fitz.Rect(46, 38, 549, 802)
+    body = header + ''.join(map(article, items))
+    space, scale = page.insert_htmlbox(area, body, css=css)
+    if space < 0 or scale < .88:
+        raise ValueError(f'Page {i} overflow ({scale})')
+book.subset_fonts()
+book.set_metadata({'title':'叶巡｜十篇研究与五项工程标准'})
+book.save(root/'研究依据.pdf', garbage=4, deflate=True)
