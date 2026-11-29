@@ -22,6 +22,7 @@ MECHANISM_PHOTOS = {
     'side_coupling': '侧刷驱动与快换.jpg',
     'intake_coupling': '吸头快拆接口.jpg',
     'belt_take_up': '输送尾鼓与张紧座.jpg',
+    'low_rib_tip': '输送带低筋端部近景.jpg',
 }
 MECHANISM_ASPECT = 1400 / 920
 
@@ -142,13 +143,19 @@ def cover():
     # The same three material colours identify the terrain under each photograph.
     rect(0,514,1200,250,PAPER)
     for x,im,title,action,accent in [
-        (44,'belt_take_up','硬质步道 · 刷扫','整叶由斜带输送，张紧端支承带辊。','#505954'),
+        (44,'belt_take_up','硬质步道 · 刷扫','浅筋随带绕鼓，滑座调节张力。','#505954'),
         (424,'soil_macro','裸土与草边 · 吹吸','气流掀起叶缘，上方吸口接叶。','#ab532e'),
-        (804,'water','开阔水面 · 打捞','车尾浮堰迎叶，水经侧筛和底筛排出。','#31675b')]:
+        (804,'underside','开阔水面 · 打捞','浮叶越过尾堰入仓，水经筛缝排出。','#31675b')]:
         rule(x,531,x+351,531,accent,3)
         if im == 'belt_take_up':
-            mechanism_photo(im,x,542,193,[('张紧端轴承座','张紧端轴承座'),('调节螺杆','调节螺杆')],
-                            x+201,586,43)
+            photo('low_rib_tip',x,542,167,107,'xMidYMid meet')
+            photo(im,x+179,541,170,111,'xMidYMid meet')
+            txt(x,671,'橡胶浅筋 · 6.5 mm',16,INK,600)
+            txt(x+179,671,'张紧轴座与调节螺杆',16,INK,600)
+        elif im == 'underside':
+            photo(im,x,538,187,138,'xMidYMid meet')
+            txt(x+191,596,'集叶仓底视',22,INK,650)
+            txt(x+191,630,'侧面与底部排水',17,MID)
         else:
             photo(im,x,542,352,127,'xMidYMid meet' if im=='soil_macro' else 'xMidYMid slice')
         txt(x,705,title,26,INK,700)
@@ -156,8 +163,9 @@ def cover():
     rule(44,763,1156,763,LINE)
     display(43,820,'设计说明',40)
     txt(45,857,'痛点问题',20,COPPER,650)
-    txt(45,889,'落叶高峰期，刚扫过的步道很快又会积叶，人工难以全天值守。',19,MID)
-    txt(45,918,'风把落叶吹向湖心后，岸边的抄网够不到，打捞更费力。',19,MID)
+    txt(45,885,'落叶高峰时，步道刚扫过又积叶，人工难以全天值守。',19,MID)
+    txt(45,910,'风把浮叶推向湖心，岸边的抄网够不到。',19,MID)
+    txt(45,935,'湿叶贴在泥地上，贴地吸扫容易把砂石一同带起。',19,MID)
     txt(45,962,'设计创新点',20,COPPER,650)
     txt(45,994,'机器循环巡扫，按地表切换刷扫、吹吸或浮堰收叶。',19,MID)
     txt(45,1023,'借鉴破冰船艏线，浅 V 形前罩中线比外肩前伸约 91 mm。',19,MID)
@@ -170,7 +178,7 @@ def cover():
     questions=[
         ('落叶持续飘落，怎样减少人工反复清扫？','个人选题　按作业区循环巡扫，满仓后回站换仓。'),
         ('落叶漂到湖心，岸边够不到，怎样打捞？','水面方案　双推进器驱动车体靠近浮叶，浮堰随水面起伏。'),
-        ('湿叶满仓后，怎样搬运并尽快恢复清扫？','回收方案　拉钩沿轨抽出满仓，横移台将空仓送到车尾。'),
+        ('湿叶贴紧裸土，加大吸力又会卷起砂石，怎么收叶？','土面方案　先建立负压，再用气刀掀起叶缘，由架高的吸口收叶。'),
     ]
     for i,(question,decision) in enumerate(questions,1):
         yy=1275+65*(i-1)
@@ -180,9 +188,9 @@ def cover():
 
     rect(632,782,568,639,'#e6e6da')
     display(654,828,'清扫头的支承与传动',33)
-    txt(655,860,'减速电机带动刷轴，两端轴承座将载荷传给车架。',18,MID)
+    txt(655,860,'滚刷向上拨叶，一体模压的橡胶浅筋随带面绕过滚筒。',18,MID)
     mechanism_photo('drive_assembly',646,870,405,
-                    [('主滚刷','主滚刷'),('输送带','斜输送带'),('减速器法兰','减速器法兰')],
+                    [('主滚刷','主滚刷'),('输送带','斜输送带'),('一体浅筋','橡胶浅筋')],
                     1067,946,65)
     rule(654,1145,1160,1145,'#aead9e',1.5)
     txt(1067,1188,'驱动端剖视',21,INK,650)
@@ -214,89 +222,198 @@ def cover():
 def shape(path,fill,**attrs):
     return node(svg,'path',d=path,fill=fill,**attrs)
 
+# Copper traces leaves, teal dashes trace water or air, and dark dots trace entrained grit.
+FLOW_STYLES = {'leaf':('#bb552b',''), 'fluid':('#137773','8 5'), 'grit':('#464b55','2 5')}
+
+
+def draw_flow(parent, projected, kind):
+    from math import hypot
+
+    if len(projected) < 2:
+        raise ValueError('A material path requires at least two projected positions')
+    color, dash = FLOW_STYLES[kind]
+    path = 'M'+' L'.join(f'{x:.2f} {y:.2f}' for x,y in projected)
+    for stroke,width,opacity in ((WHITE,4.5,.82),(color,2.5,1)):
+        line=node(parent,'path',d=path,fill='none',stroke=stroke,stroke_width=width,
+                  stroke_linecap='round',stroke_linejoin='round',opacity=opacity)
+        if dash:
+            line.set('stroke-dasharray',dash)
+    (x1,y1),(x2,y2)=projected[-2:]
+    length=hypot(x2-x1,y2-y1)
+    if length < .1:
+        raise ValueError('The projected flow arrow has no direction')
+    dx,dy=(x2-x1)/length,(y2-y1)/length
+    a=(x2-9*dx+4.5*dy,y2-9*dy-4.5*dx)
+    b=(x2-9*dx-4.5*dy,y2-9*dy+4.5*dx)
+    node(parent,'path',d=f'M{x2:.2f} {y2:.2f} L{a[0]:.2f} {a[1]:.2f} L{b[0]:.2f} {b[1]:.2f} Z',
+         fill=color,stroke=WHITE,stroke_width=.9,stroke_linejoin='round')
+
+
+def flow_key(x, y, name, kind, text_color=MID):
+    draw_flow(svg,[(x,y-5),(x+27,y-5)],kind)
+    txt(x+34,y,name,16,text_color)
+
+
+def operating_view(stem, x, y, width, height, marks, accent, paths):
+    """Place the whole camera frame and attach numbers to its projected visible surfaces."""
+    from PIL import Image
+
+    source = HERE / (stem + '剖视.jpg')
+    annotation = json.loads((HERE/(stem + '标注.json')).read_text())
+    if annotation['图像'] != source.name:
+        raise ValueError(f'{stem}: the annotation refers to another image')
+    with Image.open(source) as image:
+        iw, ih = image.size
+    scale = min(width / iw, height / ih)
+    pw, ph = iw * scale, ih * scale
+    px, py = x + (width-pw)/2, y + (height-ph)/2
+    picture = node(svg,'image',x=px,y=py,width=pw,height=ph,preserveAspectRatio='xMidYMid meet')
+    picture.set('{%s}href' % XL,'data:image/jpeg;base64,'+b64encode(source.read_bytes()).decode('ascii'))
+
+    defs = node(svg,'defs')
+    clip_id = 'frame-' + stem
+    clip = node(defs,'clipPath',id=clip_id)
+    node(clip,'rect',x=px,y=py,width=pw,height=ph)
+    arrows=node(svg,'g',clip_path=f'url(#{clip_id})')
+    routes = annotation.get('示意路径') or annotation['路径示意']
+    for name, style in paths:
+        points=routes[name]
+        if isinstance(points,dict):
+            points=points['uv']
+        draw_flow(arrows,[(px+pw*u,py+ph*v) for u,v in points],style)
+
+    anchors = annotation['锚点']
+    for key, label, offset_x, offset_y in marks:
+        u, v = anchors[key]
+        if not (0 <= u <= 1 and 0 <= v <= 1):
+            raise ValueError(f'{source.name}: {key} outside the camera frame')
+        ax, ay = px + pw*u, py + ph*v
+        box_width = 45 if label=='水线' else 29
+        cx = max(px+box_width/2+4,min(px+pw-box_width/2-4, ax+offset_x))
+        cy = max(py+17,min(py+ph-17,ay+offset_y))
+        for color, weight in ((WHITE,3.4),(accent,1.7)):
+            rule(ax,ay,cx,cy,color,weight)
+        node(svg,'circle',cx=ax,cy=ay,r=3.7,fill=accent,stroke=WHITE,stroke_width=1.3)
+        node(svg,'rect',x=cx-box_width/2,y=cy-13,width=box_width,height=26,rx=5,
+             fill=accent,stroke=WHITE,stroke_width=1.35)
+        txt(cx,cy+6,label,16,WHITE,650,font='Noto Sans CJK SC' if label=='水线' else 'Liberation Sans')
+        svg[-1].set('text-anchor','middle')
+
+
 def engineering():
     global svg
     svg=sheet()
     rect(0,0,W,H,PAPER)
-    # Water is the lead image. A gently sloped crop keeps the collection throat in view.
-    rect(0,0,1200,494,'#183732')
-    defs=node(svg,'defs');clip=node(defs,'clipPath',id='water-cut')
-    node(clip,'path',d='M524 0H1200V494H374C454 390 416 181 524 0Z')
-    photo('lake_mode',350,0,850,494,'xMidYMid slice');svg[-1].set('clip-path','url(#water-cut)')
-    node(svg,'path',d='M522 0C416 181 454 390 372 494',fill='none',stroke='#c88761',stroke_width=3)
-    latin(44,52,'YEXUN   /   OPEN WATER',16,'#e8ac82')
-    display(39,163,'水面集叶',82,'#fff5de')
-    txt(45,224,'浮堰迎叶，筛缝排水。',29,'#fff2db',600)
-    txt(46,280,'车尾朝向漂浮物，双推进器缓速接近。',19,'#e3e8dc')
-    txt(46,311,'浮堰随水位起伏，将浮叶引入集叶仓。',19,'#e3e8dc')
-    photo('basket',38,324,170,153,'xMidYMid meet')
-    latin(213,387,'5 mm',38,'#fff6e3')
-    txt(214,422,'侧筛与底筛缝宽',18,'#e1e9dd')
-    txt(214,452,'水从侧面与底部排出。',16,'#e1e9dd')
-    display(41,553,'陆地清扫',42)
-    txt(1154,546,'按作业区或人工指令切换模式，地表不明时停吹。',18,MID,400,True)
-    for x,im,title,accent in [
-        (43,'paved_mode','硬质步道 · 滚刷与侧吸','#385c52'),
-        (610,'soil_mode','裸土与草边 · 罩内吹吸','#a64f2f')
-    ]:
-        rule(x,572,x+544,572,accent,2.5)
-        photo(im,x,586,544,266,'xMidYMid slice')
-        txt(x,898,title,30,INK,650)
-    mechanism_photo('side_coupling',43,913,277,
-                    [('止退螺钉','中心止退螺钉'),('六方刷轴','六方刷轴')], 337,940,27)
-    txt(337,993,'电机装在支臂，六方轴驱动刷盘。',17,MID)
-    txt(337,1022,'断能卸下螺钉、垫圈即可换盘。',17,MID)
-    txt(337,1065,'边刷聚叶，滚刷送叶上斜带。',18,'#385c52')
-    txt(337,1094,'关闭吹气，侧吸口补拾碎叶。',18,'#385c52')
-    mechanism_photo('intake_coupling',610,913,277,
-                    [('摆栓手拧螺母','摆栓手拧螺母'),('气路快接滑套','回风快接滑套')], 904,940,27)
-    txt(904,993,'停机泄压，退锁套拔开回风管。',17,MID)
-    txt(904,1022,'托稳吸头，松开摆栓后下卸。',17,MID)
-    txt(904,1065,'停刷后先吸再吹，掀起叶缘。',18,'#a64f2f')
-    txt(904,1094,'气流转弯时，较重砂粒可沉降。',17,'#a64f2f')
-    # The dock is a short return step after the three cleaning modes.
-    rect(0,1114,782,156,'#e7e4d9')
-    rect(782,1114,418,156,'#24413b')
-    txt(41,1152,'岸站水平换仓',27,INK,700)
-    photo('station',40,1166,133,81)
-    for x,k,cap in ((186,'pull','抽出满仓'),(306,'shift','横移对位'),(426,'insert','送回空仓')):
-        photo(k,x,1164,109,65);txt(x,1250,cap,15,MID,550)
-    txt(552,1184,'托辊承重，抱爪牵引。',17,INK,600)
-    txt(552,1211,'空仓锁定后检查充电条件。',16,MID)
-    txt(552,1238,'维护取仓须先隔离驱动。',16,MID)
-    photo('hood',800,1134,83,56)
-    txt(896,1153,'深色近红外光窗',19,'#fff4df',650)
-    txt(896,1180,'940 nm · 八向水平测距',16,'#e4eadc')
-    txt(800,1217,'陆用双目、侧舷超声波补盲。水面强反光时，',16,'#e4eadc')
-    txt(800,1243,'近障无法确认即停止收集、撤去推力。',16,'#e4eadc')
-    display(43,1315,'中控、配电与充电',37)
-    modules=[
-        ('safety','车载中控','独立安全控制板 · 安装示意',
-         [('测距探头','车载主机','驱动器'),
-          '主机规划路线，经 CAN 总线请求速度。',
-          '独立安全控制器监测急停和舱内进水。',
-          '主机通信中断时，安全控制器可禁止驱动。']),
-        ('pdu','电池与配电','动力配电盒 · 内部装配',
-         [('电池组','配电盒','用电支路'),
-          '电池组为 48.1 V、60 Ah。上电时先',
-          '经电阻预充，再闭合主接触器。熔断器保护',
-          '各支路，变换器降压给控制和感知设备供电。']),
-        ('coil','岸站无线充电','发射线圈与背部隔磁片',
-         [('发射线圈','车载接收器','电池组'),
-          '车尾接收线圈对准岸站线圈，靠磁场受电。',
-          '电池管理系统确认允许充电后才接通回路。',
-          '模型两端面相距 19.50 mm，功率待实测。'])
-    ]
-    for i,(im,title,caption,lines) in enumerate(modules):
-        x=45+i*378
-        rule(x,1336,x+347,1336,('#416b61','#616861','#a5512d')[i],2)
-        txt(x,1370,title,24,INK,650)
-        photo(im,x,1378,343,107,'xMidYMid meet')
-        txt(x,1510,' → '.join(lines[0]),18,COPPER,550)
-        for j,line in enumerate(lines[1:]):txt(x,1540+j*24,line,17,MID)
-    txt(45,1623,'验证范围　名义装配与运动按模型复核。轴承寿命、卡口耐久、湿叶负载、土面扬尘与充电温升待试验。',16,MID)
+    sea, stone, soil = '#255e59', '#355b50', '#91472b'
+    rect(0,0,W,478,'#163833')
+    latin(43,46,'YEXUN   /   OPEN WATER',16,'#efb184')
+    display(38,138,'水面集叶',74,'#fff5de')
+    txt(43,183,'尾堰收叶，侧底排水。',26,'#fff4de',600)
+    txt(44,225,'双推进器调整航向，使车尾迎向浮叶。',18,'#e4eadf')
+    rule(44,249,393,249,'#658277',1)
+    water_steps = [('01','浮堰','堰唇随水面起伏，浮叶越堰入仓。'),
+                   ('02','侧筛','33 条筛缝，仓壁遮挡部分侧排通路。'),
+                   ('03','底筛','52 条筛缝贯通，水经仓底向下排出。')]
+    for i,(index,label,detail) in enumerate(water_steps):
+        baseline=287+i*48
+        latin(44,baseline,index,19,'#efb184')
+        txt(83,baseline,label,19,'#fff5de',650)
+        txt(133,baseline,detail,16,'#e7ede3')
+    rule(44,399,390,399,'#658277',1)
+    txt(44,429,'侧筛与底筛名义缝宽',17,'#e0e6d8')
+    latin(232,430,'5 mm',26,'#fff2d9')
+    txt(44,461,'路径示意',16,'#e0e6d8')
+    flow_key(137,461,'浮叶','leaf','#f9f3e3')
+    flow_key(231,461,'排水','fluid','#f9f3e3')
+    operating_view('水面浮堰作业',414,13,774,452,[
+        ('浮堰','01',-52,31),('侧筛','02',45,-34),('底筛','03',-43,33),('水线','水线',46,27)],sea,
+        [('浮叶入仓','leaf'),('侧筛排水','fluid'),('底筛排水','fluid')])
+
+    # The two land sections use the same scale of illustration and full camera fields.
+    for x,title,process,accent in [
+            (42,'硬质步道','聚叶、接叶与提升',stone),
+            (610,'裸土与草边','先吸后吹，掀起叶缘',soil)]:
+        display(x,537,title,40)
+        txt(x+546,535,process,19,accent,550,True)
+        rule(x,556,x+546,556,accent,2.8)
+    operating_view('硬地刷扫作业',40,566,550,344,[
+        ('侧刷','04',-35,32),('滚刷','05',55,9),('斜输送带','06',38,-34)],stone,
+        [('边刷向内归拢','leaf'),('主刷带叶上行','leaf'),('沿带面上送','leaf')])
+    operating_view('裸土吹吸作业',608,566,550,344,[
+        ('气刀','07',-41,-29),('吸口','08',48,16),('沉砂腔','09',35,28)],soil,
+        [('气刀射流','fluid'),('含叶吸气','leaf'),('砂粒沉降','grit')])
+
+    for x,accent,stages in [
+            (43,stone,[('04','侧刷聚拢','扫向滚刷入口'),('05','滚刷接力','将整叶拨向斜带'),('06','浅筋带提升','橡胶模压，筋端渐收')]),
+            (611,soil,[('07','气刀掀叶','回风朝罩内喷出'),('08','吸口接叶','叶随气流进入升管'),('09','沉砂腔','带入的部分重砂落底')])]:
+        for i,(index,label,detail) in enumerate(stages):
+            sx=x+182*i
+            latin(sx,945,index,16,accent)
+            txt(sx+32,946,label,22,INK,650)
+            txt(sx,979,detail,17,MID)
+    txt(43,1008,'关闭吹气，整叶走刷带通道，碎叶由侧吸口补拾。',17,stone,600)
+    txt(43,1032,'平整台面二维算例　60 mm 平叶从地面起步，两档步长均沿带推进超过 1 m。',16,MID)
+    txt(611,1008,'停刷，先建立吸口负压，再开气刀。扬尘持续时停吹。',17,soil,600)
+    txt(611,1032,'名义截面　气刀 66.90 mm²，吸口 2 214.56 mm²。起叶风量待测。',16,MID)
+    flow_key(43,1056,'整叶路径示意','leaf')
+    txt(218,1056,'筋高 6.5 mm（设计值）。稳定留仓待台架验证。',16,MID)
+    txt(611,1053,'路径示意',16,MID)
+    flow_key(700,1053,'喷流','fluid')
+    flow_key(806,1053,'含叶吸流','leaf')
+    flow_key(950,1053,'砂粒沉降','grit')
+
+    # Compact service details retain the joint geometry without competing with the working views.
+    rule(43,1071,1156,1071,LINE)
+    mechanism_photo('side_coupling',43,1078,247,
+                    [('止退螺钉','中心止退螺钉'),('六方刷轴','六方刷轴')],306,1135,23)
+    txt(306,1103,'刷盘快换',23,INK,650)
+    txt(306,1184,'六方轴传扭，垫圈压住刷盘。',16,MID)
+    txt(306,1207,'断能并支稳车体。从盘底用 5 mm',16,MID)
+    txt(306,1230,'内六角旋出螺钉，取下垫圈、向下拔盘。',16,MID)
+    mechanism_photo('intake_coupling',610,1078,247,
+                    [('摆栓手拧螺母','摆栓手拧螺母'),('气路快接滑套','回风快接滑套')],874,1135,23)
+    txt(874,1103,'吸头快拆',23,INK,650)
+    txt(874,1184,'断能泄压。托台承重，向上松两侧螺母。',16,MID)
+    txt(874,1207,'向外翻开摆栓，上提铜色锁套并保持。',16,MID)
+    txt(874,1230,'下移托台，吸头与公插一同向下退出。',16,MID)
+
+    rect(0,1243,769,131,'#e7e4d9')
+    rect(769,1243,431,131,'#24413b')
+    txt(42,1278,'岸站水平换仓',25,INK,700)
+    for x,k,caption in ((43,'pull','抽出满仓'),(170,'shift','横移对位'),(297,'insert','送回空仓')):
+        photo(k,x,1290,111,51,'xMidYMid slice')
+        txt(x,1361,caption,15,MID,550)
+    txt(444,1303,'托辊承重，抱爪沿导轨平移集叶仓。',17,INK,600)
+    txt(444,1330,'锁定空仓后核对充电条件。',17,MID)
+    txt(444,1356,'维护取仓须先隔离驱动。',16,MID)
+    photo('hood',789,1261,95,59,'xMidYMid meet')
+    txt(898,1284,'环向测距',22,'#fff4df',650)
+    txt(898,1312,'940 nm · 八向水平测距',16,'#e4eadc')
+    txt(792,1350,'水面强反光且近障无法确认时，停止收集并撤去推力。',15,'#e4eadc')
+
+    display(43,1423,'中控、配电与充电',32)
+    modules = [
+        ('safety','车载中控','车载主机 → CAN 驱动器',[
+            '主机负责规划。独立安全控制器监测急停、',
+            '进水及通信故障，必要时禁止驱动。']),
+        ('pdu','电池与配电','48.1 V、60 Ah 动力电池',[
+            '电阻预充后闭合主接触器，熔断器保护支路。',
+            '变换器降压，向控制器和感知设备供电。']),
+        ('coil','无线充电','发射线圈 → 车载接收线圈',[
+            '对位后由电池管理系统确认允许充电。',
+            '端面名义间隙 19.50 mm，功率待实测。'])]
+    for i,(im,title,path,lines) in enumerate(modules):
+        x=44+i*377
+        rule(x,1440,x+348,1440,(sea,'#686c62',soil)[i],2)
+        photo(im,x,1450,123,76,'xMidYMid meet')
+        txt(x+132,1481,title,22,INK,650)
+        txt(x+132,1513,path,16,COPPER,550)
+        for j,line in enumerate(lines):
+            txt(x,1551+23*j,line,16,MID)
+    txt(44,1620,'验证范围　图中叶片和流向为原理示意。模型已复核装配与局部运动，湿叶输送、土面扬尘、排水能力及充电温升待试验。',16,MID)
     footer('02','硬质步道 · 裸土与草边 · 开阔水面')
     return save('02_结构与使用')
+
 
 if __name__ == '__main__':
     book=fitz.open()

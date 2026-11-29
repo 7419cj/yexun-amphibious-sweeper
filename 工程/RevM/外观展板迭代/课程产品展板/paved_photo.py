@@ -79,7 +79,7 @@ def choose(shot, o):
     if shot == 'overview':
         if n.startswith('Side.Deck'):
             return False
-        return n.startswith(('PVBrush.','Side.L.','Side.R.','Paved.Belt.','roller_strip_','pickup_drum','incline_belt','belt_flight_','G10_Throat','side_tuft_','roller_gearmotor','roller_encoder')) or n in ('rail_0','rail_1')
+        return o.get('paved_group') in ('主滚刷','侧刷','斜输送带') or n.startswith(('PVBrush.','Side.L.','Side.R.','Paved.Belt.','roller_strip_','pickup_drum','incline_belt','belt_flight_','G10_Throat','side_tuft_','roller_gearmotor','roller_encoder')) or n in ('rail_0','rail_1')
     if shot == 'brush':
         return bool(o.get('brush_role')) or n.startswith(('PVBrush.','pickup_drum','roller_strip_'))
     if shot == 'gearbox':
@@ -253,6 +253,7 @@ def compose(shot, displays):
         distance=1.15+.045*max(0,math.ceil((tight-1.15)/.045))
         extras.append(card(Vector((target.x,target.y,min(p.z for p in pts)-.002)),Vector((0,0,1)),100))
         labels = {'主滚刷': [prefix('roller_strip_'),prefix('PVBrush.Drum'),role('brush_role','drum')],
+                  '一体浅筋': [prefix('Paved.Belt.横挡板.')],
                   '输送带': [prefix('Paved.Belt.闭环输送带'),prefix('incline_belt'),prefix('Paved.Belt.横挡板'),prefix('belt_flight_')],
                   '减速器法兰': [prefix('Paved.Belt.驱动.减速器法兰')],
                   '电机机壳': [prefix('Paved.Belt.输送电机.定子壳')],
@@ -346,7 +347,7 @@ def compose(shot, displays):
         uv=surface_anchor(displays, choices, dg)
         if uv is not None: result[label]=uv
     required = {
-        'overview': ('主滚刷', '输送带', '张紧端轴承座'),
+        'overview': ('主滚刷', '输送带', '一体浅筋', '张紧端轴承座'),
         'brush': ('轴承滚动体', '滚刷轴', '联轴器', '减速电机'),
         'side': ('六方刷轴', '止退螺钉', '刷盘'),
         'intake': ('摆栓手拧螺母', '对接法兰', '气路快接滑套'),
