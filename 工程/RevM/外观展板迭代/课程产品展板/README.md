@@ -42,6 +42,8 @@
 
 ## 打开与复现
 
+[下载含整机库的 Blender 压缩包（约 57 MB）](Yexun_Recovery_Blender.zip)
+
 [回收站原生 Blender 场景](叶巡_水平换仓回收站.blend) 通过相对路径加载上一级的 [M.2 整机库](../Yexun_M2_Design.blend)。两者需保持目录结构。用 Blender 4.3.2 打开回收站，时间轴标注了对位、抽仓、换位、入车和维护取仓状态。场景按同一坐标系渲染整站、收运侧和机构特写。本版使用 CPU Cycles。站体材质、灯光、叶片和标识均在脚本中生成。
 
 修改海报可直接使用已有图片运行 build.py。重建新图时从下列步骤执行。需要 Blender、Python、NumPy、Pillow、PyMuPDF、lxml、FFmpeg、Inkscape 和 Noto CJK 字体。新拍站体图的印刷降噪另用 OpenCV 与 Intel Open Image Denoise CLI，将 OIDN_DENOISE 指向可执行文件。
