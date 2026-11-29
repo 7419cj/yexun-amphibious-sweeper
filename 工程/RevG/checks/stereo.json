@@ -1,0 +1,16 @@
+{
+  "size": [
+    741,
+    500
+  ],
+  "stereo": "rectified photographs, Motorcycle-perfect",
+  "valid_pair_fraction": 0.7628,
+  "median_abs_depth_error_mm": 7.77,
+  "p90_abs_depth_error_mm": 43.96,
+  "roi_estimate_m": 2.39,
+  "roi_reference_m": 2.392,
+  "roi_valid_pixels": 1250,
+  "scaled_fx_px": 994.978,
+  "baseline_mm": 193.001,
+  "offset_px": 31.0858
+}

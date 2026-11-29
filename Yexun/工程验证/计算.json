@@ -1,0 +1,54 @@
+{
+  "hydro": [
+    {
+      "mass_kg": 450,
+      "level_z_mm": 566.45,
+      "hull_draft_mm": 354.45,
+      "freeboard_mm": 243.5,
+      "GM_transverse_mm": 2204.7,
+      "wheel_crown_submersion_mm": 256.45,
+      "axle_static_head_kPa": 4.036
+    },
+    {
+      "mass_kg": 520,
+      "level_z_mm": 621.58,
+      "hull_draft_mm": 409.58,
+      "freeboard_mm": 188.4,
+      "GM_transverse_mm": 1868.8,
+      "wheel_crown_submersion_mm": 311.58,
+      "axle_static_head_kPa": 4.577
+    },
+    {
+      "mass_kg": 575,
+      "level_z_mm": 665.85,
+      "hull_draft_mm": 453.85,
+      "freeboard_mm": 144.1,
+      "GM_transverse_mm": 1639.5,
+      "wheel_crown_submersion_mm": 355.85,
+      "axle_static_head_kPa": 5.011
+    }
+  ],
+  "structure": {
+    "cells": 5760,
+    "nodes": 8820,
+    "end_deflection_F_mm": 0.12129991683975715,
+    "max_gauss_von_mises_MPa": 27.997,
+    "peak_cell_centroid_mm": [
+      318.65,
+      33.5,
+      20.25
+    ],
+    "assumed_HAZ_yield_MPa": 110,
+    "screening_ratio": 3.93,
+    "required_ratio_assumed": 2.0,
+    "scope": "Local linear displacement postprocessing; clamp/ideal bonded webs. Weld notch, frame torsion and buckling excluded."
+  },
+  "offset_575": {
+    "mass_kg": 575,
+    "zG_mm": 680,
+    "yG_mm": 42.608695652173914,
+    "heel_deg": 1.488,
+    "level_world_mm": 665.8,
+    "low_deck_freeboard_mm": 116.1
+  }
+}

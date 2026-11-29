@@ -1,0 +1,48 @@
+{
+  "axleframe": {
+    "float_crossarm_1_550": [
+      248.18,
+      309.83
+    ],
+    "rail_0": [
+      780.39,
+      352.58
+    ],
+    "battery_48V": [
+      655.62,
+      464.88
+    ],
+    "L.Wheel.FR.hub": [
+      566.67,
+      603.81
+    ]
+  },
+  "dockhero": {
+    "Dock.charger_and_station_controls": [
+      325.73,
+      356.25
+    ],
+    "Dock.L.pad_polymer_face": [
+      513.55,
+      487.84
+    ],
+    "Dock.L.formed_hopper_wall-1": [
+      1003.87,
+      429.58
+    ]
+  },
+  "bounds_mm": [
+    [
+      -1240.0,
+      985.5
+    ],
+    [
+      -1143.0,
+      1143.0
+    ],
+    [
+      0.0,
+      1351.4
+    ]
+  ]
+}

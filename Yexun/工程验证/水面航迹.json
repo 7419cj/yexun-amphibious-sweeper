@@ -1,0 +1,9 @@
+{
+  "samples": 1851,
+  "hold_samples": 15,
+  "endpoint": [
+    16.915034902233394,
+    8.000000000000004
+  ],
+  "parameters": "All new values are scenario assumptions. Kinematic differential plant, no waves, drift, wind, propeller curves or real sensors."
+}
