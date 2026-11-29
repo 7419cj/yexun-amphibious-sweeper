@@ -79,6 +79,53 @@ def install(scene):
         a=Vector(d).normalized();u=a.orthogonal().normalized();v=a.cross(u);base=Vector(p)
         pts=[base+t*a+r*(u*math.cos(j*math.tau/n)+v*math.sin(j*math.tau/n)) for t in (0,length) for j in range(n)]
         return make(name,pts,[tuple(reversed(range(n))),tuple(range(n,2*n))]+[(j,(j+1)%n,n+(j+1)%n,n+j) for j in range(n)],mat,unit)
+    def clip(name,cx,cy,low,high,ri,ro,mat,unit):
+        # Open spring-steel ring in a turned shaft groove; no deformation is animated.
+        stations=[]
+        for i in range(49):
+            a=math.radians(21+318*i/48)
+            stations.append([(cx+r*math.cos(a),cy+r*math.sin(a),z)
+                    for r,z in ((ri,low),(ro,low),(ro,high),(ri,high))])
+        vertices=[v for row in stations for v in row]
+        faces=[(3,2,1,0),tuple(range(4*48,4*49))]
+        faces.extend((4*i+j,4*(i+1)+j,4*(i+1)+(j+1)%4,4*i+(j+1)%4)
+                     for i in range(48) for j in range(4))
+        return make(name,vertices,faces,mat,unit)
+    def threaded(name,cx,cy,zlo,zhi,is_nut):
+        # Nominal M6 × 1 right-hand profile. Thread truncation and radial running
+        # clearance are modelling assumptions, with actual mating helices.
+        pitch=1.;m=48;ns=math.ceil((zhi-zlo)/pitch*12)
+        pts=[];faces=[]
+        walls=2 if is_nut else 1
+        for i in range(ns+1):
+            z=zlo+(zhi-zlo)*i/ns
+            for wall in range(walls):
+                for j in range(m):
+                    psi=math.tau*j/m;phase=((z-135.)/pitch-j/m)%1
+                    fraction=min(1.,max(0.,(min(phase,1-phase)-.065)/.33))
+                    profile=2.38+.50*fraction
+                    if is_nut:
+                        r=profile+.12 if wall else (8.25+.62*math.cos(6*psi)-.55*max(0,1-min(z-zlo,zhi-z)))
+                    else:
+                        r=profile if not wall else .0001
+                    pts.append((cx+r*math.cos(psi),cy+r*math.sin(psi),z))
+        for i in range(ns):
+            for wall in range(walls):
+                base=(i*walls+wall)*m
+                for j in range(m):
+                    k=(j+1)%m
+                    face=(base+j,base+k,base+k+walls*m,base+j+walls*m)
+                    faces.append(face[::-1] if wall else face)
+        for base,reverse in ((0,True),(walls*m*ns,False)):
+            if not is_nut:
+                loop=tuple(base+j for j in range(m));faces.append(loop[::-1] if reverse else loop)
+                continue
+            for j in range(m):
+                k=(j+1)%m;face=(base+j,base+k,base+m+k,base+m+j)
+                faces.append(face[::-1] if reverse else face)
+        obj=make(name,pts,faces,bronze if is_nut else steel,h)
+        obj['螺距_mm']=pitch
+        return obj
     def rectangular_ring(name,ox,oy,ix,iy,z0,z1,mat,unit,inner_offset=0):
         return loft(name,[ [[(CX+sx*w,CY+sy*h+(inner_offset if w==ix else 0),z) for sx,sy in ((-1,-1),(1,-1),(1,1),(-1,1))]
                            for w,h in ((ox,oy),(ix,iy))] for z in (z0,z1)],mat,unit,.32)
@@ -104,12 +151,18 @@ def install(scene):
             xx=CX+k*11.25
             axis(sign+'销端挡圈'+str(k),(xx-.4,y,120),(1,0,0),[(0,3.25,2.30),(.8,3.25,2.30)],steel,h)
         axis(sign+'摆栓眼环',(CX-3.4,y,120),(1,0,0),[(0,5.9,2.60),(6.8,5.9,2.60)],bronze,h)
-        solidpin(sign+'摆栓芯轴',(CX,y,124),(0,0,1),26,2.88,steel,h)
-        axis(sign+'锁紧垫圈',(CX,y,141),(0,0,1),[(0,8.9,3.15),(1.3,8.9,3.15)],steel,h)
-        axis(sign+'防滑手拧螺母',(CX,y,142.3),(0,0,1),[(0,7.9,2.55),(1.0,8.9,2.55),(6.1,8.9,2.55),(7.1,7.9,2.55)],bronze,h,60,1)
+        solidpin(sign+'摆栓芯轴',(CX,y,124),(0,0,1),11,2.38,steel,h)
+        threaded(sign+'摆栓螺纹段',CX,y,135,154.25,False)
+        axis(sign+'芯轴尾槽',(CX,y,154.25),(0,0,1),[(0,2.38,.001),(.25,2.38,.001),
+             (.25,2.10,.001),(1.04,2.10,.001),(1.04,2.55,.001),(1.60,2.55,.001)],steel,h)
+        clip(sign+'螺母防脱卡圈',CX,y,154.56,155.22,2.15,3.58,steel,h)
+        axis(sign+'锁紧垫圈',(CX,y,141),(0,0,1),[(0,8.9,4.64),(.60,8.9,4.64),(.60,8.9,4.01),(1.30,8.9,4.01)],steel,h)
+        threaded(sign+'防滑手拧螺母',CX,y,142.3,149.4,True)
+        axis(sign+'螺母浮动垫圈翻边',(CX,y,141.10),(0,0,1),
+             [(0,4.43,3.05),(.40,4.43,3.05),(.40,3.83,3.05),(1.20,3.83,3.05)],bronze,h,64)
     # The passive interface uses two locating lips rather than loose dowels through solid walls.
     for k in (-1,1):
-        xx=CX+k*50.7
+        xx=CX+k*50.95
         box('固定导向颊板'+str(k),xx-.7,xx+.7,CY-21,CY+21,124,140.4,steel,u,.32)
     # Steel web and open-sided saddle grip the pre-existing 56 × 66 mm rail without drilling it.
     for x in (-559.,-499.):
@@ -193,22 +246,30 @@ def install(scene):
     px,py=PORT
     axis('快接公插与管尾',(px,py,110),(0,0,1),
          [(0,8.2,6.8),(9,8.8,6.8),(15,8.2,6.8),(17,10.7,6.8),(19,11.2,6.8),(22,8.8,6.8),(26,8.8,6.8),(27,7.8,6.8),(30,7.8,6.8),(31,8.8,6.8),(34,8.65,6.8)],bronze,air)
-    socket=axis('快接母座',(px,py,137),(0,0,1),[(0,12,9.08),(8,12,9.08),(8.5,12,7),(13.5,12,7),(14,9.6,7),(24,9.6,7),(47,10,7)],steel,u)
-    sleeve=axis('快接滑套',(px,py,134),(0,0,1),[(0,14.2,12.15),(1.4,15,12.15),(8,15,12.15),
-            (8.8,15,13.40),(13,14.8,13.40),(14,14,12.15),(17,13.6,12.15),
-            (17.6,11.8,10.25),(19,11.8,10.25)],bronze,u,72,1)
-    sleeve['解锁方向']='向气刀方向推套，钢珠径向退出环槽。'
-    # Three real radial drillings hold the detents. Keep the balls after baking the seat holes.
+    # An inward swaged lip retains each ball with the plug absent. The sleeve
+    # is pulled towards the fixed vehicle socket (+Z) against the return spring.
+    socket=axis('快接母座',(px,py,137),(0,0,1),[
+        (0,11.35,9.08),(8.0,11.35,9.08),(8.5,11.35,7),(13,11.35,7),
+        (13,9.6,7),(23.63,9.6,7),(23.63,9.18,7),(24.6,9.18,7),
+        (24.6,9.6,7),(28,9.6,7),(47,10,7)],steel,u,96)
+    sleeve=axis('快接滑套',(px,py,130.9),(0,0,1),[
+        (0,13.2,11.67),(.65,14.55,11.67),(1.12,14.85,11.67),
+        (1.55,15,12.96),(4.50,15,12.96),(5.70,15,11.67),
+        (17.0,15,11.67),(19.1,13.7,11.67),(19.1,13.7,9.90),
+        (21.0,13.7,9.90)],bronze,u,96,1)
+    sleeve['解锁方向']='向车体固定母座上提套筒 +Z 4.3 mm；保持上提，向下拔公插。'
+    sleeve['释放行程_mm']=4.3
     for j in range(3):
         a=2*math.pi*j/3;dx,dy=math.cos(a),math.sin(a);z=138.9
-        drill=solidpin('临时球孔',(px+6.5*dx,py+6.5*dy,z),(dx,dy,0),7.4,1.82,steel,u)
-        cut=socket.modifiers.new('球孔','BOOLEAN');cut.operation='DIFFERENCE';cut.solver='EXACT';cut.object=drill
-        bpy.context.view_layer.update()
-        ev=socket.evaluated_get(bpy.context.evaluated_depsgraph_get())
-        old=socket.data;socket.data=bpy.data.meshes.new_from_object(ev)
-        socket.modifiers.remove(cut);bpy.data.objects.remove(drill,do_unlink=True)
-        if old.users==0:bpy.data.meshes.remove(old)
-        center=Vector((px+9.69*dx,py+9.69*dy,z))
+        for start,radius in ((7.0,1.60),(9.15,1.84)):
+            drill=solidpin('临时球孔',(px+start*dx,py+start*dy,z),(dx,dy,0),13.4-start,radius,steel,u,72)
+            cut=socket.modifiers.new('阶梯球孔','BOOLEAN');cut.operation='DIFFERENCE';cut.solver='EXACT';cut.object=drill
+            bpy.context.view_layer.update()
+            ev=socket.evaluated_get(bpy.context.evaluated_depsgraph_get())
+            old=socket.data;socket.data=bpy.data.meshes.new_from_object(ev)
+            socket.modifiers.remove(cut);bpy.data.objects.remove(drill,do_unlink=True)
+            if old.users==0:bpy.data.meshes.remove(old)
+        center=Vector((px+9.922*dx,py+9.922*dy,z))
         n=20;r=1.73;vertices=[center+Vector((0,0,r))]
         for row in range(1,12):
             t=math.pi*row/12
@@ -224,18 +285,20 @@ def install(scene):
         ball=make('快接锁珠'+str(j+1),vertices,faces,steel,u)
         for f in ball.data.polygons:f.use_smooth=True
     # Sleeve return spring sits outside the relieved steel body. Wire is closed at both ends.
-    vs=[];fs=[];turns=4;steps=96
+    vs=[];fs=[];turns=3.5;steps=96
     for i in range(steps+1):
-        a=i/steps*turns*math.tau;c=Vector((px+10.75*math.cos(a),py+10.75*math.sin(a),153.5+6.7*i/steps))
+        a=i/steps*turns*math.tau;c=Vector((px+10.75*math.cos(a),py+10.75*math.sin(a),152.30+7.50*i/steps))
         for j in range(10):
             t=math.tau*j/10
-            vs.append(c+Vector((.55*math.cos(t)*math.cos(a),.55*math.cos(t)*math.sin(a),.55*math.sin(t))))
+            vs.append(c+Vector((.400*math.cos(t)*math.cos(a),.400*math.cos(t)*math.sin(a),.400*math.sin(t))))
     for i in range(steps):
         off=i*10;fs.extend((off+j,off+(j+1)%10,off+10+(j+1)%10,off+10+j) for j in range(10))
     fs.extend([tuple(reversed(range(10))),tuple(range(steps*10,steps*10+10))])
     spring=make('滑套复位弹簧',vs,fs,steel,u)
     for f in spring.data.polygons:f.use_smooth=True
-    axis('弹簧止推圈',(px,py,160.6),(0,0,1),[(0,12,9.85),(1.3,12,9.85)],steel,u)
+    axis('弹簧止推圈',(px,py,156.2),(0,0,1),[(0,13.15,11.95),(4,13.15,11.95),
+        (4,13.15,9.66),(4.48,13.15,9.66)],steel,u,96)
+    clip('母座沟槽止挡卡环',px,py,160.68,161.50,9.20,11.15,steel,u)
     # An elastomer seal is backed by the bore shoulder, compressed against the inserted male face.
     axis('快接端面密封',(px,py,144),(0,0,1),[(0,9.05,7.05),(1.1,9.05,7.05)],rubber,u)
     axis('穿板座与锁母',(px,py,165),(0,0,1),[(0,14,9.6),(4,14,9.6),(4.5,11,9.6),(7,11,9.6),(7.5,14,9.6),(11,14,9.6)],steel,u,6)

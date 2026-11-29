@@ -59,10 +59,11 @@ def inspect(scene):
     for caption,side in [('内',1),('外',-1)]:
         pivot=point(CX,CY+side*42,120)
         shift=Matrix.Translation(pivot)
-        for deg in range(0,61,5):
+        for deg in [*range(0,61,5),62]:
             spin=shift@Matrix.Rotation(math.radians(-side*deg),4,'X')@shift.inverted()
-            for name,retract in [('摆栓芯轴',False),('防滑手拧螺母',True),('锁紧垫圈',True),('摆栓眼环',False)]:
-                xform=spin@(Matrix.Translation((0,0,.005)) if retract else Matrix.Identity(4))
+            for name,retraction in [('摆栓芯轴',0),('摆栓螺纹段',0),('芯轴尾槽',0),('螺母防脱卡圈',0),('防滑手拧螺母',5),('螺母浮动垫圈翻边',5),('锁紧垫圈',4.9),('摆栓眼环',0)]:
+                # Five complete turns bring the nut back to its original angular phase.
+                xform=spin@Matrix.Translation((0,0,.001*retraction))
                 probe=tree(part(caption+name),xform)
                 for target,t in fixed_trees.items():
                     if probe.overlap(t):sweep.append([caption,deg,name,target.name])
@@ -78,8 +79,8 @@ def inspect(scene):
         '计算_主吸道直线数':len(port_rays),'主吸道被新增件挡住的射线':blocked,
         '计算_回风插接处直线数':len(air),'回风直通孔被挡射线':air_blocked,
         '计算_快接锁珠数':sum(o.name.startswith(PREFIX+'快接锁珠') for o in own),
-        '摆栓检查':'螺母与垫圈退让 5 mm（装配假设），两侧分别由 0° 至 60° 每 5° 采样。对照固定上法兰、叉耳及吊架。','摆栓与固定件相交':sweep,
-        '检修条件':'停机、隔离与泄压后在维修支架上托住下吸头，退快接锁套，松手拧螺母，将两枚摆栓向外摆开，再向下取出。底部作业位置不作为检修净空。'
+        '摆栓检查':'螺母退5圈/5 mm，防脱垫圈随动4.9 mm；两侧由0°至60°每5°采样，再查62°端点。对照固定上法兰、叉耳及吊架。','摆栓与固定件相交':sweep,
+        '检修条件':'停机、隔离、泄压，使用维修架并托住吸头。松开两侧螺母并向外翻摆栓，上提回风滑套，保持上提让托台带吸头与公插一同下移；脱开后外移。反向装配后用轻拉确认闭锁。完整路径见吸头快拆完整动作复核。'
     }
     return record
 

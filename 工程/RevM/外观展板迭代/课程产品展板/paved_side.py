@@ -163,7 +163,8 @@ class Spindle:
         # Brush tips keep their original radius. The smaller rigid disk clears the adjacent rotating drum.
         self.turned('刷盘_六方驱动孔',[(99,53),(100,54),(100,73.6),(98.6,75),
                     (85,75),(78,70),(48,68),(36,75),(10.10,75,'hex'),(10.10,53,'hex')], 'poly',edge=.4,role='disk')
-        self.turned('刷轴_台阶与六方端',[(10,53.25,'hex'),(10,74.8,'hex'),(13.0,75),(13.0,76.5),
+        # A flat shoulder seats on the hub; tapering its underside would wedge into the bore.
+        self.turned('刷轴_台阶与六方端',[(10,53.25,'hex'),(10,74.8,'hex'),(10,75,'hex'),(13.0,75),(13.0,76.5),
                     (8.5,76.5),(8.5,117.9),(10.1,118),(10.1,121),(6,121,'hex'),(6,132,'hex'),
                     (.15,132),(.15,68),(2.55,68),(2.55,53.25)],'metal',role='shaft',edge=.08)
         self.ring('止退垫圈',17,3.2,51,53,'metal',edge=.20)
