@@ -24,6 +24,8 @@ bpy.data.scenes.remove(original)
 sys.path.insert(0,str(root))
 from stream_form import replace_parts
 replace_parts(assembly)
+from cassette_interfaces import fit_vehicle
+fit_vehicle(assembly)
 bpy.context.preferences.filepaths.save_version=0
 for lib in bpy.data.libraries:
     if Path(lib.filepath).name=='土面吹吸头.blend':

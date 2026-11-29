@@ -58,7 +58,7 @@ grab=empty('拉钩 A',mechanism);grab2=empty('拉钩 B',mechanism)
 src_bin_parent=bpy.data.objects['bin'].parent;items={}
 for o in list(origin.objects):
     if o.name.startswith('STAGE ') or o.hide_render or o.type not in ('MESH','CURVE','FONT'):continue
-    mobile=o.parent==src_bin_parent
+    mobile=o.parent==src_bin_parent or bool(o.get('cassette_fit'))
     ob=o.copy();world=o.matrix_world.copy();ob.parent=None;ob.animation_data_clear()
     (bins if mobile else car).objects.link(ob);ob.parent=full if mobile else vehicle;ob.matrix_world=world;ob.hide_render=False
     if mobile:items[o.name]=ob
@@ -130,28 +130,19 @@ for x in (1.27,1.98):
     rod('横移导轨',(x,-1.54,.204),(x,1.54,.204),.021,al)
 block('横移丝杠驱动',(1.45,1.32,.15),(.23,.29,.20),graph,mechanism)
 rod('横向丝杠',(1.46,-1.51,.22),(1.46,1.41,.22),.014,al)
-for j,lane in enumerate((0,1.05)):
-    for y in (lane-.28,lane+.28):
-        block('工位箱轨',(1.65,y,.276),(1.0,.065,.048),al,mechanism,.009,shuttle)
-        for x in (1.25,1.48,1.73,2.00):
-            rod('托辊',(x,y-.03,.292),(x,y+.03,.292),.013,graph,mechanism,shuttle)
-    for x in (1.27,1.95):
-        block('工位横连梁',(x,lane,.239),(.073,.70,.052),graph,mechanism,.01,shuttle)
-    block('水平抽仓执行器',(2.09,lane,.23),(.21,.19,.13),graph,mechanism,.023,shuttle)
-    # Retracting telescopic drawbars follow the pull studs at +X. No hinge or tipping axis.
-    for sign in (-1,1):
-        hook=grab if j==0 else grab2
-        block('拉钩滑座',(.99,sign*.265,.436),(.135,.105,.061),graph,mechanism,.012,hook)
-        block('拉钩止挡',(.934,sign*.265,.45),(.027,.11,.032),bronze,mechanism,.009,hook)
+from exchange_drive import build as build_drive
+build_drive(s,mechanism,shuttle,grab,grab2,(al,graph,bronze,gasket,indicator),key)
 rod('发射端立柱',(1.077,-.59,.04),(1.077,-.59,.757),.037,al)
 block('站端充电盒',(1.038,-.59,.757),(.066,.275,.28),graph,mechanism,.024)
 block('站端非金属线圈窗口',(1.0045,-.59,.757),(.004,.247,.251),gasket,mechanism,.002)
 key(vehicle,[(1,(-3.12,0,0)),(36,(0,0,0)),(206,(0,0,0)),(232,(-3.12,0,0))])
-key(full,[(1,(-3.12,0,0)),(36,(0,0,0)),(61,(0,0,0)),(90,(1.05,0,0)),(96,(1.05,0,0)),(124,(1.05,-1.05,0))])
+pin=next(o for o in car.objects if o.get('exchange_role')=='lock_pin')
+key(pin,[(1,(0,0,0)),(61,(0,0,0)),(64,(0,.020,0)),(159,(0,.020,0)),(161,(0,0,0)),(270,(0,0,0))])
+key(full,[(1,(-3.12,0,0)),(36,(0,0,0)),(64,(0,0,0)),(90,(1.05,0,0)),(96,(1.05,0,0)),(124,(1.05,-1.05,0))])
 key(spare,[(1,(1.05,1.05,0)),(96,(1.05,1.05,0)),(124,(1.05,0,0)),(130,(1.05,0,0)),(159,(0,0,0)),(206,(0,0,0)),(232,(-3.12,0,0))])
 key(shuttle,[(1,(0,0,0)),(96,(0,0,0)),(124,(0,-1.05,0))])
-key(grab,[(1,(1.05,0,0)),(55,(1.05,0,0)),(61,(0,0,0)),(90,(1.05,0,0)),(96,(1.05,0,0)),(124,(1.05,-1.05,0))])
-key(grab2,[(1,(1.05,1.05,0)),(96,(1.05,1.05,0)),(124,(1.05,0,0)),(130,(1.05,0,0)),(159,(0,0,0)),(164,(0,0,0)),(181,(1.05,0,0))])
+key(grab,[(1,(1.05,0,0)),(52,(1.05,0,0)),(58,(0,0,0)),(64,(0,0,0)),(90,(1.05,0,0)),(96,(1.05,0,0)),(124,(1.05,-1.05,0))])
+key(grab2,[(1,(1.05,1.05,0)),(96,(1.05,1.05,0)),(124,(1.05,0,0)),(130,(1.05,0,0)),(159,(0,0,0)),(165,(0,0,0)),(181,(1.05,0,0))])
 for f,name in [(1,'入口开放'),(36,'驻车对位'),(56,'入口光幕与后盖联锁许可'),(90,'满仓抽出'),(124,'双仓换位'),(159,'空仓入车'),(184,'充电许可工位'),(206,'断能 / 离站许可'),(232,'离站')]:
     s.timeline_markers.new(name,frame=f)
 # Equipment marking on the operator-facing flank, inset below the crown.
@@ -181,6 +172,7 @@ for o in doorparts:
     w=o.matrix_world.copy();o.parent=hinge;o.matrix_world=w
 for frame,angle in [(1,0),(232,0),(255,-105),(270,-105)]:
     hinge.rotation_euler.z=math.radians(angle);hinge.keyframe_insert(data_path='rotation_euler',frame=frame)
+s.timeline_markers.new('维护释放 / 双爪向两侧分开',frame=240)
 s.frame_end=270;s.timeline_markers.new('隔离驱动后 / 满仓取仓位',frame=255)
 # Authored wet-leaf load, unique to the full cassette and parented to its moving frame.
 import random
@@ -225,6 +217,9 @@ for screen in bpy.data.screens:
     for area in screen.areas:
         if area.type=='VIEW_3D':area.spaces.active.region_3d.view_perspective='CAMERA'
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'叶巡_水平换仓回收站.blend'),compress=True,relative_remap=True)
+if '--assembly-only' in sys.argv:
+    import sys
+    sys.exit(0)
 bpy.ops.render.render(write_still=True,scene=s.name)
 # Rear maintenance interface after departure and isolation of the table drive.
 s.frame_set(255);pose((7.60,.86,2.42),(1.51,-.32,.83),49)
@@ -232,7 +227,8 @@ s.render.resolution_x,s.render.resolution_y=1000,690
 s.render.filepath=str(root/'满仓取仓口.jpg');bpy.ops.render.render(write_still=True,scene=s.name)
 # Explanatory cutaway of the otherwise closed station.
 body.hide_render=True;door.hide_render=True
-pose((4.3,-4.5,5.4),(1.03,-.01,.35),58)
-s.render.resolution_x,s.render.resolution_y=950,610
-for fr,name in [(90,'满仓抽出'),(124,'双仓横移'),(159,'空仓入车')]:
+# Same angle for the triptych; the mid-stroke views expose the transfer gap and the seated lock.
+pose((4.05,-3.63,3.74),(1.08,-.05,.395),55)
+s.render.resolution_x,s.render.resolution_y=1050,665
+for fr,name in [(79,'满仓抽出'),(113,'双仓横移'),(148,'空仓入车')]:
     s.frame_set(fr);s.render.filepath=str(root/(name+'.jpg'));bpy.ops.render.render(write_still=True,scene=s.name)

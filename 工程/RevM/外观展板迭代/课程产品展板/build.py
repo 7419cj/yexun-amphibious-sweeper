@@ -3,6 +3,7 @@ from pathlib import Path
 from base64 import b64encode
 from tempfile import TemporaryDirectory
 import subprocess
+import re
 import json
 from lxml import etree as E
 import fitz
@@ -28,7 +29,18 @@ def rule(x,y,X,Y,color=LINE,width=1.5):
 def txt(x,y,content,size=22,color=INK,bold=400,end=False,font='Noto Sans CJK SC'):
     t=node(svg,'text',x=x,y=y,fill=color,font_family=font,font_size=size,font_weight=bold,
            text_anchor='end' if end else 'start')
-    t.text=content
+    if font.startswith('Noto') and any(ch.isascii() and ch.isdigit() for ch in content):
+        # Keep digits searchable in the PDF even when Cairo subsets the CJK font.
+        t.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
+        last=0;span=None
+        for match in re.finditer(r'[0-9]+(?:[. ][0-9]+)*(?: (?:mm|nm|Ah|V))?',content):
+            if span is None:t.text=content[last:match.start()]
+            else:span.tail=content[last:match.start()]
+            span=node(t,'tspan',font_family='Liberation Sans')
+            span.text=match.group();last=match.end()
+        span.tail=content[last:]
+    else:
+        t.text=content
 
 def latin(x,y,content,size=17,color=MID,end=False):
     txt(x,y,content,size,color,400,end,'Liberation Sans')
@@ -40,7 +52,7 @@ def display(x,y,content,size,color=INK):
 
 def photo(name,x,y,w,h,fit='xMidYMid slice'):
     local = {'campaign':'多地表整机主视觉.png', 'lakeside':'导叶版步道作业.jpg', 'water':'导叶版水面作业.jpg', 'exploded':'导叶版整机分解.jpg', 'hood':'深色测距护罩.jpg','portrait':'整机棚拍终图.jpg', 'intake':'进料机构.jpg', 'safety':'安全控制板.png', 'coil':'岸站发射线圈.png',
-             'soil':'土面吹吸头剖视.jpg','atlas':'感知光域.jpg','rear':'满仓取仓口.jpg','station':'封闭换仓站.jpg','pull':'满仓抽出.jpg','shift':'双仓横移.jpg','insert':'空仓入车.jpg','basket':'集叶箱剖视.png', 'underside':'集叶箱底筛.png'}
+             'soil':'土面吹吸头剖视.jpg','atlas':'感知光域.jpg','rear':'满仓取仓口.jpg','station':'封闭换仓站.jpg','carrier':'双工位换仓台主视觉.png','lake_mode':'工况_水面迎叶.jpg','paved_mode':'工况_铺装刷吸.jpg','soil_mode':'工况_裸土吹吸.jpg','soil_macro':'土面气刀与沉砂腔.jpg','jaws':'抱爪与牵引销.jpg','pull':'满仓抽出.jpg','shift':'双仓横移.jpg','insert':'空仓入车.jpg','basket':'集叶箱剖视.png', 'underside':'集叶箱底筛.png'}
     source = HERE/local[name] if name in local else MODEL/'渲染'/(name+'.jpg')
     data=b64encode(source.read_bytes()).decode('ascii')
     image=node(svg,'image',x=x,y=y,width=w,height=h,preserveAspectRatio=fit)
@@ -73,16 +85,17 @@ def cover():
     global svg
     svg=sheet()
     rect(0,0,W,H,PAPER)
-    # A single product image crosses the colour boundary between shore and water.
-    shape('M740 0H1200V516H387C551 430 581 158 740 0Z','#204640')
-    shape('M694 0H733C577 167 553 401 413 516H385C526 401 562 150 694 0Z','#ba5c37')
-    latin(43,48,'YEXUN   /   FIELD EQUIPMENT',16,COPPER)
-    display(34,220,'叶巡',157,INK)
-    display(44,278,'适应多种地表与水面的',29)
-    display(43,324,'落叶综合清扫系统及基站',35)
-    rule(46,355,116,355,COPPER,3)
-    txt(45,396,'个人选题  /  岸线落叶的持续清扫',21,INK,550)
-    txt(45,427,'用同一个集叶仓，接起步道和湖面两段工作。',17,MID)
+    # A lit vehicle on a full-bleed graphite ground echoes the mechanism portrait on sheet two.
+    rect(0,0,W,517,'#172725')
+    shape('M379 516C568 440 680 213 772 0H1200V516Z','#29463f')
+    node(svg,'path',d='M390 515C555 447 679 223 768 0',fill='none',stroke='#dc865c',stroke_width=3.5)
+    latin(45,52,'YEXUN  /  AMPHIBIOUS SWEEPER',17,'#e7a781')
+    display(34,244,'叶巡',183,'#fff6e7')
+    txt(45,310,'水陆两栖落叶清扫系统',33,'#fff4df',650)
+    rule(47,346,98,346,'#e5a079',3)
+    txt(46,393,'步道上的落叶会再落，湖心的浮叶会漂远。',19,'#e8e7d9')
+    txt(46,424,'同一台机器，从岸上巡扫到水面收集。',19,'#e8e7d9')
+    txt(46,478,'个人选题  /  岸线落叶的持续清扫',17,'#deae8b',550)
     # Soft contact patch under the photographed machine.
     defs=node(svg,'defs')
     gradient=node(defs,'radialGradient',id='vehicle-shadow')
@@ -90,7 +103,7 @@ def cover():
     node(gradient,'stop',offset='1',stop_color='#142620',stop_opacity='0')
     node(svg,'ellipse',cx=820,cy=427,rx=336,ry=60,fill='url(#vehicle-shadow)')
     photo('campaign',352,-40,901,592,'xMidYMid meet')
-    latin(1156,48,'AMPHIBIOUS LEAF COLLECTION',15,'#e5eade',True)
+    latin(1156,48,'PRODUCT DESIGN     /     01',15,'#e5eade',True)
     # The same three material colours identify the terrain under each photograph.
     rect(0,514,1200,250,PAPER)
     for x,im,title,action,accent in [
@@ -176,89 +189,55 @@ def cover():
 def shape(path,fill,**attrs):
     return node(svg,'path',d=path,fill=fill,**attrs)
 
-def atlas(x,y,w):
-    data=json.loads((HERE/'测距投影.json').read_text())
-    h=w*805/1250
-    photo('atlas',x,y,w,h,'xMidYMid meet')
-    for name,(u,v) in {'左舷':(.66,.98),'右舷':(.69,.08),'底部':(.035,.205),'顶部':(.845,.46)}.items():
-        ax,ay=x+w*data[name][0],y+h*data[name][1]
-        tx,ty=x+w*u,y+h*v
-        edge=tx-4 if tx>ax else tx+34
-        node(svg,'path',d=f'M{ax:.1f} {ay:.1f} L{edge:.1f} {ty-5}',fill='none',stroke='#e4e3d4',stroke_width=1.4)
-        node(svg,'circle',cx=ax,cy=ay,r=3.5,fill='#213b36',stroke='#fff1cc',stroke_width=1.3)
-        txt(tx,ty,name,16,WHITE,500)
-
-def swap_plan(x,y,step):
-    """Top view of the vehicle on the left and a two-seat shuttle on the right."""
-    full='#9b492d';empty='#2f695c'
-    def bin_at(cx,cy,loaded):
-        node(svg,'rect',x=x+cx-12,y=y+cy-10,width=24,height=20,rx=2,
-             fill=full if loaded else PAPER,stroke=full if loaded else empty,stroke_width=2.2)
-    # Vehicle outline, docking interface, and the lateral shuttle guide.
-    shape(f'M{x+5} {y+42}q0 -9 10 -9h37v48h-37q-10 0 -10 -9Z','none',stroke='#6f7970',stroke_width=1.5)
-    rule(x+88,y+12,x+88,y+103,'#a3a79a',1.5)
-    for cy in (24,57,90):rule(x+72,y+cy,x+104,y+cy,'#a3a79a',1)
-    bin_at(88,57 if step==0 else 90,True)
-    bin_at(32 if step==2 else 88,24 if step==0 else 57,False)
-    ax,ay,bx,by=[(34,57,68,57),(110,30,110,75),(71,57,50,57)][step]
-    col=full if step<2 else empty
-    rule(x+ax,y+ay,x+bx,y+by,col,2)
-    dx=(bx>ax)-(bx<ax);dy=(by>ay)-(by<ay)
-    shape(f'M{x+bx} {y+by}l{-dx*7-dy*3.5} {-dy*7+dx*3.5}l{dy*7} {-dx*7}Z',col)
-
 def engineering():
     global svg
     svg=sheet()
     rect(0,0,W,H,PAPER)
-    # Curved boundary carries the cover identity into the optical plan.
-    shape('M631 0H1200V487H513C536 383 490 129 631 0Z','#173331')
-    latin(44,47,'YEXUN   /   SYSTEM DESIGN',16,COPPER)
-    display(40,112,'巡扫感知与岸边换仓',48)
-    photo('hood',45,136,188,105)
-    txt(250,166,'深色近红外光窗',22,INK,650)
-    txt(250,197,'环窗对准 940 nm 测距光路。',17,MID)
-    txt(250,222,'压盖护住窗沿，内部独立隔光。',17,MID)
-    txt(45,274,'步道导航',23,COPPER,650)
-    txt(45,305,'前视双目估算距离，侧舷超声波补测近障。',20,MID)
-    txt(45,349,'水面避障',23,COPPER,650)
-    txt(45,380,'反光、水波干扰光学测距。近障无法确认时，',20,MID)
-    txt(45,408,'停止集叶并逐步撤去推力。',20,MID)
-    txt(773,28,'八向水平测距与上下测头',18,'#d3e1d6',600)
-    atlas(601,37,583)
-    rule(623,438,663,438,'#86d9c5',3);txt(675,444,'环向测距',17,WHITE)
-    rule(817,438,857,438,'#ffac70',3);txt(869,444,'前向双目',17,WHITE)
-    txt(45,459,'光域表示设计朝向。相机支脚遮挡部分下缘，实窗透光率待测。',16,MID)
-    photo('station',0,487,776,462)
-    shape('M748 487H1200V949H688C681 849 757 685 748 487Z',PAPER)
-    latin(779,539,'RECOVERY STATION',15,COPPER)
-    display(777,600,'岸边集叶回收站',37)
-    txt(779,645,'操作员划定作业区、选定工况。',20,MID)
-    txt(779,677,'车辆满仓回站，沿导轨倒入对接位置。',19,MID)
-    photo('rear',774,709,165,121,'xMidYMid meet')
-    txt(949,742,'后侧取仓口',21,INK,650)
-    txt(949,778,'隔离驱动后开盖，',17,MID)
-    txt(949,805,'水平取走满仓。',17,MID)
-    rule(777,850,1154,850,LINE)
-    txt(777,885,'换仓前确认光幕有效、站内无人、后盖锁止。',17,MID)
-    # The three positions share one track, with the direction read from left to right.
-    rect(0,949,1200,310,'#e7e4d9')
-    display(43,993,'水平换仓',31)
-    rect(281,969,16,13,'#9b492d');txt(305,983,'满仓',17,MID)
-    node(svg,'rect',x=371,y=969,width=16,height=13,fill=PAPER,stroke='#2f695c',stroke_width=2)
-    txt(396,983,'空仓',17,MID)
-    txt(1154,987,'换位俯视示意  /  仓口最小平面间距 258 mm（计算）',18,MID,400,True)
-    for i,(im,title,caption) in enumerate([
-        ('pull','抽出满仓','拉钩沿纵轨抽出 1 050 mm。'),
-        ('shift','横移换位','横移台把空仓送到车尾。'),
-        ('insert','送回空仓','推仓锁紧后，检查充电条件。')]):
-        x=45+378*i
-        photo(im,x,1009,226,149)
-        swap_plan(x+234,1024,i)
-        rule(x,1170,x+352,1170,'#9c5a3b',1.6)
-        node(svg,'circle',cx=x+5,cy=1170,r=4.5,fill=COPPER)
-        if i<2:shape(f'M{x+354} 1167l7 3-7 3Z',COPPER)
-        txt(x,1204,title,24,INK,700)
-        txt(x,1235,caption,18,MID)
+    # Water is the lead image. A gently sloped crop keeps the collection throat in view.
+    rect(0,0,1200,494,'#183732')
+    defs=node(svg,'defs');clip=node(defs,'clipPath',id='water-cut')
+    node(clip,'path',d='M524 0H1200V494H374C454 390 416 181 524 0Z')
+    photo('lake_mode',350,0,850,494,'xMidYMid slice');svg[-1].set('clip-path','url(#water-cut)')
+    node(svg,'path',d='M522 0C416 181 454 390 372 494',fill='none',stroke='#c88761',stroke_width=3)
+    latin(44,52,'YEXUN   /   OPEN WATER',16,'#e8ac82')
+    display(39,163,'水面集叶',82,'#fff5de')
+    txt(45,224,'浮堰迎叶，筛缝排水。',29,'#fff2db',600)
+    txt(46,280,'车尾朝向漂浮物，双推进器缓速接近。',19,'#e3e8dc')
+    txt(46,311,'浮堰随水位起伏，将浮叶引入集叶仓。',19,'#e3e8dc')
+    rule(47,350,99,350,'#e6a276',3)
+    latin(45,412,'5 mm',44,'#fff6e3')
+    txt(46,448,'侧筛与底筛的设计缝宽',19,'#e1e9dd')
+    display(41,562,'陆地清扫',42)
+    txt(1154,554,'按已标定作业区或人工选择模式；地表不确定时停吹。',19,MID,400,True)
+    for x,im,title,detail,mechanism,first,second,third,accent in [
+        (43,'paved_mode','硬质步道 · 滚刷与侧吸','intake','滚刷 / 输送带',
+         '关闭吹气。边刷聚拢落叶，内置滚刷把', '整叶送上输送带，侧吸口补拾细碎叶片。','电流升高、转速下降时，停刷检查喂入口。','#385c52'),
+        (610,'soil_mode','裸土与草边 · 罩内吹吸','soil_macro','气刀 / 沉砂腔',
+         '停用滚刷和边刷，先建立负压。狭缝气流','掀起叶缘，上方吸口接叶，较重砂粒沉降。','持续扬尘或吸头将触地时，停吹退出。','#a64f2f')
+    ]:
+        rule(x,582,x+544,582,accent,2.5)
+        photo(im,x,597,544,292,'xMidYMid slice')
+        txt(x,936,title,30,INK,650)
+        photo(detail,x,958,158,104,'xMidYMid slice')
+        txt(x,1090,mechanism,16,MID,550)
+        txt(x+174,984,first,18,MID)
+        txt(x+174,1016,second,18,MID)
+        txt(x+174,1057,third,16,accent,550)
+    # The dock is a short return step after the three cleaning modes.
+    rect(0,1114,782,156,'#e7e4d9')
+    rect(782,1114,418,156,'#24413b')
+    txt(41,1152,'岸站水平换仓',27,INK,700)
+    photo('station',40,1166,133,81)
+    for x,k,cap in ((186,'pull','抽出满仓'),(306,'shift','横移对位'),(426,'insert','送回空仓')):
+        photo(k,x,1164,109,65);txt(x,1250,cap,15,MID,550)
+    txt(552,1184,'托辊承重，抱爪牵引。',17,INK,600)
+    txt(552,1211,'空仓锁定后检查充电条件。',16,MID)
+    txt(552,1238,'维护取仓须先隔离驱动。',16,MID)
+    photo('hood',800,1134,83,56)
+    txt(896,1153,'深色近红外光窗',19,'#fff4df',650)
+    txt(896,1180,'940 nm · 八向水平测距',16,'#e4eadc')
+    txt(800,1217,'陆用双目、侧舷超声波补盲。水面强反光时，',16,'#e4eadc')
+    txt(800,1243,'近障无法确认即停止收集、撤去推力。',16,'#e4eadc')
     display(43,1315,'中控、配电与充电',37)
     modules=[
         ('safety','车载中控','独立安全控制板 · 安装示意',
@@ -285,7 +264,7 @@ def engineering():
         txt(x,1510,' → '.join(lines[0]),18,COPPER,550)
         for j,line in enumerate(lines[1:]):txt(x,1540+j*24,line,17,MID)
     txt(45,1623,'验证范围　已检查名义视场与换仓几何；湿叶负载、土面扬尘、光幕停机距离和充电温升待试验。',16,MID)
-    footer('02','机电结构  /  水陆作业与回站')
+    footer('02','硬质步道 · 裸土与草边 · 开阔水面')
     return save('02_结构与使用')
 
 if __name__ == '__main__':
@@ -296,6 +275,10 @@ if __name__ == '__main__':
             subprocess.run(['inkscape',str(src),'--export-filename='+str(pdf)],check=True)
             with fitz.open(pdf) as one: book.insert_pdf(one)
             book[-1].get_pixmap(matrix=fitz.Matrix(1.65,1.65)).save(HERE/f'A3_{i}.jpg',jpg_quality=92)
-    book.set_metadata({'title':'叶巡｜适应多种地表与水面的落叶综合清扫系统及基站','subject':'个人方案 / 水陆两栖落叶清扫机'})
+    book.set_metadata({'title':'叶巡','subject':'个人方案 / 水陆两栖落叶清扫机'})
     book.save(HERE/'Yexun_Product_A3.pdf',garbage=4,deflate=True)
     book.close()
+    from PIL import Image
+    with Image.open(HERE/'A3_1.jpg') as cover_image:
+        band=round(cover_image.height*514/H)
+        cover_image.crop((0,0,cover_image.width,band)).save(HERE/'叶巡展览主图.jpg',quality=94,subsampling=0)
