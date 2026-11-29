@@ -1,6 +1,8 @@
 # 叶巡 · 水陆两栖落叶清扫机
 
-Blender 建模、A3 产品展板、机械与电气结构、路径规划与视觉台架程序。当前修订为 **L**。点击下面两张展板可在 GitHub 中放大阅读。
+**课程提交版**　[两张 A3 产品展示海报](工程/RevM/外观展板迭代/课程产品展板/Yexun_Product_A3.pdf) · [手机预览及可编辑源文件](工程/RevM/外观展板迭代/课程产品展板/README.md)
+
+Blender 建模、A3 产品展板、机械与电气结构、路径规划与视觉台架程序。以下为 **Rev L** 归档。点击下面两张展板可在 GitHub 中放大阅读。
 
 [![产品设计展板](preview/design.jpg)](preview/design.jpg)
 [![机械与控制展板](preview/engineering.jpg)](preview/engineering.jpg)
