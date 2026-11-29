@@ -1,6 +1,7 @@
 """Produce the fixed-camera service sequence, plus native, half-sectioned coupling insets."""
 from pathlib import Path
 import json
+import hashlib
 import math
 import os
 import shutil
@@ -59,7 +60,7 @@ def photograph(original,model,states,groups,motions,spring_points,parts,out):
     camera=bpy.data.objects.new('维修视点',bpy.data.cameras.new('维修摄影'));studio.collection.objects.link(camera);studio.camera=camera
     camera.data.clip_start=.001
     selections=[('锁紧',states[0][1]),('退锁',next(st for role,st in states if role=='托架下移、公插解锁' and abs(st['drop']-2.)<1e-4)),('分离',next(st for role,st in states if role=='托架下移' and abs(st['drop']-52)<1e-4))]
-    coord={}
+    coord={'总装SHA256':hashlib.sha256(model.read_bytes()).hexdigest()}
     with TemporaryDirectory() as tmp:
         root=Path(tmp)
         spring_refs={ob:[v.co.copy() for v in ob.data.vertices] for subset in (product,section) for n,ob in subset.items() if groups[n]=='spring'}
@@ -138,5 +139,6 @@ def compose(root,out):
         line=item[3];pivot=13 if i==2 else 12
         text(x+148,762,line[:pivot],19,ink);text(x+148,792,line[pivot:],19,ink)
     text(45,850,'名义装配动作  ·  指腹和工具空间、解锁力、压紧力及密封均需样机复核。',19,gray)
-    img.save(out/'吸头快拆操作三步.jpg',quality=94,subsampling=0)
+    meta=Image.Exif();meta[270]='Yexun RevM service sequence. Native assembly SHA256 '+coords['总装SHA256']
+    img.save(out/'吸头快拆操作三步.jpg',quality=94,subsampling=0,exif=meta)
 if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1]=='--compose':compose(sys.argv[2],sys.argv[3])

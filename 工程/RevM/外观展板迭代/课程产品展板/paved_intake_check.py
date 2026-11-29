@@ -1,6 +1,7 @@
 """Check the installed air head on the current vehicle. Run in Blender with -P."""
 from pathlib import Path
 import math
+import hashlib
 import json
 import bpy
 from mathutils import Vector, Matrix
@@ -70,7 +71,9 @@ def inspect(scene):
     bottom=max(bounds(part('吸头承力法兰'))[2])
     top=min(bounds(part('固定承力法兰'))[2])
     gasket=bounds(part('矩形外缘面密封'))[2]
+    source=Path(bpy.data.filepath)
     record={
+        '总装文件':source.name,'总装SHA256':hashlib.sha256(source.read_bytes()).hexdigest(),
         '版本与边界':'静止装配，尺寸单位 mm。新增件为布置假设；材料硬度、螺纹及锁紧预载、回风压力、排量、密封、水密、泥沙耐久、拆装可达性和承载均待选型或样机试验。',
         '原界面':'吹吸头与上升管交界 z=134。原管道净孔 84×50。气刀开放侧加装过渡接头。气刀头为纯气路，穿板母接头上端为待对接的洁净回风支路。',
         '新增或改形零件数':len(own),'静止对照在车网格数':len(others),'对照候选网格数':len(candidates),
