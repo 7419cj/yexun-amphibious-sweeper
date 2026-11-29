@@ -39,7 +39,7 @@ for o in list(s.objects):
         offset=(0,0,0)
     elif n.startswith(('rail_','crossmember_','internal_','L.Wheel.','wheel_mount','L.Scan.','pickup_drum','roller_strip','incline_belt','belt_flight','conveyor_cheek','guarded_water_thruster')):
         offset=(0,0,0)
-    elif n.startswith(('L.Top.','冠','环向','收发','通道挡','底座压','压盖紧固','颈部包')):
+    elif n.startswith(('L.Top.','冠','环向','收发','通道挡','底座压','压盖紧固','颈部包','RoofSeat.','nav_','oak_','camera_foot_','cam_window_','cam_barrel_','gnss_')):
         offset=(0,.32,1.22)
     if offset is not None:
         ob=o.copy();m=o.matrix_world.copy();ob.parent=None;ob.animation_data_clear()

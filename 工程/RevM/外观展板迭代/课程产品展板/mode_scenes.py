@@ -23,8 +23,11 @@ def scatter_leaves(positions):
         for u,half in [(0,.018),(.13,.40),(.29,.83),(.48,1),(.69,.86),(.85,.51),(1,.009)]:
             for side in (-1,0,1):
                 v=w*half*side
-                verts.append((x+u*l*math.cos(a)-v*math.sin(a),y+u*l*math.sin(a)+v*math.cos(a),
-                              z+.001+(1-abs(side))*curl*half+curl*(u-.44)**2+abs(side)*.001))
+                px=x+u*l*math.cos(a)-v*math.sin(a)
+                py=y+u*l*math.sin(a)+v*math.cos(a)
+                base_z=surface_height(px,py)+.0006 if mode=='water' else z
+                rise=.001+(1-abs(side))*curl*half+curl*(u-.44)**2+abs(side)*.001
+                verts.append((px,py,base_z+rise))
         for j in range(6):
             for h in (0,1):
                 p=start+j*3+h;faces.append((p,p+1,p+4,p+3));shade.append(k)
@@ -46,12 +49,48 @@ def earth_material():
     nt.links.new(tex.outputs['Fac'],ramp.inputs[0]);nt.links.new(ramp.outputs[0],shader.inputs['Base Color']);return m
 if mode=='water':
     for o in list(scene.objects):
-        if o.name.startswith('STAGE far bank'):bpy.data.objects.remove(o,do_unlink=True)
-    ground('far water',-160,160,3.799,160,.62157,ctx['water'])
-    pts=[(rng.uniform(1.06,3.8),rng.gauss(.05,.43),.624) for i in range(64)]
-    pts.extend((rng.uniform(.93,1.17),rng.uniform(-.15,.20),.6235) for i in range(9))
-    scatter_leaves(pts)
-    look((5.45,-4.28,3.18),(.35,.01,.69),65)
+        if o.name.startswith(('STAGE far bank','STAGE lake','STAGE autumn leaf')):
+            bpy.data.objects.remove(o,do_unlink=True)
+    waterline=.62158
+    radius=4.3
+    def surface_height(x,y):
+        edge=min(1.,max(0.,(radius-max(abs(x),abs(y)))/.55))
+        waves=.0033*math.sin(12*x+8*y+.9*math.sin(y*1.5))+.0013*math.sin(21*y-6*x)
+        for u,v in ((.90,.71),(.90,-.71),(-1.01,.76),(-1.01,-.76)):
+            dist=math.hypot(x-u,(y-v)*1.11)
+            waves+=.0043*math.sin(58*dist)*math.exp(-2.65*dist)
+        return waterline+waves*edge
+    divisions=254
+    grid=[-radius+2*radius*i/divisions for i in range(divisions+1)]
+    pts=[(x,y,surface_height(x,y)) for x in grid for y in grid]
+    stride=divisions+1
+    faces=[(i*stride+j,(i+1)*stride+j,(i+1)*stride+j+1,i*stride+j+1)
+           for i in range(divisions) for j in range(divisions)]
+    surface=poly('local lake surface',pts,faces,ctx['water'])
+    for f in surface.data.polygons:f.use_smooth=True
+    for i,(xmin,xmax,ymin,ymax) in enumerate(((-160,-radius,-160,160),(radius,160,-160,160),
+            (-radius,radius,-160,-radius),(-radius,radius,radius,160))):
+        ground('far water '+str(i),xmin,xmax,ymin,ymax,waterline,ctx['water'])
+
+    # Seen from the stern, the receiving weir is between the pale hull shoulders.
+    # Sparse leaves at the margins and a loose windrow approaching the mouth keep that opening visible.
+    water_mat=ctx['water']
+    bs=water_mat.node_tree.nodes.get('Principled BSDF')
+    bs.inputs['Base Color'].default_value=(.026,.065,.062,1)
+    bs.inputs['Metallic'].default_value=.22
+    bs.inputs['Roughness'].default_value=.19
+    for node in water_mat.node_tree.nodes:
+        if node.type=='BUMP':
+            node.inputs['Distance'].default_value=.006
+            node.inputs['Strength'].default_value=.18
+    pts=[]
+    for i in range(43):
+        x=rng.uniform(.99,3.15)
+        y=rng.gauss(.04+.16*math.sin((x-.9)*2.8),.04+.13*(x-.9))
+        pts.append((x,y,.6230))
+    pts.extend((rng.uniform(1.14,2.7),rng.choice((-1,1))*rng.uniform(.48,1.53),.6230) for _ in range(10))
+    scatter_leaves([(x,y,surface_height(x,y)+.0006) for x,y,_ in pts])
+    look((5.42,-3.14,2.68),(.31,-.04,.72),57)
     title='工况_水面迎叶'
 else:
     for o in list(scene.objects):
@@ -88,6 +127,6 @@ else:
         look((-4.27,-3.95,2.44),(-.25,-.05,.47),60)
         title='工况_裸土吹吸'
     scatter_leaves(pts)
-scene.cycles.samples=22;scene.view_settings.exposure=-.42
+scene.cycles.samples=36 if mode=='water' else 22;scene.view_settings.exposure=-.42
 scene.render.resolution_x=1500;scene.render.resolution_y=920
 scene.render.filepath=str(root/(title+'.jpg'));bpy.ops.render.render(write_still=True)

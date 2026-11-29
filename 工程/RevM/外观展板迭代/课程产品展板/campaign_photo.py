@@ -15,7 +15,7 @@ scene.view_settings.exposure=-.74
 scene.render.film_transparent=True
 scene.render.resolution_x,scene.render.resolution_y=1850,1320
 scene.render.resolution_percentage=100
-scene.render.engine='CYCLES';scene.cycles.samples=44;scene.cycles.use_denoising=False
+scene.render.engine='CYCLES';scene.cycles.samples=40;scene.cycles.use_denoising=False
 scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGBA'
 scene.render.filepath=str(root/'多地表整机主视觉.png')
 bpy.ops.render.render(write_still=True)
