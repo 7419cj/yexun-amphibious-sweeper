@@ -80,9 +80,11 @@ def cover():
     shape('M564 0h8L390 513h-8Z','#c67e54')
     latin(44,55,'YEXUN   /   FIELD EQUIPMENT',16,'#dfb18c')
     display(32,221,'叶巡',146,'#fbf6e9')
-    display(43,283,'多地表与水面落叶清扫回收系统',29,'#fbf6e9')
-    rule(45,329,103,329,'#e3ab79',3)
-    txt(44,383,'两栖清扫机与自动换仓基站',23,'#efece0')
+    display(43,271,'适应多种地表与水面的',29,'#fbf6e9')
+    display(43,315,'落叶综合清扫系统及基站',34,'#fbf6e9')
+    rule(45,350,103,350,'#e3ab79',3)
+    txt(44,394,'个人选题  /  岸线落叶的持续清扫',21,'#efece0')
+    txt(44,430,'以同一集叶仓衔接地面清扫与水面打捞。',18,'#c9d4c8')
     latin(44,474,'LEAF COLLECTION SYSTEM',14,'#c9d4c8')
     # Put each pickup principle directly under the corresponding operating view.
     rect(0,513,1200,250,'#304a45')
@@ -110,14 +112,15 @@ def cover():
     rule(45,1185,606,1185,LINE,1.5)
     display(43,1234,'前期提出的三个初步问题',32)
     questions=[
-        '落叶量大且持续飘落，怎样减少人工反复清扫？',
-        '落叶漂到岸边够不到的水面，怎样收叶并排走湖水？',
-        '湿叶装满后仓体沉重，怎样取走满仓并尽快恢复清扫？',
+        ('落叶持续飘落，怎样减少人工反复清扫？','个人选题　按作业区循环巡扫，满仓后回站换仓。'),
+        ('落叶漂到湖心，岸边够不到，怎样打捞？','水面方案　双推进器驱动车体靠近浮叶，浮堰随水面起伏。'),
+        ('湿叶满仓后，怎样搬运并尽快恢复清扫？','回收方案　拉钩沿轨抽出满仓，横移台将空仓送到车尾。'),
     ]
-    for i,question in enumerate(questions,1):
-        yy=1290+51*(i-1)
+    for i,(question,decision) in enumerate(questions,1):
+        yy=1275+65*(i-1)
         latin(45,yy,f'0{i}',20,COPPER)
-        txt(94,yy,question,19,INK,500)
+        txt(89,yy,question,20,INK,620)
+        txt(89,yy+23,decision,17,MID)
 
     # One large section and an independent underside view expose both drainage surfaces.
     rect(641,779,515,634,'#e9e5da')
@@ -202,8 +205,8 @@ def engineering():
     photo('station',0,615,693,390)
     shape('M651 615H1200V1005H608Z',PAPER)
     display(691,685,'岸边集叶回收站',38)
-    txt(694,728,'车辆从铜橙色导入口倒入，沿低位导轨对正。',19,MID)
-    txt(694,760,'石墨灰回收单元包住双仓横移台。',19,MID)
+    txt(694,728,'操作员划定作业区、选定工况，车辆开始巡扫。',19,MID)
+    txt(694,760,'满仓后倒入基站，沿低位导轨对正换仓工位。',19,MID)
     photo('rear',683,785,218,166,'xMidYMid meet')
     txt(915,819,'后侧取仓口',22,COPPER,700)
     txt(915,854,'驱动隔离后，维护人员',17,MID)
@@ -211,6 +214,7 @@ def engineering():
     txt(915,910,'水平取走满仓。',17,MID)
     txt(685,969,'换仓前须确认入口光幕、站内无人及后盖锁止。',16,MID)
     display(43,1289,'中控、配电与充电',33)
+    txt(1151,1286,'几何复核　两仓水平换位，仓口最小平面间距 258 mm。',17,MID,400,True)
     modules=[
         ('safety','车载中控','独立安全控制板 · 安装示意',
          [('测距探头','车载主机','驱动器'),
@@ -256,6 +260,6 @@ if __name__ == '__main__':
             subprocess.run(['inkscape',str(src),'--export-filename='+str(pdf)],check=True)
             with fitz.open(pdf) as one: book.insert_pdf(one)
             book[-1].get_pixmap(matrix=fitz.Matrix(1.65,1.65)).save(HERE/f'A3_{i}.jpg',jpg_quality=92)
-    book.set_metadata({'title':'叶巡｜多地表与水面落叶清扫回收系统','subject':'个人方案 / 水陆两栖落叶清扫机'})
+    book.set_metadata({'title':'叶巡｜适应多种地表与水面的落叶综合清扫系统及基站','subject':'个人方案 / 水陆两栖落叶清扫机'})
     book.save(HERE/'Yexun_Product_A3.pdf',garbage=4,deflate=True)
     book.close()
