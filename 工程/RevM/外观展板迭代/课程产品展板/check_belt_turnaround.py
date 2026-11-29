@@ -1,7 +1,7 @@
 """Independent-drive worst phase at the tail from the actual installed CAD section."""
 import argparse,json,math
 from pathlib import Path
-from simulate_belt_transfer import Section,vec,V,dot,axis,hull,PREFIX
+from simulate_belt_transfer import Section,vec,V,dot,axis,hull,PREFIX,read_geometry
 
 def poly_intersection(subject,border):
     # Both convex polygons are CCW; clip only to show a real simultaneously attainable witness.
@@ -57,4 +57,4 @@ def inspect(data):
             '范围':'独立驱动的最不利相位，名义尺寸、刚性截面，剖面位于纵向中线。没有计算弹性变形、装配误差、轴挠度和石块卷入。正净空给出该对部件在相同宽度的恒截面内的名义间隔。'}
 if __name__=='__main__':
     cli=argparse.ArgumentParser();cli.add_argument('section',type=Path);cli.add_argument('out',type=Path);a=cli.parse_args()
-    d=inspect(json.loads(a.section.read_text()));a.out.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n');print(d['最不利相位名义径向净空_mm'],d['真实截面干涉姿态示例'])
+    d=inspect(read_geometry(a.section));a.out.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n');print(d['最不利相位名义径向净空_mm'],d['真实截面干涉姿态示例'])

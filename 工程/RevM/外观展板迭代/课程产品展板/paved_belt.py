@@ -46,6 +46,64 @@ def key_profile(mode):
     return pts+[(-3,z),(3,z)]
 
 
+def make_plate(fab,name,boundary,holes,y0,y1,mat,edge=.5,rail_relief=False,project=xyz):
+    # Constrained triangulation keeps the pin, mounting and slot apertures through the solid.
+    def ccw(poly):
+        area=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(poly,poly[1:]+poly[:1]))
+        return poly if area>0 else list(reversed(poly))
+    out=ccw(boundary);holes=[ccw(h) for h in holes];loops=[out]+holes
+    points=[Vector(p) for loop in loops for p in loop]
+    edges=[];j=0
+    for loop in loops:
+        edges.extend((j+i,j+(i+1)%len(loop)) for i in range(len(loop)));j+=len(loop)
+    if rail_relief:
+        # 3.5 mm deep local rebates at the crossed chassis rail, with 2 mm vertical clearance.
+        for railz in (329,399):
+            j=len(points)
+            for u in (-850,850):points.append(Vector((u,(railz-535-SHIFT_Z-u*S)/C)))
+            edges.append((j,j+1))
+    vv,_,tri,*_=geometry.delaunay_2d_cdt(points,edges,[],1,1e-5)
+    vv=[(v.x,v.y) for v in vv]
+    y0,y1=sorted((y0,y1));faces=[];verts=[];index={};interface={}
+    def vertex(i,y):
+        k=(i,y)
+        if k not in index:
+            index[k]=len(verts);verts.append(project(vv[i][0],y,vv[i][1]))
+        return index[k]
+    for t in tri:
+        mid=tuple(sum(vv[i][a] for i in t)/len(t) for a in range(2))
+        if not inside(mid,out) or any(inside(mid,h) for h in holes):continue
+        z=535+SHIFT_Z+mid[0]*S+mid[1]*C
+        lo,hi=y0,y1
+        if rail_relief and 329<z<399:
+            if hi<0:lo+=3.5
+            else:hi-=3.5
+        faces.extend([tuple(vertex(i,lo) for i in t),tuple(vertex(i,hi) for i in reversed(t))])
+        for i,j in zip(t,t[1:]+t[:1]):
+            pair=tuple(sorted((i,j)))
+            if pair not in interface:interface[pair]=(i,j,lo,hi);continue
+            _,_,lo2,hi2=interface.pop(pair)
+            for l,h,sign in [(min(lo,lo2),max(lo,lo2),lo<lo2),(min(hi,hi2),max(hi,hi2),hi>hi2)]:
+                if h-l<1e-8:continue
+                wall=(vertex(i,l),vertex(i,h),vertex(j,h),vertex(j,l))
+                faces.append(wall if sign else tuple(reversed(wall)))
+    for i,j,lo,hi in interface.values():
+        faces.append((vertex(i,lo),vertex(i,hi),vertex(j,hi),vertex(j,lo)))
+    return fab.mesh(PREFIX+name,verts,faces,mat,edge=edge*.001)
+
+def make_cheek(fab,sid,side,frame,extra_holes=()):
+    drive=550;tail=-550
+    outer=rect(15*S,15*C,1160,125)
+    bracket_stations=(-100,102)
+    mount_holes=[circle(u+d,-32,3.4,24) for u in bracket_stations for d in (-12,12)]
+    # Slots are along the belt, with 5 mm of adjustment on either side of nominal.
+    tension_slots=[capsule(tail+18,k,4.3,5) for k in (-28,28)]
+    drive_holes=[circle(drive+d,z,3.4,24) for d,z in ((-22,-24),(22,-24),(-22,24),(22,24))]
+    holes=[circle(drive,0,13),capsule(tail,0,13,5)]+drive_holes+tension_slots+mount_holes
+    holes += [circle(tail+60,z,2.7,20) for z in (-18,-4)]
+    return make_plate(fab,'侧板.'+sid,outer,holes+list(extra_holes),side*284,side*306,frame,1.2,rail_relief=True)
+
+
 def install(scene):
     """Called after the M.2 machine and intake are linked into the RevM scene."""
     if scene.collection.children.get(GROUP):
@@ -72,50 +130,8 @@ def install(scene):
     copper=finish('M04 / 调整与快拆识别',(.46,.18,.056),.69,.30)
     rubber=finish('M04 / 接触密封及线缆',(.017,.023,.021),.03,.51)
 
-    def plate(name,boundary,holes,y0,y1,mat,edge=.5,rail_relief=False,project=xyz):
-        # Constrained triangulation keeps the pin, mounting and slot apertures through the solid.
-        def ccw(poly):
-            area=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(poly,poly[1:]+poly[:1]))
-            return poly if area>0 else list(reversed(poly))
-        out=ccw(boundary);holes=[ccw(h) for h in holes];loops=[out]+holes
-        points=[Vector(p) for loop in loops for p in loop]
-        edges=[];j=0
-        for loop in loops:
-            edges.extend((j+i,j+(i+1)%len(loop)) for i in range(len(loop)));j+=len(loop)
-        if rail_relief:
-            # 3.5 mm deep local rebates at the crossed chassis rail, with 2 mm vertical clearance.
-            for railz in (329,399):
-                j=len(points)
-                for u in (-850,850):points.append(Vector((u,(railz-535-SHIFT_Z-u*S)/C)))
-                edges.append((j,j+1))
-        vv,_,tri,*_=geometry.delaunay_2d_cdt(points,edges,[],1,1e-5)
-        vv=[(v.x,v.y) for v in vv]
-        y0,y1=sorted((y0,y1));faces=[];verts=[];index={};interface={}
-        def vertex(i,y):
-            k=(i,y)
-            if k not in index:
-                index[k]=len(verts);verts.append(project(vv[i][0],y,vv[i][1]))
-            return index[k]
-        for t in tri:
-            mid=tuple(sum(vv[i][a] for i in t)/len(t) for a in range(2))
-            if not inside(mid,out) or any(inside(mid,h) for h in holes):continue
-            z=535+SHIFT_Z+mid[0]*S+mid[1]*C
-            lo,hi=y0,y1
-            if rail_relief and 329<z<399:
-                if hi<0:lo+=3.5
-                else:hi-=3.5
-            faces.extend([tuple(vertex(i,lo) for i in t),tuple(vertex(i,hi) for i in reversed(t))])
-            for i,j in zip(t,t[1:]+t[:1]):
-                pair=tuple(sorted((i,j)))
-                if pair not in interface:interface[pair]=(i,j,lo,hi);continue
-                _,_,lo2,hi2=interface.pop(pair)
-                for l,h,sign in [(min(lo,lo2),max(lo,lo2),lo<lo2),(min(hi,hi2),max(hi,hi2),hi>hi2)]:
-                    if h-l<1e-8:continue
-                    wall=(vertex(i,l),vertex(i,h),vertex(j,h),vertex(j,l))
-                    faces.append(wall if sign else tuple(reversed(wall)))
-        for i,j,lo,hi in interface.values():
-            faces.append((vertex(i,lo),vertex(i,hi),vertex(j,hi),vertex(j,lo)))
-        return fab.mesh(PREFIX+name,verts,faces,mat,edge=edge*.001)
+    from functools import partial
+    plate=partial(make_plate,fab)
 
     def axis(name,u,n,y0,y1,r,mat,hole=0,steps=48):
         return fab.shaft(PREFIX+name,xyz(u,y0,n),xyz(u,y1,n),r*.001,mat,bore=hole*.001,n=steps)
@@ -129,17 +145,10 @@ def install(scene):
         return ob
 
     drive=550;tail=-550
-    outer=rect(15*S,15*C,1160,125)
     bracket_stations=(-100,102)
     for side in (-1,1):
         sid='左' if side<0 else '右'
-        mount_holes=[circle(u+d,-32,3.4,24) for u in bracket_stations for d in (-12,12)]
-        # Slots are along the belt, with 5 mm of adjustment on either side of nominal.
-        tension_slots=[capsule(tail+18,k,4.3,5) for k in (-28,28)]
-        drive_holes=[circle(drive+d,z,3.4,24) for d,z in ((-22,-24),(22,-24),(-22,24),(22,24))]
-        holes=[circle(drive,0,13),capsule(tail,0,13,5)]+drive_holes+tension_slots+mount_holes
-        holes += [circle(tail+60,z,2.7,20) for z in (-18,-4)]
-        cheek=plate('侧板.'+sid,outer,holes,side*284,side*306,frame,1.2,rail_relief=True)
+        cheek=make_cheek(fab,sid,side,frame)
         tagged(cheek,'原侧板外廓，含尾轮调节槽')
         for station in bracket_stations:
             u=station

@@ -30,9 +30,12 @@ from paved_brush import fit_vehicle as fit_main_brush
 from paved_side import install as fit_side_brushes
 from paved_belt import install as fit_conveyor
 from paved_intake import install as fit_intake_joint
+from low_profile_belt import install as fit_moulded_belt
+from pickup_shoe import install as fit_pickup_guides
 
 for group, build in [('主滚刷',fit_main_brush),('侧刷',fit_side_brushes),
-                     ('斜输送带',fit_conveyor),('可拆吸头',fit_intake_joint)]:
+                     ('斜输送带',fit_conveyor),('可拆吸头',fit_intake_joint),
+                     ('斜输送带', fit_moulded_belt), ('斜输送带', fit_pickup_guides)]:
     previous=set(assembly.objects)
     build(assembly)
     for part in set(assembly.objects)-previous:

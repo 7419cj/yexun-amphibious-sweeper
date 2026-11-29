@@ -44,6 +44,12 @@
     "Paved.Belt.轴端挡圈.张紧端.右",
     "Paved.Belt.轴端挡圈.张紧端.左",
     "Paved.Belt.闭环输送带",
+    "Pickup.Shoe.尾鼓上游导罩",
+    "Pickup.Shoe.顺行低唇与滚刷后下承接弧板",
+    "ShoeMount.下托内侧耳.右",
+    "ShoeMount.下托内侧耳.左",
+    "ShoeMount.下托焊接翼缘.右",
+    "ShoeMount.下托焊接翼缘.左",
     "Side.Deck / 侧刷安装桥穿孔",
     "Side.Deck / 侧裙后缘出料口",
     "Side.L.刷盘_六方驱动孔",
@@ -283,6 +289,6 @@
   },
   "总装文件": {
     "名称": "叶巡_多地表清扫总装.blend",
-    "SHA256": "027a0a4b9fd50f8b9a42d8a1a6fa9e5217f6227a7d687a654af061f87c39e67d"
+    "SHA256": "77cd7561ee2c1a063103eb4d614bf48e1a0991cb842a499b7ed233789b44763e"
   }
 }
