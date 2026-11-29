@@ -1,0 +1,86 @@
+from pathlib import Path
+import json,math,base64,io,subprocess
+from html import escape
+from PIL import Image
+p=Path(__file__).parent;dst=p.parents[1]/'shared/downloads'
+bg='#f7f5ee';dark='#172e29';green='#3e6959';dim='#4c6059';linec='#acb9b0';orange='#ad5c30'
+def start():
+ global s
+ s=['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="297mm" height="420mm" viewBox="0 0 1120 1584">'];rect(0,0,1120,1584,bg)
+def rect(x,y,w,h,c):s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>')
+def tx(x,y,v,size=18,c=dark,weight=400,anc='start',font='Noto Sans CJK SC'):
+ s.append(f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" font-weight="{weight}" fill="{c}" text-anchor="{anc}">{escape(v)}</text>')
+def line(x,y,X,Y,col=linec,w=1):s.append(f'<line x1="{x}" y1="{y}" x2="{X}" y2="{Y}" stroke="{col}" stroke-width="{w}"/>')
+def lines(x,y,vs,sz=16,dy=24,c=dim):
+ for i,v in enumerate(vs):tx(x,y+dy*i,v,sz,c)
+def photo(n,x,y,w,h,trim=False,fill=False):
+ file=p/(n+'.png')
+ if not file.exists():file=Path('/workspace/RevD/release')/(n+'.png')
+ im=Image.open(file)
+ if im.mode=='RGBA' and trim:im=im.crop(im.getchannel('A').getbbox())
+ bb=io.BytesIO();fmt='png'
+ if 'A' not in im.getbands() or im.getchannel('A').getextrema()==(255,255):fmt='jpeg';im=im.convert('RGB')
+ im.save(bb,fmt,quality=93)
+ s.append(f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 {w} {h}" overflow="hidden"><image width="{w}" height="{h}" preserveAspectRatio="xMidYMid {"slice" if fill else "meet"}" xlink:href="data:image/{fmt};base64,{base64.b64encode(bb.getvalue()).decode()}"/></svg>')
+def foot(no):
+ line(36,1532,1084,1532);tx(36,1560,'校园湖岸清洁设备  /  创新方法论',14,dim)
+ tx(1084,1560,'叶巡   ·   装配修订 F      '+no,14,dim,500,'end')
+def save(n):
+ (p/(n+'.svg')).write_text(''.join(s)+'</svg>')
+ subprocess.run(['inkscape',str(p/(n+'.svg')),'--export-type=pdf','--export-filename='+str(p/(n+'.pdf'))],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+start()
+tx(39,48,'Y E X U N    /    AMPHIBIOUS LEAF SWEEPER',17,green,650)
+tx(1080,48,'工业设计   ·   内置浮力舱',17,green,500,'end')
+tx(33,148,'叶巡',90,dark,800);tx(250,115,'水陆两栖落叶清扫机',41,dark,700)
+tx(252,155,'从校园步道驶入湖面，最后把湿叶送回岸上。',19,dim)
+photo('hero_board',0,187,1120,535,False,True)
+rect(0,722,1120,65,dark)
+tx(36,763,'工作尺寸',17,'#c4d3be',650);tx(141,763,'2 226 × 2 286 × 1 294 mm',22,'#fffbed',600)
+tx(1080,763,'圆角金属外壳  /  内置双浮舱  /  隐藏双边刷',17,'#f4f4e5',500,'end')
+tx(37,832,'三处落叶，三个问题',25,dark,700)
+for x,h,l,sel in [(37,'路缘的碎叶怎样捡净？','双刷先汇拢，侧吸口补收。',False),(399,'水面的湿叶怎样留下？','个人选题：鳃耙启发的双筛分流。',True),(756,'满箱后怎样回收？','岸站抽箱、翻倒，再复位充电。',False)]:
+ tx(x,875,h,20,green if sel else dark,700);tx(x,905,l,16,dim)
+line(37,928,1083,928)
+tx(37,970,'打开外壳，看见两侧水密舱',24,dark,700)
+tx(599,970,'怎样检修其中一个舱格？',24,dark,700)
+photo('internal',38,990,509,237,True);photo('service',584,990,502,184,True)
+tx(598,1190,'左侧浮舱  /  外层检修盖抬起，内层舱盖保持就位',14,green,600)
+lines(38,1260,['中间布置扫吸、38° 输送带与集污箱，左右各装一只水密舱。','转向轮与推进器位于舱外；两侧结构收进同一金属外壳。'],15,24)
+lines(597,1226,['每只浮舱由两片隔板分成三格。先卸平齐的外层盖，','再打开相应的带垫圈圆盖，能单独检查每个舱格。','外罩设排水和通气开口，只有密闭内舱计入浮力。'],15,25)
+line(37,1314,1082,1314)
+photo('side',36,1344,152,93,True);photo('front',198,1344,146,93,True);photo('top',361,1332,95,116,True);photo('wheel',476,1326,147,134,True)
+for xx,tt in [(109,'侧视'),(271,'正视'),(410,'俯视'),(549,'Ø310 橡胶舵轮')]:tx(xx,1489,tt,14,dim,500,'middle')
+line(651,1335,651,1504)
+tx(677,1361,'沿岸自动驾驶',21,dark,700)
+lines(677,1395,['摄像头与雷达观察前方，超声波补看近处。','陆上沿平行线清扫，遇横穿行人停车，新增','障碍触发 A* 重规划。已做理想地图仿真。'],16,26)
+foot('1 / 2');save('Poster1')
+start()
+tx(37,50,'Y E X U N    /    DESIGN FOR SERVICE',17,green,650);tx(1080,50,'水面作业   ·   电气检修   ·   受力校核',16,green,500,'end')
+tx(33,137,'内舱托住车身，湿叶留在箱里。',47,dark,800)
+lines(39,179,['车尾迎向漂浮物，浮动堰随水面摆动。叶片越过堰唇留在主腔，','为适应新水线，堰板加长至 300 mm，两个侧浮子给中间留出通道。'],17,24)
+photo('water',836,77,247,123,False,True)
+line(37,214,1083,214)
+photo('bin',39,237,487,307,True)
+tx(37,576,'借用鱼鳃的分流方式',22,dark,700)
+lines(39,608,['落叶留在箱内，水穿过侧筛的 5 mm 栅缝和底筛流出。','抽出集污箱后，侧筛可沿导向件上提，冲洗卡住的叶梗。'],15,24)
+line(555,234,555,653)
+photo('power',570,228,263,310,True);photo('power_open',845,319,233,145,True)
+tx(960,493,'取下盖板后俯视',13,green,500,'middle')
+tx(596,576,'配电盒沿紧固轴线拆开',22,dark,700)
+lines(597,608,['由上至下为盖螺钉、盖板、密封垫与盒体。盒内布置','接触器、熔断器、驱动器和端子；采购件用安装包络表示。'],15,24)
+line(37,665,1083,665)
+tx(37,708,'回到同一座岸站',27,dark,700)
+tx(1080,707,'橙色始终指同一只集污箱',15,green,500,'end')
+for x,n,t,cap in [(37,'load','01   对接、锁车','停稳后确认接收斗有余量。'),(391,'pull','02   后移 1 050 mm','沿导轨抽箱，箱到位后锁架。'),(747,'dump','03   翻转 120°','落叶入斗，再推回空箱。')]:
+ photo(n,x,737,333,153,True);line(x,908,x+322,908);tx(x,943,t,19,dark,700);tx(x,975,cap,15,dim)
+rect(0,1004,1120,79,dark);tx(38,1054,'上岸以后才充电',26,'#fffdf0',700);tx(333,1051,'箱锁、沥水、对位与电池许可均成立，岸站才接通无线充电。',17,'#dfe8d8')
+tx(37,1132,'满载时，水到哪里？',27,dark,700)
+photo('section',28,1182,559,208)
+tx(37,1430,'整机横剖面  /  L、R 为两只独立浮舱',15,dim)
+tx(37,1469,'虚线为 520 kg 平浮水线，距路面基准约 622 mm。',15,dim)
+line(612,1149,612,1500)
+tx(644,1190,'1.44°',47,green,700)
+tx(646,1228,'湿载移向一侧时的静水横倾估算',18,dark,600)
+lines(646,1268,['淡水，总质量 520 kg；其中 70 kg 湿载横移','350 mm。假设整机重心距路面 680 mm，','低侧水密舱顶距水面约 161 mm。','外形比上版窄 154 mm。同工况上版约 0.84°，','内置布局需用样机实测偏载和动态余量。'],16,25)
+foot('2 / 2');save('Poster2')
+subprocess.run(['pdfunite',str(p/'Poster1.pdf'),str(p/'Poster2.pdf'),str(dst/'Yexun_RevF_A3.pdf')],check=True)

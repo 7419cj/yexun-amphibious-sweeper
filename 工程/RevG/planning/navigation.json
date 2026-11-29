@@ -1,0 +1,17 @@
+{
+  "events": [
+    [
+      "yield",
+      6.0,
+      2.0
+    ],
+    [
+      "replan",
+      12.75,
+      2.0
+    ]
+  ],
+  "static_clearance": 0.14,
+  "pedestrian_clearance": 0.54,
+  "time_s": 806.5
+}

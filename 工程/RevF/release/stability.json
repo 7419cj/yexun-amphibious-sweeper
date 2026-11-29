@@ -1,0 +1,105 @@
+{
+  "upright": {
+    "mass_kg": 520,
+    "zG_mm": 680,
+    "yG_mm": 0,
+    "heel_deg": 0.0,
+    "level_world_mm": 621.58,
+    "low_deck_freeboard_mm": 188.4
+  },
+  "GM_mm_at_zG680": 1868.8,
+  "cases": [
+    {
+      "mass_kg": 520,
+      "zG_mm": 550,
+      "yG_mm": 47.11538461538461,
+      "heel_deg": 1.35,
+      "level_world_mm": 621.53,
+      "low_deck_freeboard_mm": 163.0
+    },
+    {
+      "mass_kg": 520,
+      "zG_mm": 680,
+      "yG_mm": 47.11538461538461,
+      "heel_deg": 1.444,
+      "level_world_mm": 621.53,
+      "low_deck_freeboard_mm": 161.2
+    },
+    {
+      "mass_kg": 520,
+      "zG_mm": 800,
+      "yG_mm": 47.11538461538461,
+      "heel_deg": 1.543,
+      "level_world_mm": 621.52,
+      "low_deck_freeboard_mm": 159.3
+    }
+  ],
+  "upper_scenario": {
+    "mass_kg": 575,
+    "zG_mm": 680,
+    "yG_mm": 42.608695652173914,
+    "heel_deg": 1.488,
+    "level_world_mm": 665.8,
+    "low_deck_freeboard_mm": 116.1
+  },
+  "loads": [
+    {
+      "mass_kg": 400,
+      "zG_mm": 680,
+      "yG_mm": 0,
+      "heel_deg": 0.0,
+      "level_world_mm": 527.2,
+      "low_deck_freeboard_mm": 282.8
+    },
+    {
+      "mass_kg": 460,
+      "zG_mm": 680,
+      "yG_mm": 0,
+      "heel_deg": 0.0,
+      "level_world_mm": 574.3,
+      "low_deck_freeboard_mm": 235.7
+    },
+    {
+      "mass_kg": 520,
+      "zG_mm": 680,
+      "yG_mm": 0,
+      "heel_deg": 0.0,
+      "level_world_mm": 621.58,
+      "low_deck_freeboard_mm": 188.4
+    },
+    {
+      "mass_kg": 532,
+      "zG_mm": 680,
+      "yG_mm": 0,
+      "heel_deg": 0.0,
+      "level_world_mm": 631.15,
+      "low_deck_freeboard_mm": 178.9
+    },
+    {
+      "mass_kg": 550,
+      "zG_mm": 680,
+      "yG_mm": 0,
+      "heel_deg": 0.0,
+      "level_world_mm": 645.59,
+      "low_deck_freeboard_mm": 164.4
+    },
+    {
+      "mass_kg": 575,
+      "zG_mm": 680,
+      "yG_mm": 0,
+      "heel_deg": 0.0,
+      "level_world_mm": 665.85,
+      "low_deck_freeboard_mm": 144.1
+    },
+    {
+      "mass_kg": 600,
+      "zG_mm": 680,
+      "yG_mm": 0,
+      "heel_deg": 0.0,
+      "level_world_mm": 686.35,
+      "low_deck_freeboard_mm": 123.6
+    }
+  ],
+  "volume_per_tank_L": 371.59,
+  "description": "520 kg total includes 70 kg translated 350 mm; zero trim, calm freshwater, sealed pontoons. CG height is above road z=0."
+}

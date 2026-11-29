@@ -1,0 +1,23 @@
+叶巡  /  水陆两栖落叶清扫机  ·  修订 L
+
+打开顺序
+01_叶巡_A3展板.pdf 是两张 297 × 420 mm 的打印展板。02_产品细节.jpg 可放大查看滚子、侧向超声卡匣、顶部光窗、岸站和线圈。03_装配间隙与配合.pdf 对应模型的定量检查。
+工程/RevL/Yexun_L_Master.blend 是当前总装，用 Blender 4.3.2 打开。默认是岸站对接状态。时间轴第 1、36、82、163 帧分别对应靠站、抽箱、翻转和复位。相机“视图 / wheel、neck、sonar、dockhero、gearbox”等保留原模型坐标。切到脚本工作区，以文本“结构视图.py”的 view 参数选择视角，运行可隔离对应物件。四个“轮轴 / FL、FR、RL、RR”空物体分别用于手动转动轮组。
+工程/RevL/叶巡L_机电接口与硬件表.xlsx 的第一张表是当前版。后续以 G10 开头的工作表供追溯。左右侧超声探头和四轮动力支路以 L 版接口为准。
+工程/RevL/两张以“叶巡_”开头的 SVG 是可编辑展板，含内嵌渲染图。字体为 Noto Sans CJK SC、Noto Serif CJK SC、DejaVu Sans Mono。标题“叶巡”已转曲。
+工程/RevL/名义装配间隙.csv 含本版全表，修改前_间隙记录.csv 是支撑筋及接收斗修改前的比较快照。FCL 检查工程留在同一目录。销轴、轴套孔和端面公差是试制分配。接触或过盈配合另按尺寸链检查。
+工程/RevG/ 包含原视觉程序、真实相机入口、模型权重、单电机台架固件、十向 ToF、调隙回放与路径搜索。按同目录使用说明配置环境。工程/RevL/mecanum.py 是当前四轮速度分配，python mecanum.py 执行正逆解及限幅测试；示例：python mecanum.py --twist 0.3 0.1 0.0 --limit 3。轮速单位 rad/s。车载侧向 PGA460 前端和 48 V 四路驱动尚未与台架程序做硬件联调。
+工程/RevF/release/structure.py、structure.json、Bracket.vtk 保留带肋支臂有限元网格与计算结果，stability.json 保存此前浮稳工况。参考与前期验证/收录作业所用资料、文献对照及前期方案。工程/RevK 的机体和基站 STEP 对应 K 版，其转向轮及旧岸站外形与 L 版不同；L 版变更的编辑源为 .blend。本项目保留已有设计资料，未定型的采购项见当前版接口表。
+
+复现当前模型与几何校核（命令在 工程/RevL 目录运行）
+blender -b ../RevK/Yexun_K_Master.blend -P build.py
+blender -b Yexun_L_Master.blend -P dump.py
+python -m pip install numpy python-fcl==0.7.0.11
+python clearance.py --debug
+导出几何 evaluated.npz 由 dump.py 生成，单位 mm。FCL 对已列出的三角形表面在离散刚体姿态求最短距离；设计接合面、线束变形、浸水后的尺寸变化、滚子承载挠曲及整机连续碰撞未作全域验证。材料、螺纹和采购件内部采用不同层次的装配表达。
+
+复现展板（工程/RevL；Blender 4.3.2，Inkscape、Pillow、numpy、fontTools 和上述字体）
+python board.py
+python release_poster.py    （依赖 PyMuPDF）
+项目内已有清理后的各角度 PNG，可直接重新排两张展板。如从模型重算图片：先建立 views 文件夹，blender -b Yexun_L_Master.blend -P render.py -- front3q wheel dockhero，按需添加相机名。clean.py 用于 Open Image Denoise 后处理。缩略图和上机运行要求分别见对应程序。
+交付状态：可编辑设计、名义尺寸装配、离散运动检查、局部支臂有限元与软件回放。量产工程图、批准的满载轮组、整机防水与浮稳、线束、制动、传感器标定、无线充电允许间隙与功率及整站带载循环，均需实物选型与试验确认。

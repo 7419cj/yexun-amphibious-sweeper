@@ -1,0 +1,54 @@
+[
+  {
+    "input": "avenue",
+    "path_fraction": 0.171,
+    "center_points": 8,
+    "leaf_candidates": 9,
+    "hazard_regions": 0,
+    "rgb_only": "HOLD_RANGE",
+    "with_test_range": "SWEEP"
+  },
+  {
+    "input": "forest",
+    "path_fraction": 0.27,
+    "center_points": 6,
+    "leaf_candidates": 1,
+    "hazard_regions": 0,
+    "rgb_only": "HOLD_RANGE",
+    "with_test_range": "SWEEP"
+  },
+  {
+    "input": "park",
+    "path_fraction": 0.0,
+    "center_points": 0,
+    "leaf_candidates": 0,
+    "hazard_regions": 0,
+    "rgb_only": "HOLD_RANGE",
+    "with_test_range": "HOLD_PATH"
+  },
+  {
+    "input": "person",
+    "path_fraction": 0.0,
+    "center_points": 0,
+    "leaf_candidates": 0,
+    "hazard_regions": 19,
+    "rgb_only": "HOLD_RANGE",
+    "with_test_range": "STOP_OBJECT"
+  },
+  {
+    "input": "single_leaf",
+    "path_fraction": 0.0,
+    "center_points": 0,
+    "leaf_candidates": 0,
+    "hazard_regions": 1,
+    "rgb_only": "HOLD_RANGE",
+    "with_test_range": "STOP_OBJECT"
+  },
+  {
+    "input": "projected_tag_on_avenue",
+    "tags": [
+      7
+    ],
+    "action": "STOP_STATION"
+  }
+]
