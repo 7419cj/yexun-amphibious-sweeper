@@ -41,7 +41,7 @@ def display(x,y,content,size,color=INK):
 
 def photo(name,x,y,w,h,fit='xMidYMid slice'):
     local = {'portrait':'整机棚拍终图.jpg', 'intake':'进料机构.jpg', 'safety':'安全控制板.png', 'coil':'岸站发射线圈.png',
-             'atlas':'感知光域.jpg','rear':'满仓取仓口.jpg','station':'封闭换仓站.jpg','pull':'满仓抽出.jpg','shift':'双仓横移.jpg','insert':'空仓入车.jpg','basket':'集叶箱剖视.png', 'underside':'集叶箱底筛.png'}
+             'soil':'土面吹吸头剖视.jpg','atlas':'感知光域.jpg','rear':'满仓取仓口.jpg','station':'封闭换仓站.jpg','pull':'满仓抽出.jpg','shift':'双仓横移.jpg','insert':'空仓入车.jpg','basket':'集叶箱剖视.png', 'underside':'集叶箱底筛.png'}
     source = HERE/local[name] if name in local else MODEL/'渲染'/(name+'.jpg')
     data=b64encode(source.read_bytes()).decode('ascii')
     image=node(svg,'image',x=x,y=y,width=w,height=h,preserveAspectRatio=fit)
@@ -85,24 +85,27 @@ def cover():
     txt(44,375,'滚刷贴着步道收叶，',24,'#efece0')
     txt(44,412,'浮堰沿着水面打捞。',24,'#efece0')
     latin(44,474,'AMPHIBIOUS LEAF SWEEPER',14,'#c9d4c8')
-    # Two parallel details form a moving shoreline beneath the studio photograph.
-    photo('lakeside',0,513,596,197)
-    photo('water',575,513,625,197)
-    shape('M586 513h21l-36 197h-21Z',PAPER)
-    rect(0,710,1200,53,'#304a45')
-    txt(44,744,'步道清扫',23,WHITE,650)
-    txt(177,743,'滚刷提升整叶，侧吸口补拾碎叶。',19,'#e1e7d9')
-    txt(620,744,'水面打捞',23,WHITE,650)
-    txt(754,743,'车尾迎向浮叶，双推进器调整航向。',19,'#e1e7d9')
+    # Put each pickup principle directly under the corresponding operating view.
+    rect(0,513,1200,250,'#304a45')
+    photo('lakeside',0,513,412,158)
+    rect(402,513,395,158,'#adaca7')
+    photo('soil',402,513,395,158,'xMidYMid meet')
+    photo('water',793,513,407,158)
+    for x,title,action in [
+        (40,'硬质步道 · 刷扫','滚刷提起整叶，侧吸口补拾路缘碎叶。'),
+        (419,'裸土与草边 · 吹吸','气流掀起叶缘，上方吸口接住落叶。'),
+        (816,'开阔水面 · 打捞','尾部浮堰迎叶，湖水经侧筛和底筛排出。')]:
+        txt(x,707,title,24,WHITE,650)
+        txt(x,742,action,17,'#e1e7d9')
     display(43,815,'设计说明',37)
     txt(45,857,'痛点问题',20,COPPER,650)
     txt(45,889,'落叶高峰期，刚扫过的步道很快又会积叶，人工难以全天值守。',19,MID)
     txt(45,918,'风把落叶吹向湖心后，岸边的抄网够不到，打捞更费力。',19,MID)
     txt(45,962,'设计创新点',20,COPPER,650)
-    txt(45,994,'同一台机器沿步道循环巡扫，也能驶向开阔水面收叶。',19,MID)
-    txt(45,1023,'两种工况共用一个集叶仓，满仓后回岸换仓、补电。',19,MID)
+    txt(45,994,'机器循环巡扫，按地表切换刷扫、吹吸或浮堰收叶。',19,MID)
+    txt(45,1023,'土面模式停刷，较重砂石可落入沉砂盒，叶片随气流入仓。',19,MID)
     txt(45,1067,'创新方法说明',20,COPPER,650)
-    txt(45,1099,'功能组合与反馈调节：滚刷配合侧吸收叶，遇堵停刷调隙。',19,MID)
+    txt(45,1099,'功能组合：硬地用刷与吸，土面用气流掀叶、负压接叶。',19,MID)
     txt(45,1128,'仿生类比：借鉴鱼鳃分流，浮堰引叶入仓，湖水经筛缝排出。',19,MID)
     txt(45,1157,'功能转移：由岸站水平抽出满仓、送回空仓，减少人工搬抬。',19,MID)
     rule(45,1185,606,1185,LINE,1.5)
