@@ -6,7 +6,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 root=Path(__file__).resolve().parent
 # Reuse the project's existing procedural ground, water and fallen leaves.
-recipe=root.parents[1]/'源程序/render.py'
+recipe=next(base/'源程序/render.py' for base in (root.parents[1],root.parent) if (base/'源程序/render.py').is_file())
 prefix=recipe.read_text().split('for name in args[1:]:')[0]
 sys.argv=['blender','--','final']
 ctx={'__file__':str(recipe)}
@@ -35,6 +35,8 @@ for o in list(s.objects):
         offset=(.17,-.64 if n.endswith('-1') else .53,.08)
     elif n.startswith(('bin','gill_screen','inlet_float_weir','washthrough_floor','weir_','dual_bay_partition','screen_rest','return_screen')):
         offset=(.81,0,.28)
+    elif o.get('paved_group'):
+        offset=(0,0,0)
     elif n.startswith(('rail_','crossmember_','internal_','L.Wheel.','wheel_mount','L.Scan.','pickup_drum','roller_strip','incline_belt','belt_flight','conveyor_cheek','guarded_water_thruster')):
         offset=(0,0,0)
     elif n.startswith(('L.Top.','冠','环向','收发','通道挡','底座压','压盖紧固','颈部包')):
