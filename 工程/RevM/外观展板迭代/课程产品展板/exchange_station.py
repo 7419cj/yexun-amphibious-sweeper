@@ -57,7 +57,7 @@ shuttle=empty('横移台 / 双工位',mechanism)
 grab=empty('拉钩 A',mechanism);grab2=empty('拉钩 B',mechanism)
 src_bin_parent=bpy.data.objects['bin'].parent;items={}
 for o in list(origin.objects):
-    if not o.library or o.hide_render or o.type not in ('MESH','CURVE','FONT'):continue
+    if o.name.startswith('STAGE ') or o.hide_render or o.type not in ('MESH','CURVE','FONT'):continue
     mobile=o.parent==src_bin_parent
     ob=o.copy();world=o.matrix_world.copy();ob.parent=None;ob.animation_data_clear()
     (bins if mobile else car).objects.link(ob);ob.parent=full if mobile else vehicle;ob.matrix_world=world;ob.hide_render=False
@@ -67,6 +67,10 @@ assert {'bin','bin_rim','weir_side_float_175'}<=items.keys()
 update(items)
 for n,o in items.items():
     b=o.copy();b.name='备用仓 / '+n;bins.objects.link(b);b.parent=spare
+# Keep the vehicle out of the dependency graph during station primitive creation.
+# It is relinked before evaluating or saving any animation frames.
+s.collection.children.unlink(car)
+s.collection.children.unlink(bins)
 # A swept open-throat enclosure. The side walls and crowned top form one surface.
 # Cross sections are sampled outside the vehicle and longitudinal cassette envelope.
 def section(x,width,shoulder,rise,bottom=.11):
@@ -210,6 +214,8 @@ def pose(loc,look,lens):
 pose((-8.85,-8.0,4.10),(-.52,0,.78),60)
 s.render.engine='CYCLES';s.cycles.samples=22;s.cycles.use_denoising=False;s.render.resolution_percentage=100
 s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=94;s.view_settings.view_transform='AgX'
+s.collection.children.link(car)
+s.collection.children.link(bins)
 s.render.resolution_x,s.render.resolution_y=1560,975;s.frame_set(15)
 s.render.filepath='//封闭换仓站.jpg'
 bpy.context.window.scene=s

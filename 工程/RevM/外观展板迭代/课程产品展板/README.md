@@ -47,6 +47,20 @@
 
 总装需在本目录保留吹吸头模型，并在上一级保留 Yexun_M2_Design.blend。剖视模型可单独打开。重建顺序为在 Blender 中执行 soil_pickup.py，再分别从 M.2 摄影文件运行 install_soil_head.py、从设计主模型运行 check_soil_head.py。
 
+## 浅 V 形导叶前罩与深色扫描护罩
+
+[同镜头改型对照](外形改型对照.jpg) · [测距环和包覆颈座近景](深色测距护罩.jpg) · [前罩视图](前缘导叶曲面.jpg) · [尾堰及两侧肩面](尾堰与收束肩面.jpg)
+
+**外形选择。** 在陆地与水面转场时，圆钝的前缘先接触叶团，两边的肩面逐渐后掠，目标是减少湿叶在横向平面上堆积或挂在凸棱处。设计借鉴破冰船艏的方向性，保留圆角和坡面。陆上的低位滚刷、进料口和前部传感器维持原位置。水面打捞采用车尾迎叶，中央浮堰前不设分流楔，尾肩从集叶口外侧向两舷收束。运动中的真实水阻、岸上能耗和挂叶率均待试验。
+
+**几何复核。** 沿用原模型的参考水线高度 621.58 mm，比较改型前后同一截面的点。右侧距中线 1 000 mm 处与中线相比，原前罩两点前后差约 0.4 mm，新前罩相差 90.59 mm（计算）。尾部只在离中线超过 855 mm 的外侧进行收束（布置假设）。初版收肩触及内置浮舱，成稿按原浮舱包络缩小收束量，保留湿叶仓抽出和受电器接口。成稿的外罩与原固定部件比较，在本次静态三角面筛查中未发现新增相交对。[水线截面和射线](导叶外形与光窗复核.json) · [静态接口检查](导叶版静态接口复核.json)
+
+**护罩与光路。** 上部测距冠采用深石墨承力压盖、环向深色近红外窗和中空颈部裙罩，三个安装孔沿用原压盖螺钉轴线。压盖和下肩比光窗略外伸，目的是让擦碰优先落在壳体。八个水平通道共用一圈光窗，每对收发光路之间设消光隔片；天顶测头有独立顶窗。前部低位扫描头另配圆肩压盖，原扫描光带外露。双目相机、侧面超声波的工作表面各自独立。环窗名义厚 1.5 mm 为布置假设，实体材料、密封、紧固与耐冲击能力待选型和试验。
+
+**透过率与实测边界。** 原测距器件 VL53L1X 工作于 940 nm。ST 在 AN5231 中建议 930–950 nm 波段材料透过率高于 85%、雾度低于 6%，这里作为选材参考。深色外观只表示可见光效果。几何检查从八向收发位置各发出中心和四角射线，共 80 条，均先到达环窗；出窗后仍有 4 条下缘射线遇到相机支脚。前向双目的两个下角也受车身遮挡。实际窗片需在最终厚度、曲率和密封状态下测光谱透过率、串扰和测距偏差，涵盖直射阳光、水滴与泥点。参考 [ST AN5231 原文](https://www.st.com/resource/en/application_note/dm00542648-cover-window-guidelines-for-the-vl53l1x-long-distance-ranging-time-of-flight-sensor-stmicroelectronics.pdf)。
+
+**试验安排。** 原罩与新罩在相同湿载、航速、水深、投叶量下，分别以车头转场和车尾收集两种方向对照，记录拖曳力、推进功率、挂叶质量、入口堵塞与回收质量。陆地在同一路段、风况、胎载和速度下比较能耗、越障与挂叶。罩体另做侧向刮擦与冲击、淋水、重复拆装及各通道光学复测。当前交付范围为建模、渲染、几何复核；上述实物试验与流体性能测定尚待完成。
+
 ## 回收站怎样换仓
 
 车辆沿低位导向条倒入对接口。铜橙收边标示开口，前段暖瓷白护罩连续覆盖侧面和顶部，后段石墨灰护罩标出仓体换位区域。维修人员从站后接近取仓口。两条固定横轨支撑双工位移台，拉钩分别完成纵向抽出和送回。满仓移出车尾，空仓与车尾对正，推回锁紧。收运人员要隔离驱动，用匹配高度的转运设备接走满仓，并补充空仓、复位工位，才能开启下一个服务周期。[整站外观](封闭换仓站.jpg) · [站后取仓口](满仓取仓口.jpg)
@@ -78,16 +92,23 @@
 
 [下载多地表总装、吹吸头、回收站与整车库（含 A3 海报）](Yexun_Recovery_Blender.zip)
 
-[回收站原生 Blender 场景](叶巡_水平换仓回收站.blend) 通过相对路径加载上一级的 [M.2 整机库](../Yexun_M2_Design.blend)。两者需保持目录结构。用 Blender 4.3.2 打开回收站，时间轴标注了对位、抽仓、换位、入车和维护取仓状态。场景按同一坐标系渲染整站、收运侧和机构特写。本版使用 CPU Cycles。站体材质、灯光、叶片和标识均在脚本中生成。
+[回收站原生 Blender 场景](叶巡_水平换仓回收站.blend) 通过相对路径加载上一级的 [M.2 整机库](../Yexun_M2_Design.blend) 和同目录下的 [土面吹吸头](土面吹吸头.blend)。打开前请完整解压并保留目录结构。用 Blender 4.3.2 打开回收站，时间轴标注了对位、抽仓、换位、入车和维护取仓状态。场景按同一坐标系渲染整站、收运侧和机构特写。本版使用 CPU Cycles。站体材质、灯光、叶片和标识均在脚本中生成。
 
 修改海报可直接使用已有图片运行 build.py。重建新图时从下列步骤执行。需要 Blender、Python、NumPy、Pillow、PyMuPDF、lxml、FFmpeg、Inkscape 和 Noto CJK 字体。新拍站体图的印刷降噪另用 OpenCV 与 Intel Open Image Denoise CLI，将 OIDN_DENOISE 指向可执行文件。
 
 ```sh
 blender -b ../Yexun_M2_Design.blend --python-exit-code 1 -P bin_view.py
-blender -b ../Yexun_M2_Studio.blend --python-exit-code 1 -P sensor_atlas.py
-blender -b ../Yexun_M2_Studio.blend --python-exit-code 1 -P exchange_station.py
+blender -b ../Yexun_M2_Studio.blend --python-exit-code 1 -P install_soil_head.py
+blender -b 叶巡_多地表清扫总装.blend --python-exit-code 1 -P check_stream_form.py
+blender -b 叶巡_多地表清扫总装.blend --python-exit-code 1 -P check_form_interfaces.py
+blender -b 叶巡_多地表清扫总装.blend --python-exit-code 1 -P campaign_photo.py
+blender -b 叶巡_多地表清扫总装.blend --python-exit-code 1 -P flow_detail.py
+blender -b 叶巡_多地表清扫总装.blend --python-exit-code 1 -P flow_scenes.py
+blender -b 叶巡_多地表清扫总装.blend --python-exit-code 1 -P sensor_atlas.py
+blender -b 叶巡_多地表清扫总装.blend --python-exit-code 1 -P exchange_station.py
 blender -b 叶巡_水平换仓回收站.blend --python-exit-code 1 -P verify_exchange.py
 python finish_recovery.py
+python flow_compare.py
 python perception_finish.py
 python build.py
 ```

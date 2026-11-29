@@ -1,5 +1,6 @@
 """Create an assembly variant without modifying either authoring library."""
 import bpy
+import sys
 from pathlib import Path
 root=Path(__file__).resolve().parent
 original=bpy.context.scene
@@ -20,6 +21,9 @@ for col in dst.collections:
         instance=o.copy();head.objects.link(instance);instance.hide_render=False
 bpy.context.window.scene=assembly
 bpy.data.scenes.remove(original)
+sys.path.insert(0,str(root))
+from stream_form import replace_parts
+replace_parts(assembly)
 bpy.context.preferences.filepaths.save_version=0
 for lib in bpy.data.libraries:
     if Path(lib.filepath).name=='土面吹吸头.blend':

@@ -13,7 +13,7 @@ exe=os.environ.get('OIDN_DENOISE') or shutil.which('oidnDenoise')
 if not exe:raise RuntimeError('Set OIDN_DENOISE to the Intel OIDN CLI path.')
 with tempfile.TemporaryDirectory() as folder:
     raw=Path(folder)/'camera.pfm';clean=Path(folder)/'filtered.pfm'
-    for stem in ('封闭换仓站','满仓取仓口','满仓抽出','双仓横移','空仓入车'):
+    for stem in ('封闭换仓站','满仓取仓口','满仓抽出','双仓横移','空仓入车','深色测距护罩','前缘导叶曲面','尾堰与收束肩面','导叶版步道作业','导叶版水面作业','导叶版整机分解'):
         file=root/(stem+'.jpg')
         rgb=cv2.imread(str(file)).astype(np.float32)/255
         cv2.imwrite(str(raw),rgb)

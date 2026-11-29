@@ -25,7 +25,8 @@ def direction_fan(pos,angle,width,length):
     return [project(pos)]+[project(pos+Vector((math.cos(a),math.sin(a),0))*length) for a in [angle+width*(2*j/18-1) for j in range(19)]]
 data={'rings':[]}
 for j in range(8):
-    n='L.Top.window_'+str(j);p=center(n);a=math.pi*j/4
+    a=math.pi*j/4
+    p=Vector((.646+.082*math.cos(a),.082*math.sin(a),1.324))
     data['rings'].append(direction_fan(p,a,math.atan(118/700),1.35))
 data['stereo']=direction_fan(Vector((.338,0,1.299)),math.pi,math.atan(965/1150),1.9)
 for label,n in [('左舷','L.Side.L.transducer'),('右舷','L.Side.R.transducer'),('顶部','L.Top.zenith_optical_window')]:

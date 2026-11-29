@@ -39,7 +39,7 @@ def display(x,y,content,size,color=INK):
     svg[-1].set('letter-spacing', '-1' if size >= 40 else '.3')
 
 def photo(name,x,y,w,h,fit='xMidYMid slice'):
-    local = {'campaign':'多地表整机主视觉.png','portrait':'整机棚拍终图.jpg', 'intake':'进料机构.jpg', 'safety':'安全控制板.png', 'coil':'岸站发射线圈.png',
+    local = {'campaign':'多地表整机主视觉.png', 'lakeside':'导叶版步道作业.jpg', 'water':'导叶版水面作业.jpg', 'exploded':'导叶版整机分解.jpg', 'hood':'深色测距护罩.jpg','portrait':'整机棚拍终图.jpg', 'intake':'进料机构.jpg', 'safety':'安全控制板.png', 'coil':'岸站发射线圈.png',
              'soil':'土面吹吸头剖视.jpg','atlas':'感知光域.jpg','rear':'满仓取仓口.jpg','station':'封闭换仓站.jpg','pull':'满仓抽出.jpg','shift':'双仓横移.jpg','insert':'空仓入车.jpg','basket':'集叶箱剖视.png', 'underside':'集叶箱底筛.png'}
     source = HERE/local[name] if name in local else MODEL/'渲染'/(name+'.jpg')
     data=b64encode(source.read_bytes()).decode('ascii')
@@ -96,7 +96,7 @@ def cover():
     for x,im,title,action,accent in [
         (44,'lakeside','硬质步道 · 刷扫','滚刷提起整叶，侧吸口补拾碎叶。','#505954'),
         (424,'soil','裸土与草边 · 吹吸','气流掀起叶缘，上方吸口接叶。','#ab532e'),
-        (804,'water','开阔水面 · 打捞','浮堰迎叶，湖水从侧筛、底筛排出。','#31675b')]:
+        (804,'water','开阔水面 · 打捞','车尾浮堰迎叶，水经侧筛和底筛排出。','#31675b')]:
         rule(x,531,x+351,531,accent,3)
         photo(im,x,542,352,127,'xMidYMid meet' if im=='soil' else 'xMidYMid slice')
         txt(x,705,title,26,INK,700)
@@ -108,7 +108,7 @@ def cover():
     txt(45,918,'风把落叶吹向湖心后，岸边的抄网够不到，打捞更费力。',19,MID)
     txt(45,962,'设计创新点',20,COPPER,650)
     txt(45,994,'机器循环巡扫，按地表切换刷扫、吹吸或浮堰收叶。',19,MID)
-    txt(45,1023,'土面模式停刷，较重砂石可落入沉砂盒，叶片随气流入仓。',19,MID)
+    txt(45,1023,'借鉴破冰船艏线，浅 V 形前罩中线比外肩前伸约 91 mm。',19,MID)
     txt(45,1067,'创新方法说明',20,COPPER,650)
     txt(45,1099,'功能组合　硬地刷吸配合；土面先掀叶，再由负压接叶。',19,MID)
     txt(45,1128,'仿生类比　借鉴鱼鳃分流，浮堰引叶入仓，筛缝排水。',19,MID)
@@ -154,8 +154,11 @@ def cover():
 
     rule(44,1438,1155,1438)
     photo('exploded',37,1444,202,181,'xMidYMid meet')
-    for label,u,v,tx,ty in [('浮舱',.75,.79,242,1555),('集叶仓',.75,.46,242,1507)]:
-        panel_leader(37+202*u,1444+(181-202*605.29/704)/2+202*605.29/704*v,tx-5,ty-5,COPPER)
+    explode=json.loads((HERE/'导叶版分解标注.json').read_text())
+    for label,key,tx,ty in [('浮舱','internal_tank_-1',242,1555),('集叶仓','bin',242,1507)]:
+        u,v=explode[key]
+        visible_h=202*900/1060
+        panel_leader(37+202*u,1444+(181-visible_h)/2+visible_h*v,tx-5,ty-5,COPPER)
         txt(tx,ty,label,16,MID)
     txt(43,1618,'整机分解',16,MID,600)
     display(333,1484,'尺寸与材料',31)
@@ -210,9 +213,11 @@ def engineering():
     # Curved boundary carries the cover identity into the optical plan.
     shape('M631 0H1200V487H513C536 383 490 129 631 0Z','#173331')
     latin(44,47,'YEXUN   /   SYSTEM DESIGN',16,COPPER)
-    display(40,131,'巡扫感知',64)
-    display(39,201,'与岸边换仓',64)
-    rule(45,233,109,233,COPPER,3)
+    display(40,112,'巡扫感知与岸边换仓',48)
+    photo('hood',45,136,188,105)
+    txt(250,166,'深色近红外光窗',22,INK,650)
+    txt(250,197,'环窗对准 940 nm 测距光路。',17,MID)
+    txt(250,222,'压盖护住窗沿，内部独立隔光。',17,MID)
     txt(45,274,'步道导航',23,COPPER,650)
     txt(45,305,'前视双目估算距离，侧舷超声波补测近障。',20,MID)
     txt(45,349,'水面避障',23,COPPER,650)
@@ -222,7 +227,7 @@ def engineering():
     atlas(601,37,583)
     rule(623,438,663,438,'#86d9c5',3);txt(675,444,'环向测距',17,WHITE)
     rule(817,438,857,438,'#ffac70',3);txt(869,444,'前向双目',17,WHITE)
-    txt(45,459,'光域示名义朝向，前视与颈部测头下缘局部受遮挡。',16,MID)
+    txt(45,459,'光域表示设计朝向。相机支脚遮挡部分下缘，实窗透光率待测。',16,MID)
     photo('station',0,487,776,462)
     shape('M748 487H1200V949H688C681 849 757 685 748 487Z',PAPER)
     latin(779,539,'RECOVERY STATION',15,COPPER)
