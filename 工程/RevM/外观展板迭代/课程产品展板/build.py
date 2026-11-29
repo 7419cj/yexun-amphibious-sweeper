@@ -60,7 +60,7 @@ def display(x,y,content,size,color=INK):
     svg[-1].set('letter-spacing', '-1' if size >= 40 else '.3')
 
 def photo(name,x,y,w,h,fit='xMidYMid slice'):
-    local = {'campaign':'多地表整机主视觉.png', 'lakeside':'导叶版步道作业.jpg', 'water':'导叶版水面作业.jpg', 'exploded':'导叶版整机分解.jpg', 'hood':'深色测距护罩.jpg','portrait':'整机棚拍终图.jpg', 'intake':'进料机构.jpg', 'safety':'安全控制板.png', 'coil':'岸站发射线圈.png',
+    local = {'campaign':'多地表整机主视觉.png', 'lakeside':'导叶版步道作业.jpg', 'water':'导叶版水面作业.jpg', 'exploded':'导叶版整机分解.jpg', 'hood':'深色测距护罩.jpg','portrait':'整机棚拍终图.jpg', 'intake':'进料机构.jpg', 'safety':'安全控制板.png', 'coil':'岸站发射线圈.png', 'lid_seal':'配电盒螺钉密封分解.jpg',
              'soil':'土面吹吸头剖视.jpg','atlas':'感知光域.jpg','rear':'满仓取仓口.jpg','station':'封闭换仓站.jpg','carrier':'双工位换仓台主视觉.png','lake_mode':'工况_水面迎叶.jpg','paved_mode':'工况_铺装刷吸.jpg','soil_mode':'工况_裸土吹吸.jpg','soil_macro':'土面气刀与沉砂腔.jpg','jaws':'抱爪与牵引销.jpg','pull':'满仓抽出.jpg','shift':'双仓横移.jpg','insert':'空仓入车.jpg','basket':'集叶箱剖视.png', 'underside':'集叶箱底筛.png'}
     local.update(MECHANISM_PHOTOS)
     source = HERE/local[name] if name in local else MODEL/'渲染'/(name+'.jpg')
@@ -384,26 +384,33 @@ def engineering():
     txt(792,1342,'承座挡住部分后向视线，由后摄像窗复核。',16,'#e4eadc')
     txt(792,1364,'近障距离不明时，停止收集并撤去推力。',16,'#e4eadc')
 
-    display(43,1423,'中控、配电与充电',32)
-    modules = [
-        ('safety','车载中控','车载主机 → CAN 驱动器',[
-            '主机负责规划。独立安全控制器监测急停、',
-            '进水及通信故障，必要时禁止驱动。']),
-        ('pdu','电池与配电','48.1 V、60 Ah 动力电池',[
-            '电阻预充后闭合主接触器，熔断器保护支路。',
-            '变换器降压，向控制器和感知设备供电。']),
-        ('coil','无线充电','发射线圈 → 车载接收线圈',[
-            '对位后由电池管理系统确认允许充电。',
-            '端面名义间隙 19.50 mm，功率待实测。'])]
-    for i,(im,title,path,lines) in enumerate(modules):
-        x=44+i*377
-        rule(x,1440,x+348,1440,(sea,'#686c62',soil)[i],2)
-        photo(im,x,1450,123,76,'xMidYMid meet')
-        txt(x+132,1481,title,22,INK,650)
-        txt(x+132,1513,path,16,COPPER,550)
-        for j,line in enumerate(lines):
-            txt(x,1551+23*j,line,16,MID)
-    txt(44,1620,'验证范围　图中叶片和流向为原理示意。模型已复核装配与局部运动，湿叶输送、土面扬尘、排水能力及充电温升待试验。',16,MID)
+    display(43,1420,'中控与配电',32)
+    rule(44,1437,389,1437,sea,2)
+    photo('safety',44,1452,98,60,'xMidYMid meet')
+    txt(153,1473,'车载中控',21,INK,650)
+    txt(153,1501,'主机规划，安全控制器监测急停。',16,MID)
+    photo('pdu',44,1527,98,60,'xMidYMid meet')
+    txt(153,1545,'电池与配电',21,INK,650)
+    txt(153,1572,'48.1 V / 60 Ah · 预充后合闸',16,MID)
+    txt(44,1597,'支路熔断保护，独立安全回路可撤销驱动许可。',16,MID)
+
+    rect(421,1388,738,212,'#e3eae1')
+    display(439,1422,'防水与充电',31)
+    rule(440,1437,1141,1437,sea,2)
+    rule(776,1452,776,1584,'#b5c4b9',1.4)
+    photo('lid_seal',441,1447,87,62,'xMidYMid slice')
+    txt(542,1470,'配电盒密封',21,INK,650)
+    txt(542,1497,'盖板螺钉与密封圈',16,MID)
+    txt(441,1531,'盖缘压紧密封垫，四个螺钉孔各设密封圈。',16,INK)
+    txt(441,1556,'线缆经密封格兰穿舱，湿侧留滴水弯。',16,INK)
+    txt(441,1582,'密封效果待复装后的淋水试验确认。',16,MID)
+    photo('coil',793,1447,82,61,'xMidYMid meet')
+    txt(884,1470,'岸站无线充电',21,INK,650)
+    txt(884,1497,'线圈端面名义间隙 19.50 mm',16,MID)
+    txt(793,1531,'驻车锁仓、端面干燥且对位后，',16,INK)
+    txt(793,1556,'由电池管理系统许可送电。',16,INK)
+    txt(793,1582,'进水、绝缘异常、异物或过温时停充。',16,INK)
+    txt(44,1623,'验证范围　装配及局部运动已作几何复核。湿叶输送、土面扬尘、排水能力、舱体密封与充电温升待试验。',16,MID)
     footer('02','硬质步道 · 裸土与草边 · 开阔水面')
     return save('02_结构与使用')
 
@@ -423,3 +430,7 @@ if __name__ == '__main__':
     with Image.open(HERE/'A3_1.jpg') as cover_image:
         band=round(cover_image.height*514/H)
         cover_image.crop((0,0,cover_image.width,band)).save(HERE/'叶巡展览主图.jpg',quality=94,subsampling=0)
+    with Image.open(HERE/'A3_2.jpg') as sheet_two:
+        width,height=sheet_two.size
+        box=(round(width*415/W),round(height*1383/H),round(width*1165/W),round(height*1605/H))
+        sheet_two.crop(box).save(HERE/'防水与充电局部.jpg',quality=96,subsampling=0)

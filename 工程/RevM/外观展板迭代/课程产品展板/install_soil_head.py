@@ -44,6 +44,8 @@ for group, build in [('主滚刷',fit_main_brush),('侧刷',fit_side_brushes),
 bpy.context.view_layer.update()
 from hull_and_sensor import install as fit_hull_and_sensor
 fit_hull_and_sensor(assembly)
+from pdu_lid_seals import install as fit_lid_seals
+fit_lid_seals(assembly)
 bpy.context.preferences.filepaths.save_version=0
 for lib in bpy.data.libraries:
     if Path(lib.filepath).name=='土面吹吸头.blend':
