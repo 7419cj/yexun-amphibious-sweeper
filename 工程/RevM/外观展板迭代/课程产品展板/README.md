@@ -91,3 +91,7 @@ python finish_recovery.py
 python perception_finish.py
 python build.py
 ```
+
+## 展板主视觉与换仓图例
+
+新版从多地表清扫总装拍摄主视觉。首页把硬地、土面、水面排在同一阅读行；第二页将每个换仓时刻与同方向俯视图配对。铜橙实心代表满仓，青绿空心代表空仓；箭头表示对应阶段的移动方向，示意尺寸未按比例绘制。若重新摄影，可用 Blender 4.3.2 打开多地表清扫总装并运行 campaign_photo.py，再运行 build.py 输出两张 SVG、手机预览及打印 PDF。
