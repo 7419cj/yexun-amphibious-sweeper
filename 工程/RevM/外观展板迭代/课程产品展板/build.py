@@ -33,10 +33,11 @@ def latin(x,y,content,size=17,color=MID,end=False):
     txt(x,y,content,size,color,600,end,'DejaVu Sans')
 
 def photo(name,x,y,w,h,fit='xMidYMid slice'):
-    source = HERE/'进料机构.jpg' if name == 'intake' else MODEL/'渲染'/(name+'.jpg')
+    local = {'intake':'进料机构.jpg', 'safety':'安全控制板.png', 'coil':'岸站发射线圈.png'}
+    source = HERE/local[name] if name in local else MODEL/'渲染'/(name+'.jpg')
     data=b64encode(source.read_bytes()).decode('ascii')
     image=node(svg,'image',x=x,y=y,width=w,height=h,preserveAspectRatio=fit)
-    image.set('{%s}href'%XL,'data:image/jpeg;base64,'+data)
+    image.set('{%s}href'%XL,('data:image/png;base64,' if source.suffix=='.png' else 'data:image/jpeg;base64,')+data)
 
 def vector(file,x,y,w,h):
     el=E.parse(str(MODEL/'图解'/file)).getroot()
@@ -73,36 +74,39 @@ def cover():
     rule(47,65,1150,65,'#779087')
     txt(41,199,'叶巡',115,WHITE,800)
     txt(315,154,'水陆两栖落叶清扫机',55,WHITE,750)
-    txt(318,200,'步道扫吸   /   水面集叶   /   岸站卸料',23,'#e1ece3')
+    txt(318,200,'清扫步道   /   打捞浮叶   /   回站卸叶',23,'#e1ece3')
     rect(0,767,W,51,INK)
     rect(45,784,36,4,LIGHT)
     txt(95,801,'湖岸步道作业',20,WHITE,650)
-    txt(1154,801,'整机名义外廓  ·  长 × 宽 × 高     2 226 × 2 286 × 1 351 mm',21,WHITE,500,True)
+    txt(1154,801,'整机设计尺寸  ·  长 × 宽 × 高     2 226 × 2 286 × 1 351 mm',21,WHITE,500,True)
     txt(45,884,'选题与设计说明',33,INK,750)
-    txt(350,864,'围绕岸线湿叶的连续收运，把路缘、水面和卸料点连成一条作业路线。',21,MID)
-    txt(350,899,'同一筛箱接收两条进料路径，满箱后由固定岸站抽出倾卸。',21,MID)
+    txt(350,864,'湖边步道上的落叶会被风吹入水中，保洁人员往往要先扫地，再下网打捞。',21,MID)
+    txt(350,899,'叶巡在岸上用滚刷扫叶，下水后从车尾收叶。两种作业共用一个集叶箱。',21,MID)
     rule(45,927,1155,927)
-    txt(45,979,'前期三个问题与设计推导',35,INK,750)
+    txt(45,979,'三个清扫难题与设计方法',35,INK,750)
     entries=[
-        ('intake','路缘细叶漏扫，湿叶团堵口','功能组合与反馈调节','滚刷提升整叶，侧吸补拾路缘碎叶。','电流与转速共同判堵，停刷后开喉。','18–42 mm','进料喉口'),
-        ('water','浮叶随波起伏，收集时夹水','仿生类比','借鉴鱼鳃分流，双浮子堰随水面升降。','浮叶越堰入箱，水从侧壁和箱底流出。','5 mm','名义筛缝'),
-        ('dock','湿叶满箱后，人工搬卸费力','功能转移','车上储叶，抽拉与翻转交给固定岸站。','筛箱回位并锁闭后，再请求无线充电。','120°','岸站翻转角')
+        ('intake','路边碎叶难扫，湿叶容易堵住入口','功能组合与反馈调节',
+         ['滚刷把整叶送上输送带，侧吸口吸走碎叶。','湿叶卡住时，刷速下降、电机电流升高。','控制器先停刷，再让推杆抬高导流板，','扩大入口后低速试转。'],'18–42 mm','进料口调节范围'),
+        ('water','捞起浮叶时，湖水也会进入集叶箱','仿生类比',
+         ['借鉴鱼鳃分流的原理，在箱壁和箱底开缝。','两个浮子托住车尾入口的堰板，让入口','随水面升降。浮叶随水越过堰板进箱，','水从筛缝流出，较大的叶片留在箱内。'],'5 mm','筛缝设计宽度'),
+        ('dock','湿叶装满后，整箱太重，搬卸费力','功能转移',
+         ['把抽箱和翻箱机构布置在固定岸站。','机器倒车对准导轨，岸站托架锁住集叶箱，','将箱体水平拉出，再翻转倒入接收斗。','空箱送回车内锁好后，才进入充电检查。'],'120°','集叶箱翻转角度')
     ]
-    for i,(im,q,method,line1,line2,value,label) in enumerate(entries):
+    for i,(im,q,method,lines,value,label) in enumerate(entries):
         x=45+i*378
-        photo(im,x,1003,355,184)
-        rect(x,1187,355,4,[COPPER,'#387771','#9d7950'][i])
-        txt(x,1226,q,22,INK,650)
-        txt(x,1260,method,20,COPPER,650)
-        txt(x,1295,line1,18,MID)
-        txt(x,1324,line2,18,MID)
-        latin(x,1371,value,31,INK)
-        txt(x+350,1368,label,18,MID,400,True)
+        photo(im,x,993,355,156)
+        rect(x,1149,355,4,[COPPER,'#387771','#9d7950'][i])
+        txt(x,1187,q,20,INK,680)
+        txt(x,1219,method,19,COPPER,650)
+        for j,line in enumerate(lines):
+            txt(x,1253+j*26,line,17.5,MID)
+        latin(x,1380,value,29,INK)
+        txt(x+350,1378,label,17,MID,400,True)
     rule(45,1394,1155,1394)
     vector('外罩形态线稿.svg',35,1406,330,211)
     txt(382,1451,'外罩与材料',30,INK,750)
-    txt(382,1494,'浮舱藏入两侧，中央留出湿叶箱抽拉通道。',20,MID)
-    for i,(col,name,material) in enumerate([('#e6dbca','暖瓷白','5754-H22 铝板 · 粉末涂层'),('#363b3c','石墨灰','EPDM 防擦条 · 包胶轮辊'),('#bd683d','铜橙','检修罩嵌件 · 边缘识别')]):
+    txt(382,1494,'两侧浮舱提供浮力，车身中央留出通道，方便岸站从车尾抽出集叶箱。',20,MID)
+    for i,(col,name,material) in enumerate([('#e6dbca','暖瓷白','5754-H22 铝板 · 粉末涂层'),('#363b3c','石墨灰','EPDM 防擦条 · 包胶轮辊'),('#bd683d','铜橙','铜橙嵌条标出检修盖边缘')]):
         x=382+i*260
         rect(x,1528,229,13,col)
         txt(x,1575,name,22,INK,650)
@@ -118,12 +122,13 @@ def engineering():
     rect(0,0,W,H,PAPER)
     rect(0,0,W,169,INK)
     latin(46,44,'YEXUN   /   PRODUCT ARCHITECTURE',17,'#c4d6c9')
-    txt(45,128,'水陆集叶机构与自主岸站',53,WHITE,750)
+    txt(45,128,'清扫机构、车载控制与充电岸站',53,WHITE,750)
     txt(1156,47,'结构与使用方式',18,LIGHT,500,True)
+    layout_start=len(svg)
     photo('exploded',44,204,704,605.29)
     # Normalized component positions projected from the original M.2 explosion camera.
-    anchors=[('测距冠',.55985,.07598,521,232),('检修中罩',.43945,.33673,65,360),
-             ('湿叶筛箱',.74829,.45866,599,435),('内置浮舱',.7514,.78509,589,739),
+    anchors=[('顶部测距组件',.55985,.07598,521,232),('中央检修盖',.43945,.33673,65,360),
+             ('集叶箱',.74829,.45866,599,435),('内置浮舱',.7514,.78509,589,739),
              ('滚刷轴',.38264,.72671,72,693)]
     for name,u,v,x,y in anchors:
         ax,ay=44+704*u,204+605.29*v
@@ -132,35 +137,64 @@ def engineering():
         node(svg,'circle',cx=ax,cy=ay,r=4,fill=COPPER)
         rect(x-2,y-23,len(name)*19+8,30,PAPER)
         txt(x+1,y,name,19,INK,650)
-    rule(773,204,773,816)
-    txt(803,251,'两条进料路径',31,INK,750)
+    group=node(svg,'g',transform='translate(8 4) scale(.91)')
+    for element in list(svg)[layout_start:-1]:
+        group.append(element)
+    txt(48,771,'整机爆炸图',19,MID,650)
+    txt(192,771,'车架采用 6082-T6 铝合金，麦克纳姆轮外径 310 mm。',17,MID)
+    rule(713,190,713,770)
+    txt(742,226,'从步道到开阔水面',31,INK,750)
     for y,title,lines in [
-      (309,'步道  /  滚刷与侧吸',['隐藏滚刷把整叶送上挡板带，','侧吸口补拾边缘碎叶。']),
-      (456,'水面  /  双浮子堰',['整机下水，尾堰朝向浮叶；','双推进器差速调整航向。']),
-      (598,'感知  /  双目与近障',['陆地按作业路线清扫并避障。','水面反光可使双目丢失视差；','近障信号失效时撤销推力。'])]:
-        txt(803,y,title,23,COPPER,650)
-        for j,line in enumerate(lines):txt(803,y+38+31*j,line,20,MID)
-        rule(805,y+106+(31 if len(lines)==3 else 0),1155,y+106+(31 if len(lines)==3 else 0))
-    txt(804,781,'前下方局部遮挡 · 实机盲区待标定',17,MID)
-    txt(46,842,'同一总装爆炸视图',20,MID,600)
-    rule(44,870,1156,870)
-    txt(45,923,'承载、驱动与配电',32,INK,750)
-    details=[('frame','承载车架','6082-T6 纵梁与双腹板支臂'),('wheel','麦克纳姆轮组','轮外径 310 mm，每轮独立驱动'),('pdu','动力配电盒','48 V 级母线；功率级贴合冷板')]
-    for i,(im,name,desc) in enumerate(details):
+        (276,'步道清扫',['四个麦克纳姆轮独立驱动，车身可沿路缘横移。','前置滚刷扫起整叶，带挡板的输送带把叶片','向上送入集叶箱。']),
+        (435,'水面打捞',['下水后，两侧密封浮舱支撑机身。机器将车尾','的浮动入口朝向落叶，通过改变左右推进器','的转速调整航向。']),
+        (594,'避障与停车',['双目相机估算障碍物距离，侧面超声波探头','补充近处信息。反光可能让相机测不准距离；','近处障碍无法确认时，停止集叶，逐步撤去推力。'])]:
+        txt(742,y,title,23,COPPER,650)
+        for j,line in enumerate(lines):
+            txt(742,y+33+j*26,line,18,MID)
+        rule(742,y+104,1156,y+104)
+    txt(742,742,'前下方有局部盲区，范围需用实机标定。',17,MID)
+    rule(44,792,1156,792)
+    txt(45,838,'中控、电源与无线充电',32,INK,750)
+    modules=[
+        ('safety','车载中控','独立安全控制板 · 安装示意',
+         ['相机、测距探头 → 主机 → 驱动器',
+          '主机规划路线，经 CAN 总线请求速度。',
+          '独立安全控制器监测急停和舱内进水。',
+          '主机通信中断时，安全控制器可禁止驱动。']),
+        ('pdu','电池与配电','动力配电盒 · 内部装配',
+         ['48 V 级电池组 → 配电盒 → 各用电支路',
+          '电池组为 48.1 V、60 Ah。上电时先',
+          '经电阻预充，再闭合主接触器。熔断器保护',
+          '各支路，变换器降压给控制和感知设备供电。']),
+        ('coil','岸站无线充电','发射线圈与背部隔磁片',
+         ['岸站发射线圈 → 车载接收器 → 电池组',
+          '车尾接收线圈对准岸站线圈，靠磁场受电。',
+          '电池管理系统确认允许充电后才接通回路。',
+          '模型两端面相距 19.50 mm，功率待实测。'])
+    ]
+    for i,(im,title,caption,lines) in enumerate(modules):
         x=45+i*378
-        photo(im,x,943,353,157,'xMidYMid meet')
-        txt(x,1133,name,23,INK,650)
-        txt(x,1166,desc,18,MID)
-    rect(0,1203,W,397,INK)
-    txt(45,1263,'自主岸站',36,WHITE,750)
-    txt(1153,1261,'导向驻车  →  抽出湿叶箱  →  倾卸与回位',23,'#e6d1b9',500,True)
-    for i,(im,title,desc) in enumerate([('lock','驻车并锁钩','确认制动、门锁和箱钩反馈。'),('withdraw','沿导轨水平抽箱','行程 1 050 mm，端位确认后翻转。'),('tip','向接收斗倾卸','翻转 120°，回平推箱并复锁。')]):
+        if i:rule(x-13,864,x-13,1211)
+        txt(x,881,title,25,INK,680)
+        rect(x,898,350,129,'#ebe9e0')
+        photo(im,x,898,350,129,'xMidYMid meet')
+        txt(x,1050,caption,16,MID)
+        rect(x,1065,350,33,'#e0e7dc')
+        txt(x+6,1088,lines[0],16,INK,600)
+        for j,line in enumerate(lines[1:]):txt(x,1124+j*28,line,17,MID)
+    rect(0,1222,W,379,INK)
+    txt(45,1274,'回站卸叶',34,WHITE,750)
+    txt(1153,1272,'驻车对准导轨  →  抽箱  →  翻箱卸叶',22,'#e6d1b9',500,True)
+    for i,(im,title,lines) in enumerate([
+        ('lock','倒车对接',['停车制动后，岸站确认防护门已关、','箱钩已锁紧，才允许托架动作。']),
+        ('withdraw','拉出集叶箱',['托架沿导轨把集叶箱拉出 1 050 mm。','限位开关确认托架到位后才允许翻转。']),
+        ('tip','翻箱、回位',['托架翻转 120°，把湿叶倒入接收斗。','随后转回水平，将空箱推回车内并锁紧。'])]):
         x=45+i*378
-        photo(im,x,1293,353,169,'xMidYMid meet')
-        txt(x,1503,title,24,WHITE,650)
-        txt(x,1541,desc,18,'#d4e2d6')
-    txt(45,1583,'回位、驻车、干燥及异物检测等联锁均满足后，允许无线充电。',18,'#eab387')
-    txt(45,1625,'图示为模型设计与动作顺序。湿叶收净率、水面排水量、满箱倾卸及充电性能待样机试验。',16,MID)
+        photo(im,x,1290,353,152,'xMidYMid meet')
+        txt(x,1473,title,23,WHITE,650)
+        for j,line in enumerate(lines):txt(x,1505+j*26,line,17.5,'#d4e2d6')
+    txt(45,1577,'启动无线充电前，系统还要确认车辆停稳、托架回平、充电区干燥且无异物、线圈温度正常。',18,'#eab387')
+    txt(45,1625,'这些图展示设计和模型装配。湿叶回收、满箱倾卸、硬线急停和无线充电性能仍需样机验证。',16,MID)
     footer('02','机电结构  /  水陆作业与回站')
     return save('02_结构与使用')
 
