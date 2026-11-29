@@ -26,12 +26,18 @@ for original in master.objects:
     parts[original.name]=obj
 def centre(obj):
     return sum((obj.matrix_world@Vector(v) for v in obj.bound_box), Vector())/8
+import sys
+sys.path.insert(0,str(root))
+from bin_finish import update
+update(parts)
 # Remove only the upper corner of the housing in the illustration, keeping the screens and weir in place.
 c=centre(parts['bin'])
 bpy.ops.mesh.primitive_cube_add(size=1, location=c+Vector((.25,.20,.265)))
 tool=bpy.context.object
 tool.dimensions=(.80,.80,.44)
 bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+rounded_cut=tool.modifiers.new("Section transition R48","BEVEL");rounded_cut.width=.048;rounded_cut.segments=14
+bpy.context.view_layer.objects.active=tool;bpy.ops.object.modifier_apply(modifier=rounded_cut.name)
 tool.hide_render=True
 for name in ('bin','bin_rim'):
     cut=parts[name].modifiers.new('Illustration section','BOOLEAN')
@@ -53,8 +59,8 @@ for name in ('gill_screen_5mm','washthrough_floor_screen','inlet_float_weir'):
     metal=bpy.data.materials.new(name+' / satin finish');metal.use_nodes=True
     nodes=metal.node_tree.nodes;links=metal.node_tree.links
     bs=nodes.get('Principled BSDF')
-    bs.inputs['Base Color'].default_value=(.40,.43,.43,1)
-    bs.inputs['Metallic'].default_value=.8;bs.inputs['Roughness'].default_value=.34
+    bs.inputs['Base Color'].default_value=(.32,.35,.35,1)
+    bs.inputs['Metallic'].default_value=.8;bs.inputs['Roughness'].default_value=.43
     anisotropy=bs.inputs.get('Anisotropic IOR Level') or bs.inputs.get('Anisotropic')
     if anisotropy is not None:anisotropy.default_value=.35
     co=nodes.new('ShaderNodeTexCoord');v=nodes.new('ShaderNodeVectorMath');v.operation='MULTIPLY'
@@ -67,7 +73,7 @@ for name in ('gill_screen_5mm','washthrough_floor_screen','inlet_float_weir'):
     obj.data.materials.clear();obj.data.materials.append(metal)
 scene.world=bpy.data.worlds.new('Warm studio');scene.world.use_nodes=True
 bg=scene.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.84,.88,.86,1);bg.inputs[1].default_value=.43
-for pos,power,size in [((1,-1,2),225,1.5),((-1,1,1),110,1.25)]:
+for pos,power,size in [((1,-1,2),165,1.55),((-1,1,1),100,1.5),((2,1,1.4),42,1.4)]:
     lamp=bpy.data.lights.new('Softbox','AREA');lamp.energy=power;lamp.shape='RECTANGLE';lamp.size=size;lamp.size_y=size*.30
     obj=bpy.data.objects.new('Softbox',lamp);scene.collection.objects.link(obj);obj.location=c+Vector(pos)
     obj.rotation_euler=(c-obj.location).to_track_quat('-Z','Y').to_euler()
