@@ -1,0 +1,19 @@
+叶巡 · 多地表清扫工程
+请先完整解压。A3 双页海报、两张可编辑 SVG 与模型可直接打开。
+
+A3 海报　　　　　Yexun/RevM/Yexun_Product_A3.pdf
+可编辑展板　　　　Yexun/RevM/01_产品与创新.svg、02_结构与使用.svg
+两栖清扫机总装　　Yexun/RevM/叶巡_多地表清扫总装.blend
+水平换仓岸站　　　Yexun/RevM/叶巡_水平换仓回收站.blend
+硬地机械装配检查　Yexun/RevM/硬地清扫机构_装配检查.blend
+控制板与充电线圈　Yexun/RevM/控制板与充电线圈.blend
+项目说明与变更　　Yexun/RevM/README.md、变更记录.md
+机电清单　　　　　Yexun/RevM/RevM_机电接口与试制.xlsx
+
+使用 Blender 4.3.2 打开 .blend，请保留 Yexun 内的目录关系。工程验证、制造接口、研究与素材许可分别位于 Yexun 下相应目录。数值的性质和验证范围见对应检查记录及设计说明。
+
+完整工程固定下载 https://codeload.github.com/7419cj/yexun-amphibious-sweeper/zip/refs/tags/revm-hull-20261129 。完整包在解压根目录另存原仓历史资料：工程/RevF/（有限元与浮稳）、工程/RevG/（感知、固件与路径规划）、工程/RevL/（原生装配、硬件表及间隙）、参考与前期验证/（原始依据）。可在该完整版中直接打开工程/RevL/Yexun_L_Master.blend。
+
+准备 Python 3（lxml、PyMuPDF、Pillow）、Inkscape 命令行，以及 Noto Sans CJK SC、Noto Serif CJK SC、Liberation Serif 和 Liberation Sans 字体后，运行 python3 Yexun/RevM/build.py 重新生成两张 SVG、A3 PDF 与预览图。
+
+SHA256SUMS.txt 保存工程文件摘要。完成解压和上述素材恢复（如适用）后，可用 shasum -a 256 -c SHA256SUMS.txt 逐文件核验。

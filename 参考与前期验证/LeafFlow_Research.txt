@@ -1,0 +1,42 @@
+校园落叶清扫机｜选题调研与对照试验设计
+检索范围：落叶收集、湿叶贴地、大片叶堵吸口、扫吸协同、离地间隙、路缘侧吸、机械提升与负压分离。以下为相关公开资料的定向比较。
+
+论文（6 篇）
+1 王山松，《两种落叶收集处理机械试验分析》。实地比较三台机器；机具宽度影响适用路段。大型机应明确服务道路和转弯空间。
+https://doi.org/10.16167/j.cnki.1000-9868.2022.05.042
+2 Zhang 等，Design and Analysis of Small Fallen Leaf Collection, Crushing, and Recycling Vehicle，2024。已提出综合收集、粉碎、回收并进行模型可行性验证。
+https://doi.org/10.3390/pr12092011
+3 Numerical study on particle removal performance of pickup head for a street vacuum sweeper，2010。吸取效率、能耗、质量流率之间存在权衡。
+https://www.sciencedirect.com/science/article/pii/S0032591010000653
+4 Numerical Study of Factors Affecting Particle Suction Efficiency of Pick-Up Head of a Regenerative Air Vacuum Sweeper，2022。研究压差、间隙和颗粒性质对收集的影响。颗粒试验数据不能直接换算成叶片性能。
+https://doi.org/10.3390/pr10071252
+5 Parameter optimization of a pure electric sweeper dust port by a backpropagation neural network combined with a whale algorithm，2023。通过流场计算和实车试验考察吸口几何与离地高度。
+https://doi.org/10.5194/ms-14-47-2023
+6 Coupled gas–solid flow dynamics and particle capture mechanisms in a sweeping–suction cleaning system，2025。用 CFD–DEM 研究扫吸系统参数与颗粒输运的耦合。
+https://doi.org/10.5194/ms-16-947-2025
+
+接近的专利（7 件，各列一项公开文献）
+US6195837B1：机械提升式清扫车同时配置吸取和分离装置。机械与负压并用已有明确先例。
+https://patents.google.com/patent/US6195837B1/en
+CN203729246U：组合吸嘴含侧吸，针对路缘起伏造成的吸口离地间隙问题。侧吸已有先例。
+https://patents.google.com/patent/CN203729246U/zh
+CN221721478U：检测负压并提升吸入部，应对大片叶在小间隙处堆积。
+https://patents.google.com/patent/CN221721478U/zh
+CN105887742A：湿叶清理采用滚刷、盘刷、吸气与间歇排风。
+https://patents.google.com/patent/CN105887742A/zh
+CN117431885B：在旋转刷头内配置热风通道以处理黏附叶片。
+https://patents.google.com/patent/CN117431885B/zh
+CN220433511U：用转动隔板将滤板上堆积的落叶移入收集盒。
+https://patents.google.com/patent/CN220433511U/zh
+CN205611300U：旋转刷接输送带回收草地落叶。
+https://patents.google.com/patent/CN205611300U/zh
+
+本方案可答辩的设计假设
+在校园硬地混合叶层上，将中部整叶处理与路缘碎叶补拾在空间上分开；大叶主要由机械通道抬升，碎叶在边刷经过后由侧吸口补收。不具有逐片自动识别能力。机械侧出现持续过流且失速时先停进料、停吸，确认停车后短时反转，避免退叶期间又将碎片拉回。比较重点是这套分工和联动对停机、残留、耗电的综合影响。检索尚不足以判定专利新颖性；湿叶黏附、筛面糊堵和起伏路面的效果也未验证。
+
+吸路核算
+侧吸口 150 × 26 mm。设计假定流量 0.060 m³/s，开口平均速度约 15.4 m/s；假定总压升 1150 Pa、效率 0.50，输入功率约 138 W。扩大后的立管内截面约 122 × 172 mm，平均气速仅约 2.9 m/s，是台架验证的第一风险点。若碎叶在弯头沉积，先试可拆换的小截面内衬和圆滑弯头，再按实测系统阻力选择风机。模型中风机为包络示意，工作点需与风机曲线匹配。筛板用于挡叶，无细尘过滤等级。
+
+对照试验（拟做）
+A 机械单独作业，B 机械＋侧吸常开，C 机械＋侧吸及联动退叶。在同一路段固定长度、投叶质量、车速和刷速；分别铺干整叶、干碎叶、湿叶团与混合叶。边缘带与中央带分别标记、分别回收残留称量。湿叶按同一沥水时间称量。每组至少三次，交换工况顺序。
+记录边缘残留率（边缘剩余质量／边缘投放质量）、堵塞次数、人工清堵总时长、单位面积耗电、滤前后压差。另测吸路堵塞与滚刷卡滞并发时的反应。目前控制器只监测滚刷卡滞，不能据此检测独立吸路堵塞。若 C 未比 B 降低干预时长，或 B 未比 A 降低边缘残留，需修改方案。

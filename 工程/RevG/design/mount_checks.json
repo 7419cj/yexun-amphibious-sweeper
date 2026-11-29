@@ -1,0 +1,106 @@
+[
+  {
+    "pair": [
+      "camera_foot_-1",
+      "nav_cover"
+    ],
+    "distance_mm": 0.0,
+    "overlap_mm3": 0.0
+  },
+  {
+    "pair": [
+      "camera_foot_-1",
+      "gnss_antenna"
+    ],
+    "distance_mm": 34.633,
+    "overlap_mm3": 0.0
+  },
+  {
+    "pair": [
+      "camera_foot_-1",
+      "oak_pro_poe"
+    ],
+    "distance_mm": 0.0,
+    "overlap_mm3": 0.0
+  },
+  {
+    "pair": [
+      "camera_foot_-1",
+      "nav_housing"
+    ],
+    "distance_mm": 12.0,
+    "overlap_mm3": 0.0
+  },
+  {
+    "pair": [
+      "oak_screw_-1",
+      "camera_foot_-1"
+    ],
+    "distance_mm": 0.0,
+    "overlap_mm3": 0.0
+  },
+  {
+    "pair": [
+      "oak_screw_-1",
+      "oak_pro_poe"
+    ],
+    "distance_mm": 0.0,
+    "overlap_mm3": 13.7645
+  },
+  {
+    "pair": [
+      "camera_foot_1",
+      "nav_cover"
+    ],
+    "distance_mm": 0.0,
+    "overlap_mm3": 0.0
+  },
+  {
+    "pair": [
+      "camera_foot_1",
+      "gnss_antenna"
+    ],
+    "distance_mm": 34.633,
+    "overlap_mm3": 0.0
+  },
+  {
+    "pair": [
+      "camera_foot_1",
+      "oak_pro_poe"
+    ],
+    "distance_mm": 0.0,
+    "overlap_mm3": 0.0
+  },
+  {
+    "pair": [
+      "camera_foot_1",
+      "nav_housing"
+    ],
+    "distance_mm": 12.0,
+    "overlap_mm3": 0.0
+  },
+  {
+    "pair": [
+      "oak_screw_1",
+      "camera_foot_1"
+    ],
+    "distance_mm": 0.0,
+    "overlap_mm3": 0.0
+  },
+  {
+    "pair": [
+      "oak_screw_1",
+      "oak_pro_poe"
+    ],
+    "distance_mm": 0.0,
+    "overlap_mm3": 13.7645
+  },
+  {
+    "pair": [
+      "oak_pro_poe",
+      "gnss_antenna"
+    ],
+    "distance_mm": 112.089,
+    "overlap_mm3": 0.0
+  }
+]

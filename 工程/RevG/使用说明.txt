@@ -1,0 +1,38 @@
+叶巡 G / 感知与执行台架
+==================
+海报中的机体、内构与镜头取自同一 CAD 系列。当前可复现的是 CPU 软件回放、图像推理、串口回环、控制器逻辑和理想地图路径。实物器件有厂家型号与接口。十向联锁已启用，实物入口请先装 app/ring-requirements.txt 并接好复用器；照片与基准回放无需购买硬件。本环境没有 OAK、舵轮、相机支架实物或 520 kg 样机，不能据此认定机械整机已经装好或能在开放水面自主作业。
+
+一、电脑立即复现
+解压到本地目录，在解压后的根目录运行。已实际使用 Linux x86-64、CPython 3.12、DepthAI 2.30 与 ONNX CPU。公开模型权重、照片和输入图像都随包提供。初次安装 Python 依赖需要联网。
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r app/requirements.txt
+python app/replay_all.py
+上面一条会复现所有回放。也可分别运行下列命令：
+python app/demo.py
+python app/inspection.py
+python app/check.py
+python app/firmware_check.py
+python planning/coverage.py
+python app/image.py assets/avenue.jpg --out my_path.jpg
+python app/image.py assets/single_leaf.jpg --detail --out my_leaf.jpg
+照片结果在 checks。仅 RGB 会输出 HOLD_RANGE。回放中输入 2.40 m、0.10 s 和深度无遮挡，只用于测试状态机，不是照片的测量值。路标 PDF 已生成，若要重新生成，另装 reportlab 后运行 app/tag_sheet.py。A4 以 100% 打印，检查标尺 50 mm、标记黑框 120 mm。
+
+二、实际器材和接线（单电机 6 V 台架）
+• 主机：有千兆以太网和 USB 的 Linux x86-64 电脑。网口→TP-Link TL-POE150S 的 LAN IN，PoE OUT→原厂兼容 RJ45–M12 千兆电缆→标准视角 Luxonis OAK-D Pro PoE 的 M12；使用注入器随附电源。主机和 OAK 在同一子网，用 DepthAI 设备管理工具确认相机 IP。
+• 控制：Raspberry Pi Pico (RP2040)，刷原厂 MicroPython RP2 固件，通过 USB 5 V 供电。PC 的第二个 USB 口接 FTDI TTL-232R-3V3，3.3 V 逻辑。FTDI TXD→Pico GP1 (物理脚 2)，RXD←GP0 (脚 1)，GND→脚 3。电缆 VCC 悬空，避免多源供电。
+• DFRobot A02YYUW / SEN0311：VCC→Pico 3V3 OUT (脚 36)，GND→GND，TX→GP9 (脚 12)，RX 按厂家处理模式上拉到 3V3。程序接 UART1，9600 / 8N1，按 FF、距离高低字节及和校验解包，距离单位 mm。GP8 仅作 UART TX 配置，留空。
+• Pololu TB6612FNG #713：VCC→3V3，GND 与 Pico/6 V 电源共地。VM 从独立限流 6 V 电源经常闭断电开关供电。AIN1→GP2 (脚 4)，AIN2→GP3 (脚 5)，PWMA→GP4 (脚 6)，STBY→GP5 (脚 7) 并加 10 kΩ 下拉。AO1/AO2→Pololu #992 100:1 LP 6 V 减速电机。仅做单电机试验时，未用 B 通道输入接低，输出悬空。加装调隙推杆时按扩展接线使用 B 通道。近驱动处 VM/GND 接去耦电容，按驱动商布线。按钮接 GP6 (脚 9) 与 GND，按住有效。台架电源可先限流 0.4 A；用夹具固定空载电机，断电开关直接切 VM。
+• 这是一只小电机的决策演示。Pico 不输出四轮舵角、重车制动力或水推进指令，不接整机 48 V 支路。整车四舵轮+抱闸、隔离 CAN、急停、安全接触器、推进器、挡板带、岸站锁止与充电见整机硬件表。SEN0311 是台架专用；原整机四路 4–20 mA 工业超声需要隔离采集与驱动接入。
+
+三、把程序装入控制器（带十向与调隙时，以下同时配合《十向与防堵接线》）
+用 Thonny 选择 MicroPython (Raspberry Pi Pico)，将 firmware 下五个 .py 分别用原名存入 Pico 根目录并复位；调隙接线与标定按《十向与防堵接线》。主机 USB-UART 独立于 Pico 的 USB 调试接口。USB-UART 波特率 115200。无按钮、上电初始和数据失效状态下 STBY 均为低。程序定时检测回声、指令、序号和按钮。外部失能开关应始终可触及。
+先用万用表检查 3.3 V/6 V、GP5/STBY 为低，再接电机。用实测值替换 mount.example.json 中的相机光心高度、向下俯角和光心至前保险杠水平距离。前视深度判断依赖这些参数。安装后实际检查镜头前方车壳遮挡、近盲区及地面平面。安装点在车顶靠后，近处由独立前向测距补充。一个台架超声探头覆盖不了 2.286 m 整车宽度。
+python app/live.py --ring --ip 192.168.1.50 --port /dev/ttyUSB0 --mount mount.example.json --output live.jsonl --preview-jpg last.jpg
+把 IP/串口路径换成实物地址。本机无硬件，以上实物入口已建好 SDK 图并测串口协议；实时帧率、曝光、延迟、防水和安装视场待实测。网络和 UART 数据过期或测距无效时程序撤销请求。相机队列没新帧、序号不符、Pico 超过 350 ms 收不到有效指令、测距超过 400 ms、按钮松开或距离低于 1.2 m 均使台架停机；1.2 m 是演示条件，不是整车认证停车距离。
+
+四、CAD 与装配
+单独的整机设计包内有 CAD/Machine_G10.step、RangeCrown.step、Throat.step、VisionHead.step、Dock.step 和 Blender 场景。模型采用标准型 OAK-D Pro PoE（NG9097）厂家壳体和两个新制 3 mm 铝合金角支架。后安装孔距 75 mm，M4 深 8 mm；相机侧 M4×10 穿 3 mm 支架，名义拧入约 7 mm。支架压在原导航盖前两脚处（X443，Y±46），原 M4×22 改 M4×25，另两颗保留。先配钻/检具测孔距，确认螺钉不触底、螺纹啮合和密封压缩。相机金属后壳有散热片，需留风道、M12 插拔与弯曲空间。文件包有支架实体及定向图；螺纹按公称柱简化，安装前需用实物确认。没有将车内总线、外购电机内部电磁结构或认证制动系统当作已经投产。修订后的重量、重心与浮稳需在选件确定后复称。
+
+五、系统覆盖
+图像标签不能给出安全距离。陆上前视采用 SegFormer/ADE20K、道路连通域与前方候选障碍，双目深度按内参与实测外参过滤地面并设碰撞检查区域。另一路超声近障优先停车。台架分类结果仅请求 FOLLOW、SWEEP 或停止。普通叶片按路面暖色与形状筛候选，近景红叶用单独的颜色/轮廓方法；纸屑、红色涂料、逆光、枯灰色或绿色叶可能误判。近景检视不参与下发动作。AprilTag 36h11 的 ID 7 用于停车请求；对位精度、站端锁车/充电与真实重车的闭环未联调。水上目前有推进/过滤机构与理想航线设计；本版视觉仅作陆上前视和岸站路标，水面反射、湿叶团和漂浮物需要独立数据。整机自动驾驶仍需里程计/定位融合、现场地图、雷达和四轮闭环、停止距离、整车电磁/水密与整站联调。

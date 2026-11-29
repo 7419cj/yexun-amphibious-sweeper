@@ -1,0 +1,268 @@
+{
+  "Blender": "4.3.2",
+  "engine": "Cycles",
+  "device": "Linux CPU",
+  "post": "Open Image Denoise 2.3.3 LDR sRGB",
+  "shots": [
+    {
+      "view": "hero",
+      "camera_mm": 62.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          409
+        ],
+        "sha256": "b7799812482fb123b986ce9d535ac6c885ce79c4232ac3a2e9a8942c8f1c35c4"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1664,
+          1064
+        ],
+        "sha256": "159eb5dc29dcd20ecea6700b786183361164f7493a998ad7c54b07dc53f4a6bc"
+      }
+    },
+    {
+      "view": "water",
+      "camera_mm": 70.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          409
+        ],
+        "sha256": "c56fa0882139697c8e090d58cea014fb755e0a4a50a56cabd6e5f3e8ba817a39"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1664,
+          1064
+        ],
+        "sha256": "cf492ddff6298151c732de4f4391fa76373f9da07360a0e489b2f1ce31cfd223"
+      }
+    },
+    {
+      "view": "exploded",
+      "camera_mm": 68.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          550
+        ],
+        "sha256": "bc8ca4827529cf2836eb6f04d91d52bebf898461385683378dad80ae6844343e"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1664,
+          1431
+        ],
+        "sha256": "7702c4b156370619fb5e2f04f7e9f409b9623a0999b0586fe6019b8bfe2b88b9"
+      }
+    },
+    {
+      "view": "pdu",
+      "camera_mm": 72.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          409
+        ],
+        "sha256": "bca603e95a7f2e860962e328a8b96abc1a1de5841ef118af58f72448f53d2aed"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1136,
+          727
+        ],
+        "sha256": "3ed695c8bc10476b951a1f2af6e34cdee8b62f4a0871518ae5f65af34d6e8886"
+      }
+    },
+    {
+      "view": "frame",
+      "camera_mm": 64.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          409
+        ],
+        "sha256": "b585065c88ab0a7aea6b34992e2919720103774a7d9961831f02a6bb940de4ae"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1136,
+          727
+        ],
+        "sha256": "3bfcfb224cb81d5ee1904cd0e9d0a28d29e4451d8a3249efc1dd13f72330e019"
+      }
+    },
+    {
+      "view": "wheel",
+      "camera_mm": 78.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          467
+        ],
+        "sha256": "9339f5823c2d70e6a07aae7923ea17aff19358ffa723136f3b05e56b64c8e60b"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1136,
+          829
+        ],
+        "sha256": "13dd87173e2c57d30da3536de0e669d118f86b79e8529d4f5a1a48b490d6842e"
+      }
+    },
+    {
+      "view": "dock",
+      "camera_mm": 60.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          409
+        ],
+        "sha256": "00b76a6fd9719182a63233a0078d1f033d0da22c49ff08ea3daac20f9dfbc595"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1136,
+          727
+        ],
+        "sha256": "ffd44b133cb7abe28ea6a8d254aad05d3dd572d7f503c1d6d5e04f2bbbd75691"
+      }
+    },
+    {
+      "view": "lock",
+      "camera_mm": 72.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          300
+        ],
+        "sha256": "cf671870af1763995026103c4722bf57e52f621f708cf7d82cb8b2e536445cf5"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1136,
+          533
+        ],
+        "sha256": "56004f802a9d8d8b40b26d95a9bde19c956e3bd1ddfe8644c1aab4e96fbcb065"
+      }
+    },
+    {
+      "view": "withdraw",
+      "camera_mm": 72.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          300
+        ],
+        "sha256": "8f5ed559dcb7c26e03cbdb3f8e94371493031a637005124104e6db82391ec19f"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1136,
+          533
+        ],
+        "sha256": "2094a8afd68990de5acb36fc2691c1876254275d4ada88f461e22f0a15fb7232"
+      }
+    },
+    {
+      "view": "tip",
+      "camera_mm": 72.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          300
+        ],
+        "sha256": "83ae8e77df09b27cadb6bfebc500a74496ce47592aadc1948e230671c1724ddc"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1136,
+          533
+        ],
+        "sha256": "969b0c18db6478965460922f5a833de7e0c984b6d16c382401c31ec98ef0d4a1"
+      }
+    },
+    {
+      "view": "fov",
+      "camera_mm": 67.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          467
+        ],
+        "sha256": "c26523f2d50af4f6183bd57c35a6ccda061941874d295db3212381909f61952c"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1136,
+          829
+        ],
+        "sha256": "b37874a0933ca965500187f41a9b1d4b88787aa7be9a8d2fc28d7fd4a97d2a26"
+      }
+    },
+    {
+      "view": "side",
+      "camera_mm": 80.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          409
+        ],
+        "sha256": "ab65d3a71482e949c0cdd0eaf96bb86f6ebfd2f25f2281a3154dca3d0106d179"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1136,
+          727
+        ],
+        "sha256": "456bc6f1de21a61e38e000752a0d4fec022555199e8f67e33d96833187f6a572"
+      }
+    },
+    {
+      "view": "flank",
+      "camera_mm": 75.0,
+      "预览": {
+        "samples": 3,
+        "dimensions": [
+          640,
+          409
+        ],
+        "sha256": "9ccd96844ab0700c19f2c34715acb47b4850de4a4d543a9427ab2434b020d7eb"
+      },
+      "终图": {
+        "samples": 22,
+        "dimensions": [
+          1136,
+          727
+        ],
+        "sha256": "a4f5c833b7a4da014becb5641497fdeece108cc15c572d3f0a389cf2567d35a7"
+      }
+    }
+  ]
+}
