@@ -36,10 +36,39 @@ tool.hide_render=True
 for name in ('bin','bin_rim'):
     cut=parts[name].modifiers.new('Illustration section','BOOLEAN')
     cut.operation='DIFFERENCE';cut.solver='EXACT';cut.object=tool
+# A fresh metal surface at the cut and a submillimetre edge catch separate the
+# section plane from the powder-coated external skin in the illustration.
+section=bpy.data.materials.new('Cut edge / exposed alloy');section.use_nodes=True
+shader=section.node_tree.nodes.get('Principled BSDF')
+shader.inputs['Base Color'].default_value=(.65,.60,.50,1)
+shader.inputs['Metallic'].default_value=.73;shader.inputs['Roughness'].default_value=.34
+tool.data.materials.clear();tool.data.materials.append(section)
+for name in ('bin','bin_rim'):
+    obj=parts[name];obj.data=obj.data.copy()
+    obj.modifiers['Illustration section'].material_mode='TRANSFER'
+    edge=obj.modifiers.new('Section edge glint','BEVEL')
+    edge.width=.0007;edge.segments=3;edge.limit_method='ANGLE';edge.harden_normals=True
+for name in ('gill_screen_5mm','washthrough_floor_screen','inlet_float_weir'):
+    obj=parts[name];obj.data=obj.data.copy()
+    metal=bpy.data.materials.new(name+' / satin finish');metal.use_nodes=True
+    nodes=metal.node_tree.nodes;links=metal.node_tree.links
+    bs=nodes.get('Principled BSDF')
+    bs.inputs['Base Color'].default_value=(.40,.43,.43,1)
+    bs.inputs['Metallic'].default_value=.8;bs.inputs['Roughness'].default_value=.34
+    anisotropy=bs.inputs.get('Anisotropic IOR Level') or bs.inputs.get('Anisotropic')
+    if anisotropy is not None:anisotropy.default_value=.35
+    co=nodes.new('ShaderNodeTexCoord');v=nodes.new('ShaderNodeVectorMath');v.operation='MULTIPLY'
+    v.inputs[1].default_value=(1500,24,1250);links.new(co.outputs['Object'],v.inputs[0])
+    noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=1
+    links.new(v.outputs[0],noise.inputs['Vector'])
+    bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.14
+    bump.inputs['Distance'].default_value=.000045;links.new(noise.outputs['Fac'],bump.inputs['Height'])
+    links.new(bump.outputs['Normal'],bs.inputs['Normal'])
+    obj.data.materials.clear();obj.data.materials.append(metal)
 scene.world=bpy.data.worlds.new('Warm studio');scene.world.use_nodes=True
-bg=scene.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.84,.88,.86,1);bg.inputs[1].default_value=.65
-for pos,power,size in [((1,-1,2),120,1.7),((-1,1,1),85,1.5)]:
-    lamp=bpy.data.lights.new('Softbox','AREA');lamp.energy=power;lamp.size=size
+bg=scene.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.84,.88,.86,1);bg.inputs[1].default_value=.43
+for pos,power,size in [((1,-1,2),225,1.5),((-1,1,1),110,1.25)]:
+    lamp=bpy.data.lights.new('Softbox','AREA');lamp.energy=power;lamp.shape='RECTANGLE';lamp.size=size;lamp.size_y=size*.30
     obj=bpy.data.objects.new('Softbox',lamp);scene.collection.objects.link(obj);obj.location=c+Vector(pos)
     obj.rotation_euler=(c-obj.location).to_track_quat('-Z','Y').to_euler()
 camera=bpy.data.objects.new('Bin camera',bpy.data.cameras.new('Bin camera'))

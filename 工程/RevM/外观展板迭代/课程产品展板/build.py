@@ -13,8 +13,8 @@ MODEL = HERE.parent
 W, H = 1200, 1697
 NS = 'http://www.w3.org/2000/svg'
 XL = 'http://www.w3.org/1999/xlink'
-PAPER, INK, MID = '#f8f4eb', '#172b28', '#425954'
-LINE, COPPER, LIGHT = '#c7c6b8', '#995031', '#ebaa77'
+PAPER, INK, MID = '#f7f3ea', '#24312f', '#414947'
+LINE, COPPER, LIGHT = '#c8c1b4', '#91472b', '#e2a675'
 WHITE = '#fff9e9'
 
 def node(parent, kind, **attrs):
@@ -32,10 +32,15 @@ def txt(x,y,content,size=22,color=INK,bold=400,end=False,font='Noto Sans CJK SC'
     t.text=content
 
 def latin(x,y,content,size=17,color=MID,end=False):
-    txt(x,y,content,size,color,600,end,'DejaVu Sans')
+    txt(x,y,content,size,color,400,end,'Liberation Sans')
+    svg[-1].set('letter-spacing','1.3')
+
+def display(x,y,content,size,color=INK):
+    txt(x,y,content,size,color,700,font='Noto Serif CJK SC')
+    svg[-1].set('letter-spacing', '-1' if size >= 40 else '.3')
 
 def photo(name,x,y,w,h,fit='xMidYMid slice'):
-    local = {'intake':'进料机构.jpg', 'safety':'安全控制板.png', 'coil':'岸站发射线圈.png',
+    local = {'portrait':'整机棚拍终图.jpg', 'intake':'进料机构.jpg', 'safety':'安全控制板.png', 'coil':'岸站发射线圈.png',
              'basket':'集叶箱剖视.png', 'underside':'集叶箱底筛.png'}
     source = HERE/local[name] if name in local else MODEL/'渲染'/(name+'.jpg')
     data=b64encode(source.read_bytes()).decode('ascii')
@@ -69,53 +74,46 @@ def cover():
     global svg
     svg=sheet()
     rect(0,0,W,H,PAPER)
-    rect(0,0,W,200,INK)
-    latin(43,43,'YEXUN   /   AMPHIBIOUS LEAF SWEEPER',18,'#c6d9cd')
-    txt(1154,43,'校园湖岸公共清洁设备',19,'#d8ded1',500,True)
-    rule(44,59,1156,59,'#54716a')
-    txt(38,170,'叶巡',111,WHITE,800)
-    rule(307,89,307,167,LIGHT,3)
-    txt(337,124,'水陆两栖落叶清扫机',48,WHITE,750)
-    txt(341,164,'两种进料方式共用一个集叶箱，回站后自动卸叶。',22,'#d3dfd5')
-    defs=node(svg,'defs')
-    for key,shape in [('pave','M0 200H680L594 658H0Z'),('lake','M680 200H1200V658H594Z')]:
-        node(node(defs,'clipPath',id=key),'path',d=shape)
-    photo('lakeside',0,200,686,458)
-    svg[-1].set('clip-path','url(#pave)')
-    photo('water',573,200,627,458)
-    svg[-1].set('clip-path','url(#lake)')
-    node(svg,'path',d='M673 200H684L598 658H587Z',fill='#ddb88c')
-    rect(0,655,1200,60,INK)
-    rect(43,677,28,5,LIGHT)
-    txt(88,694,'步道清扫',25,WHITE,680)
-    txt(221,693,'前置滚刷提升整叶，侧吸口补拾碎叶',19,'#d7e2d6')
-    rect(632,677,28,5,'#7bc2b5')
-    txt(677,694,'水面打捞',25,WHITE,680)
-    txt(812,693,'车尾迎叶，双推进器调整航向',19,'#d7e2d6')
+    latin(44,39,'YEXUN   /   AMPHIBIOUS LEAF SWEEPER',16,COPPER)
+    txt(1156,39,'校园湖岸公共清洁设备',17,MID,400,True)
+    rule(44,56,1156,56,INK,1.4)
+    display(34,185,'叶巡',124)
+    display(340,132,'水陆两栖落叶清扫机',45)
+    txt(343,169,'岸上扫叶，水面打捞。两种进料方式共用一个可抽出的集叶箱。',20,MID)
+    photo('portrait',44,213,737,454)
+    txt(44,702,'整机外观',21,INK,700)
+    txt(162,702,'暖瓷白外罩沿侧舷收边，滚刷藏在前罩下方。',18,MID)
+    photo('lakeside',805,213,351,171)
+    txt(805,414,'步道清扫',21,INK,700)
+    txt(805,442,'滚刷提升整叶，侧吸口补拾路边碎叶。',18,MID)
+    photo('water',805,469,351,158)
+    txt(805,659,'水面打捞',21,INK,700)
+    txt(805,688,'车尾迎向浮叶，双推进器调整航向。',18,MID)
+    rule(44,729,1156,729,INK,1.5)
 
-    txt(44,775,'从三个清扫难题出发',34,INK,750)
-    txt(44,818,'岸线落叶横跨步道与水面。两种作业共用一个集叶箱，',20,MID)
-    txt(44,848,'让清扫、打捞和回站卸叶接成一条路线。',20,MID)
+    display(43,786,'岸线清扫的三个难题',37)
+    txt(45,828,'落叶从步道吹进湖面后，清扫和打捞通常要换用工具。',20,MID)
+    txt(45,858,'叶巡把这两段工作接在一起，满箱后回到岸边卸叶。',20,MID)
     rows=[
-        (909,'路缘碎叶漏扫，湿叶容易堵住入口','功能组合与反馈调节',
+        (916,'碎叶留在路缘，湿叶堵住入口','功能组合与反馈调节',
          ['滚刷把整叶送上输送带，侧吸口收集路缘碎叶。','若电流升高且刷速下降，先停刷，再抬高导流板。','入口从 18 mm 扩至 42 mm 后，滚刷低速试转。']),
-        (1095,'捞起浮叶时，湖水也会进入箱内','仿生类比',
+        (1095,'捞起浮叶，湖水也随之进箱','仿生类比',
          ['借鉴鱼鳃分流的原理，让叶片和水各有去路。','两个浮子支撑入口堰板，随水面升降。浮叶随水','越过堰板，较大的叶片留在箱中，水经筛缝排出。']),
-        (1281,'湿叶装满一箱，人工搬卸费力','功能转移',
+        (1277,'湿叶满箱，人工搬卸费力','功能转移',
          ['把抽箱和翻箱动作转移到固定岸站。驻车锁紧后，','托架把集叶箱拉出车尾，再翻转倒入接收斗。','空箱推回并锁好后，系统才检查充电条件。'])
     ]
     for y,problem,method,steps in rows:
-        rule(44,y-31,607,y-31)
-        txt(45,y,problem,24,INK,680)
-        txt(45,y+31,method,19,COPPER,650)
+        rule(45,y-29,76,y-29,COPPER,2.2)
+        txt(45,y,problem,25,INK,700)
+        txt(45,y+31,method,19,COPPER,400)
         for j,line in enumerate(steps):
             txt(45,y+67+29*j,line,19,MID)
 
     # One large section and an independent underside view expose both drainage surfaces.
-    rect(641,747,515,666,'#e2eae4')
-    txt(666,791,'集叶箱局部剖视',29,INK,750)
-    txt(666,823,'浮叶从尾部入口进入，水从两处排出。',19,MID)
-    x,y,w,h=679,844,442,442*850/1024
+    rect(641,754,515,659,'#e9e5da')
+    display(665,804,'集叶箱局部剖视',32)
+    txt(666,840,'浮叶从尾部入口进入，水从两处排出。',19,MID)
+    x,y,w,h=679,851,442,442*850/1024
     photo('basket',x,y,w,h,'xMidYMid meet')
     pts=json.loads((HERE/'集叶箱标注.json').read_text())
     def leader(key,tag,tx,ty,right,box):
@@ -138,12 +136,12 @@ def cover():
 
     rule(44,1438,1155,1438)
     vector('外罩形态线稿.svg',38,1441,273,176)
-    txt(333,1485,'整机尺寸与材料',29,INK,750)
+    display(333,1484,'尺寸与材料',31)
     txt(333,1520,'长 × 宽 × 高    2 226 × 2 286 × 1 351 mm',21,INK,550)
     for i,(col,title,finish) in enumerate([('#e6dbca','暖瓷白铝合金外罩','5754-H22 铝板，粉末涂层'),('#363b3c','石墨灰防擦条','EPDM 橡胶，沿两侧布置'),('#bd683d','铜橙检修盖嵌条','颜色标出检修盖的边缘')]):
         xx=333+i*280
-        rect(xx,1542,249,10,col)
-        txt(xx,1584,title,20,INK,650)
+        rect(xx,1545,38,12,col)
+        txt(xx,1586,title,20,INK,700)
         txt(xx,1611,finish,17,MID)
     footer('01','个人方案  /  岸线湿叶的连续收运')
     txt(339,1671,'设计者',17,MID)
@@ -154,10 +152,11 @@ def engineering():
     global svg
     svg=sheet()
     rect(0,0,W,H,PAPER)
-    rect(0,0,W,169,INK)
-    latin(46,44,'YEXUN   /   PRODUCT ARCHITECTURE',17,'#c4d6c9')
-    txt(45,128,'清扫机构、车载控制与充电岸站',53,WHITE,750)
-    txt(1156,47,'结构与使用方式',18,LIGHT,500,True)
+    latin(44,39,'YEXUN   /   PRODUCT ARCHITECTURE',16,COPPER)
+    txt(1156,39,'结构与使用方式',17,MID,400,True)
+    rule(44,56,1156,56,INK,1.4)
+    display(40,136,'整机结构与回站系统',57)
+    txt(1156,130,'陆地扫吸  /  水面推进  /  回站充电',20,MID,400,True)
     layout_start=len(svg)
     photo('exploded',44,204,704,605.29)
     # Normalized component positions projected from the original M.2 explosion camera.
@@ -182,7 +181,7 @@ def engineering():
     txt(48,771,'整机爆炸图',19,MID,650)
     txt(192,771,'车架采用 6082-T6 铝合金，麦克纳姆轮外径 310 mm。',17,MID)
     rule(713,190,713,770)
-    txt(741,227,'车身周围如何测距',29,INK,750)
+    display(740,228,'车身周围如何测距',30)
     vector('感知俯视图.svg',745,248,405,221)
     txt(742,490,'名义视场示意 · 扇区长度不代表探测距离',17,MID)
     rule(743,508,1154,508)
@@ -194,7 +193,7 @@ def engineering():
             txt(742,y+33+j*26,line,17.5,MID)
     txt(742,769,'前下方存在局部盲区，实际范围待标定。',17,MID)
     rule(44,792,1156,792)
-    txt(45,838,'中控、电源与无线充电',32,INK,750)
+    display(44,840,'中控、电源与无线充电',36)
     modules=[
         ('safety','车载中控','独立安全控制板 · 安装示意',
          [('测距探头','车载主机','驱动器'),
@@ -212,39 +211,40 @@ def engineering():
           '电池管理系统确认允许充电后才接通回路。',
           '模型两端面相距 19.50 mm，功率待实测。'])
     ]
+    rect(45,898,1106,129,'#e9e6dd')
     for i,(im,title,caption,lines) in enumerate(modules):
         x=45+i*378
         if i:rule(x-13,864,x-13,1211)
         txt(x,881,title,25,INK,680)
-        rect(x,898,350,129,('#e2eae4','#ebe8df','#eee2d7')[i])
         photo(im,x,898,350,129,'xMidYMid meet')
         txt(x,1050,caption,16,MID)
         # Signal, operating power, and inductive power are distinct chains.
         accent=('#286257','#59645e','#96562f')[i]
         for k,label in enumerate(lines[0]):
             xx=x+k*120
-            rect(xx,1064,101,37,('#e2eae4','#ebe8df','#eee2d7')[i])
+            rule(xx+8,1099,xx+92,1099,LINE,1)
             txt(xx+50.5,1089,label,17,accent,620)
             svg[-1].set('text-anchor','middle')
             if k<2:
                 node(svg,'path',d=f'M{xx+102} 1083h15m-5 -4l5 4-5 4',fill='none',stroke=accent,stroke_width=1.8)
         for j,line in enumerate(lines[1:]):txt(x,1124+j*28,line,17,MID)
-    rect(0,1222,W,379,INK)
-    txt(45,1274,'回站卸叶',34,WHITE,750)
-    txt(1153,1272,'驻车对准导轨  →  抽箱  →  翻箱卸叶',22,'#e6d1b9',500,True)
+    rect(44,1222,1112,77,INK)
+    rect(44,1299,1112,302,'#ece8df')
+    display(61,1274,'岸站卸叶',36,WHITE)
+    txt(1136,1272,'由门锁、箱钩和限位开关确认动作顺序',19,'#f1dfc5',400,True)
     track=json.loads((HERE/'岸站投影轨迹.json').read_text())
     for i,(im,title,lines) in enumerate([
         ('lock','倒车对接',['停车制动后，岸站确认防护门已关、','箱钩已锁紧，才允许托架动作。']),
         ('withdraw','拉出集叶箱',['托架沿导轨把集叶箱拉出 1 050 mm。','限位开关确认托架到位后才允许翻转。']),
         ('tip','翻箱、回位',['托架翻转 120°，把湿叶倒入接收斗。','随后转回水平，将空箱推回车内并锁紧。'])]):
         x=45+i*378
-        photo(im,x,1290,353,152,'xMidYMid meet')
+        photo(im,x,1303,353,152,'xMidYMid meet')
         # The images are 1200 x 564, fitted (not stretched) inside each viewport.
         sw=152*1200/564
         origin=x+(353-sw)/2
         trail=[]
         for u,v in track[im]:
-            pt=(origin+sw*u,1290+152*v)
+            pt=(origin+sw*u,1303+152*v)
             if not trail or math.dist(pt,trail[-1])>.1:
                 trail.append(pt)
         if len(trail)>1:
@@ -257,9 +257,10 @@ def engineering():
             node(svg,'polygon',points=' '.join(f'{a:.1f},{b:.1f}' for a,b in triangle),fill='#ad4c2b')
         else:
             node(svg,'circle',cx=trail[0][0],cy=trail[0][1],r=5,stroke='#ad4c2b',stroke_width=2.2,fill='none')
-        txt(x,1473,title,23,WHITE,650)
-        for j,line in enumerate(lines):txt(x,1505+j*26,line,17.5,'#d4e2d6')
-    txt(45,1577,'启动无线充电前，系统还要确认车辆停稳、托架回平、充电区干燥且无异物、线圈温度正常。',18,'#eab387')
+        rule(x+14,1468,x+336,1468,LINE,1)
+        txt(x+14,1494,title,22,INK,700)
+        for j,line in enumerate(lines):txt(x+14,1523+j*25,line,17.5,MID)
+    txt(59,1587,'充电前确认车辆停稳、托架回平、充电区干燥无异物，并检查线圈温度。',18,COPPER,500)
     txt(45,1625,'这些图展示设计和模型装配。湿叶回收、满箱倾卸、硬线急停和无线充电性能仍需样机验证。',16,MID)
     footer('02','机电结构  /  水陆作业与回站')
     return save('02_结构与使用')
