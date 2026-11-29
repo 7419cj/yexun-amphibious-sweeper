@@ -2,7 +2,7 @@
 
 水陆两栖落叶清扫系统。铺装步道由隐藏滚刷收叶，裸土由吹吸头先掀叶再收集，湖面靠车尾浮堰和滤筛留叶排水。满仓后，车辆回到岸站水平交换集叶仓。
 
-[完整工程 ZIP（单个文件）](https://github.com/7419cj/yexun-amphibious-sweeper/releases/download/revm-conveyor-20261129/Yexun_RevM_Full.zip) · [课程工程说明及复现](工程/RevM/外观展板迭代/课程产品展板/README.md)
+[完整工程 ZIP（单个文件）](https://codeload.github.com/7419cj/yexun-amphibious-sweeper/zip/refs/tags/revm-full-bundle-20261129) · [课程工程说明及复现](工程/RevM/外观展板迭代/课程产品展板/README.md)
 
 [![叶巡整机](工程/RevM/外观展板迭代/课程产品展板/叶巡展览主图.jpg)](工程/RevM/外观展板迭代/课程产品展板/Yexun_Product_A3.pdf)
 

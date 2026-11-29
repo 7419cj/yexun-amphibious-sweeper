@@ -6,7 +6,7 @@
 
 本版在 RevM 中更新课程产品展板、感知表现和岸站机构。设备从步道扫叶，入水后从尾堰打捞，在岸边水平交换集叶仓。站端发射器对准车辆接收线圈，动力电池始终留在车内。[课程要求，第 2–3 页](../../../../任务书与参考/期末作业.pdf)
 
-[完整工程 ZIP（单个文件）](https://github.com/7419cj/yexun-amphibious-sweeper/releases/download/revm-conveyor-20261129/Yexun_RevM_Full.zip)
+[完整工程 ZIP（单个文件）](https://codeload.github.com/7419cj/yexun-amphibious-sweeper/zip/refs/tags/revm-full-bundle-20261129)
 
 [八件专利原始附图与本机机构对照](专利附图与本机机构对照.md) · [可点击的附图选读 PDF](机构专利附图选读.pdf)
 
