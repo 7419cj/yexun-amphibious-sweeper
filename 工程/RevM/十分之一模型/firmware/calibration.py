@@ -3,3 +3,6 @@
 ANGLE_ZERO=None
 ANGLE_2P4=None
 SHUNT_OHM=None  # Read marking on the actual INA219 board, then verify against a meter.
+
+# Set True on the inflatable variant. GPIO41 must receive the independent READY signal.
+AIR_READY_REQUIRED=False

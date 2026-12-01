@@ -2,7 +2,7 @@
 import sys,select,time
 from machine import Pin,PWM,I2C
 from logic import Boat
-from calibration import ANGLE_ZERO,ANGLE_2P4,SHUNT_OHM
+from calibration import ANGLE_ZERO,ANGLE_2P4,SHUNT_OHM,AIR_READY_REQUIRED
 def pwm(pin):return PWM(Pin(pin),freq=12000,duty_u16=0)
 state=Boat()
 standby=Pin(16,Pin.OUT,value=0)
@@ -10,6 +10,7 @@ wheels=[(Pin(a,Pin.OUT,value=0),Pin(b,Pin.OUT,value=0),pwm(c))
         for a,b,c in ((4,5,12),(6,7,13),(8,9,14),(10,11,15))]
 aux=[pwm(n) for n in (17,18,21)]
 okpin,leakdry,water=[Pin(n,Pin.IN,Pin.PULL_DOWN) for n in (38,39,40)]
+air_ready=Pin(41,Pin.IN,Pin.PULL_DOWN) if AIR_READY_REQUIRED else None
 bus=I2C(0,sda=Pin(1),scl=Pin(2),freq=100000)
 poll=select.poll()
 poll.register(sys.stdin,select.POLLIN)
@@ -38,7 +39,8 @@ line=''
 try:
     while True:
         now=time.ticks_ms()
-        safe=bool(okpin.value() and leakdry.value())
+        safe=bool(okpin.value() and leakdry.value() and
+                  (not water.value() or air_ready is None or air_ready.value()))
         if not safe or mode!=water.value() or time.ticks_diff(now,last)>500:state.stop()
         mode=water.value()
         outputs()

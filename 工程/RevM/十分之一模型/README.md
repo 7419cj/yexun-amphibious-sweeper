@@ -45,3 +45,7 @@
 - model.py 依赖 CadQuery，生成 STL、装配 STEP 和逐件体积；verify.py 重建模型并检查 STL 闭合边、四分底盘体积、布局件相交，以及抽屉/滑块 0～105 mm 每毫米位移。该检查不含采购件、软管、胶层、舵机扫掠和弹性变形。
 - 在此目录运行 `python test_firmware.py` 复核状态机，`python verify.py` 复核 CAD，`python markers.py` 重建码纸（OpenCV contrib、PyMuPDF、ReportLab）。
 - 实物验收按手册最后一页记录：断电浸水、四轮空载、舵机冲击、3 mm 路坎、模拟叶收集、系留双泵、抽箱复位。购买件尺寸优先于表中起始值。
+
+## 入水充气选件
+
+[河豚式双气囊试制说明](充气浮囊/README.md)含两态 STEP、独立气路控制程序及单侧失效静水校核。采用此配置时须启用主控 GPIO41 推进联锁。
