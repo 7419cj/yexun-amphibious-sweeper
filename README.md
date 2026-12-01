@@ -10,6 +10,8 @@
 
 [看两页 A3 展板](工程/RevM/外观展板迭代/课程产品展板/Yexun_Product_A3.pdf) · [下载 Blender 整机与换仓站](工程/RevM/外观展板迭代/课程产品展板/Yexun_Recovery_Blender.zip) · [打开 RevM 源文件与复核记录](工程/RevM/外观展板迭代/课程产品展板/README.md)
 
+[30 mm 低速越坎试验总装、回放与台架控制](工程/RevM/越坎/README.md)
+
 ## 当前设计 · RevM
 
 | 产品与创新 | 三种清扫工况 |
