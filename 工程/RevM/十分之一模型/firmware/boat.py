@@ -2,14 +2,14 @@
 import sys,select,time
 from machine import Pin,PWM,I2C
 from logic import Boat
-from calibration import ANGLE_ZERO,ANGLE_2P4,SHUNT_OHM,AIR_READY_REQUIRED
+from calibration import ANGLE_ZERO,ANGLE_2P4,SHUNT_OHM,AIR_READY_REQUIRED,RUN_OK_PIN
 def pwm(pin):return PWM(Pin(pin),freq=12000,duty_u16=0)
 state=Boat()
 standby=Pin(16,Pin.OUT,value=0)
 wheels=[(Pin(a,Pin.OUT,value=0),Pin(b,Pin.OUT,value=0),pwm(c))
         for a,b,c in ((4,5,12),(6,7,13),(8,9,14),(10,11,15))]
 aux=[pwm(n) for n in (17,18,21)]
-okpin,leakdry,water=[Pin(n,Pin.IN,Pin.PULL_DOWN) for n in (38,39,40)]
+okpin,leakdry,water=[Pin(n,Pin.IN,Pin.PULL_DOWN) for n in (RUN_OK_PIN,39,40)]
 air_ready=Pin(41,Pin.IN,Pin.PULL_DOWN) if AIR_READY_REQUIRED else None
 bus=I2C(0,sda=Pin(1),scl=Pin(2),freq=100000)
 poll=select.poll()

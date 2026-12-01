@@ -6,3 +6,4 @@ SHUNT_OHM=None  # Read marking on the actual INA219 board, then verify against a
 
 # Set True on the inflatable variant. GPIO41 must receive the independent READY signal.
 AIR_READY_REQUIRED=False
+RUN_OK_PIN=38  # Legacy wiring. Signal board A1 uses GPIO42.
