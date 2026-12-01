@@ -1,0 +1,44 @@
+[
+  {
+    "mass_kg": 575,
+    "offset_kg_mm": 0,
+    "heel_deg": 0.0,
+    "waterline_mm": 665.85,
+    "low_deck_freeboard_mm": 144.1
+  },
+  {
+    "mass_kg": 575,
+    "offset_kg_mm": 24500,
+    "heel_deg": 1.488,
+    "waterline_mm": 665.8,
+    "low_deck_freeboard_mm": 116.1
+  },
+  {
+    "mass_kg": 642,
+    "offset_kg_mm": 0,
+    "heel_deg": 0.0,
+    "waterline_mm": 721.37,
+    "low_deck_freeboard_mm": 88.6
+  },
+  {
+    "mass_kg": 642,
+    "offset_kg_mm": 24500,
+    "heel_deg": 1.544,
+    "waterline_mm": 721.3,
+    "low_deck_freeboard_mm": 59.5
+  },
+  {
+    "mass_kg": 700,
+    "offset_kg_mm": 0,
+    "heel_deg": 0.0,
+    "waterline_mm": 770.97,
+    "low_deck_freeboard_mm": 39.0
+  },
+  {
+    "mass_kg": 700,
+    "offset_kg_mm": 24500,
+    "heel_deg": 1.6,
+    "waterline_mm": 770.98,
+    "low_deck_freeboard_mm": 8.8
+  }
+]

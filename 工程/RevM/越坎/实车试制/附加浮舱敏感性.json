@@ -1,0 +1,35 @@
+{
+  "outside_width_mm": 2590,
+  "displacement_L_each": 115.95,
+  "bare_shell_kg_each": 17.087974752029847,
+  "cases": [
+    {
+      "mass_kg": 642,
+      "offset_kg_mm": 0,
+      "heel_deg": 0.0,
+      "waterline_mm": 600.87,
+      "low_deck_freeboard_mm": 209.1
+    },
+    {
+      "mass_kg": 642,
+      "offset_kg_mm": 24500,
+      "heel_deg": 0.832,
+      "waterline_mm": 600.83,
+      "low_deck_freeboard_mm": 193.5
+    },
+    {
+      "mass_kg": 700,
+      "offset_kg_mm": 0,
+      "heel_deg": 0.0,
+      "waterline_mm": 633.92,
+      "low_deck_freeboard_mm": 176.1
+    },
+    {
+      "mass_kg": 700,
+      "offset_kg_mm": 24500,
+      "heel_deg": 0.842,
+      "waterline_mm": 633.88,
+      "low_deck_freeboard_mm": 160.3
+    }
+  ]
+}
