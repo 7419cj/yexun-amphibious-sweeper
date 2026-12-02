@@ -1,0 +1,3586 @@
+{
+  "闭环工况": [
+    {
+      "case": "硬地_十一条往返清扫带",
+      "seed": 4,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 136.0,
+      "min_envelope_clearance_mm": 106.5,
+      "max_pose_error_mm": 37.1,
+      "replans": 21,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 1340,
+        "WAYPOINT": 20,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "硬地_十一条往返清扫带",
+      "seed": 17,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 134.9,
+      "min_envelope_clearance_mm": 109.7,
+      "max_pose_error_mm": 39.8,
+      "replans": 21,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 1329,
+        "WAYPOINT": 20,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "硬地_十一条往返清扫带",
+      "seed": 31,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 136.2,
+      "min_envelope_clearance_mm": 105.9,
+      "max_pose_error_mm": 41.7,
+      "replans": 21,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 1342,
+        "WAYPOINT": 20,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "水池_十一条往返清扫带",
+      "seed": 4,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 178.7,
+      "min_envelope_clearance_mm": 109.1,
+      "max_pose_error_mm": 40.3,
+      "replans": 21,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 1767,
+        "WAYPOINT": 20,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "水池_十一条往返清扫带",
+      "seed": 17,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 177.4,
+      "min_envelope_clearance_mm": 110.3,
+      "max_pose_error_mm": 46.9,
+      "replans": 21,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 1754,
+        "WAYPOINT": 20,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "水池_十一条往返清扫带",
+      "seed": 31,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 177.6,
+      "min_envelope_clearance_mm": 110.3,
+      "max_pose_error_mm": 36.0,
+      "replans": 21,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 1756,
+        "WAYPOINT": 20,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "水池_增大角度噪声及回波偏差",
+      "seed": 4,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 35.5,
+      "min_envelope_clearance_mm": 110.3,
+      "max_pose_error_mm": 49.1,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 353,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "水池_增大角度噪声及回波偏差",
+      "seed": 17,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 35.9,
+      "min_envelope_clearance_mm": 108.6,
+      "max_pose_error_mm": 41.2,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 357,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "水池_增大角度噪声及回波偏差",
+      "seed": 31,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 38.2,
+      "min_envelope_clearance_mm": 110.3,
+      "max_pose_error_mm": 41.7,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 380,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "硬地_连续航点",
+      "seed": 4,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 28.3,
+      "min_envelope_clearance_mm": 109.9,
+      "max_pose_error_mm": 6.6,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 281,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "硬地_连续航点",
+      "seed": 17,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 26.5,
+      "min_envelope_clearance_mm": 109.7,
+      "max_pose_error_mm": 34.4,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 263,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "硬地_连续航点",
+      "seed": 31,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 28.2,
+      "min_envelope_clearance_mm": 109.9,
+      "max_pose_error_mm": 7.5,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 280,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "水池_横向漂移3毫米每秒",
+      "seed": 4,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 35.5,
+      "min_envelope_clearance_mm": 110.3,
+      "max_pose_error_mm": 25.5,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 353,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "水池_横向漂移3毫米每秒",
+      "seed": 17,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 35.4,
+      "min_envelope_clearance_mm": 110.3,
+      "max_pose_error_mm": 20.9,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 352,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "水池_横向漂移3毫米每秒",
+      "seed": 31,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 35.4,
+      "min_envelope_clearance_mm": 110.3,
+      "max_pose_error_mm": 30.7,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "DRIVE": 352,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "地图已知立柱绕行",
+      "seed": 4,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 43.8,
+      "min_envelope_clearance_mm": 50.3,
+      "max_pose_error_mm": 39.3,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "SCAN": 4,
+        "DRIVE": 432,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "地图已知立柱绕行",
+      "seed": 17,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 43.0,
+      "min_envelope_clearance_mm": 49.9,
+      "max_pose_error_mm": 39.8,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "SCAN": 4,
+        "DRIVE": 424,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "地图已知立柱绕行",
+      "seed": 31,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 45.4,
+      "min_envelope_clearance_mm": 50.4,
+      "max_pose_error_mm": 54.7,
+      "replans": 3,
+      "first_detection_s": null,
+      "states": {
+        "SCAN": 4,
+        "DRIVE": 448,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "未知尺寸障碍停车",
+      "seed": 4,
+      "final": "UNMAPPED_HIT",
+      "remaining": 3,
+      "t_s": 0.0,
+      "min_envelope_clearance_mm": 110.0,
+      "max_pose_error_mm": 0.0,
+      "replans": 0,
+      "first_detection_s": 0.0,
+      "states": {
+        "UNMAPPED_HIT": 1
+      }
+    },
+    {
+      "case": "未知尺寸障碍停车",
+      "seed": 17,
+      "final": "UNMAPPED_HIT",
+      "remaining": 3,
+      "t_s": 0.0,
+      "min_envelope_clearance_mm": 110.0,
+      "max_pose_error_mm": 0.0,
+      "replans": 0,
+      "first_detection_s": 0.0,
+      "states": {
+        "UNMAPPED_HIT": 1
+      }
+    },
+    {
+      "case": "未知尺寸障碍停车",
+      "seed": 31,
+      "final": "UNMAPPED_HIT",
+      "remaining": 3,
+      "t_s": 0.0,
+      "min_envelope_clearance_mm": 110.0,
+      "max_pose_error_mm": 0.0,
+      "replans": 0,
+      "first_detection_s": 0.0,
+      "states": {
+        "UNMAPPED_HIT": 1
+      }
+    },
+    {
+      "case": "限定直径立柱自主重规划",
+      "seed": 4,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 47.0,
+      "min_envelope_clearance_mm": 80.3,
+      "max_pose_error_mm": 36.8,
+      "replans": 3,
+      "first_detection_s": 0.0,
+      "states": {
+        "REPLAN_HIT": 1,
+        "SCAN": 1,
+        "DRIVE": 466,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "限定直径立柱自主重规划",
+      "seed": 17,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 46.4,
+      "min_envelope_clearance_mm": 80.2,
+      "max_pose_error_mm": 41.1,
+      "replans": 3,
+      "first_detection_s": 0.0,
+      "states": {
+        "REPLAN_HIT": 1,
+        "SCAN": 1,
+        "DRIVE": 460,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    },
+    {
+      "case": "限定直径立柱自主重规划",
+      "seed": 31,
+      "final": "DONE",
+      "remaining": 0,
+      "t_s": 50.7,
+      "min_envelope_clearance_mm": 80.8,
+      "max_pose_error_mm": 69.2,
+      "replans": 3,
+      "first_detection_s": 0.0,
+      "states": {
+        "REPLAN_HIT": 1,
+        "SCAN": 30,
+        "DRIVE": 474,
+        "WAYPOINT": 2,
+        "DONE": 1
+      }
+    }
+  ],
+  "故障注入": [
+    {
+      "case": "过期测距",
+      "first_disabled": 0.1,
+      "final": "STALE",
+      "trace": [
+        [
+          0.1,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.2,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.3,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.4,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.6,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.7,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.8,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.9,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ]
+      ]
+    },
+    {
+      "case": "罗盘无效",
+      "first_disabled": 0.1,
+      "final": "STALE",
+      "trace": [
+        [
+          0.1,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.2,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.3,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.4,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.6,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.7,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.8,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          0.9,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "STALE"
+        ]
+      ]
+    },
+    {
+      "case": "前向无回波",
+      "first_disabled": 0.1,
+      "final": "RANGE_HOLD",
+      "trace": [
+        [
+          0.1,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.2,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.3,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.4,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.6,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.7,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.8,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.9,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ]
+      ]
+    },
+    {
+      "case": "失去定位",
+      "first_disabled": 0.1,
+      "final": "RANGE_HOLD",
+      "trace": [
+        [
+          0.1,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.2,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.3,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.4,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.6,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.7,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.8,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          0.9,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "RANGE_HOLD"
+        ]
+      ]
+    },
+    {
+      "case": "触边",
+      "first_disabled": 0.1,
+      "final": "INTERLOCK",
+      "trace": [
+        [
+          0.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ]
+      ]
+    },
+    {
+      "case": "漏水",
+      "first_disabled": 0.1,
+      "final": "INTERLOCK",
+      "trace": [
+        [
+          0.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ]
+      ]
+    },
+    {
+      "case": "充电",
+      "first_disabled": 0.1,
+      "final": "INTERLOCK",
+      "trace": [
+        [
+          0.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ]
+      ]
+    },
+    {
+      "case": "模式未确认",
+      "first_disabled": 0.1,
+      "final": "MODE_HOLD",
+      "trace": [
+        [
+          0.1,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          0.2,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          0.3,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          0.4,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          0.6,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          0.7,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          0.8,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          0.9,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "MODE_HOLD"
+        ]
+      ]
+    },
+    {
+      "case": "过流卡刷",
+      "first_disabled": 0.3,
+      "final": "JAM",
+      "trace": [
+        [
+          0.1,
+          0.08999989148987393,
+          0.004347974136991965,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.2,
+          0.08999986665283198,
+          0.0048199632442961875,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.3,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          0.4,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          0.6,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          0.7,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          0.8,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          0.9,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "JAM"
+        ]
+      ]
+    },
+    {
+      "case": "刷轴无脉冲",
+      "first_disabled": 1.2,
+      "final": "NO_TACH",
+      "trace": [
+        [
+          0.1,
+          0.08999989148987393,
+          0.004347974136991965,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.2,
+          0.08999986665283198,
+          0.0048199632442961875,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.3,
+          0.08999975439486056,
+          -0.006541398370623868,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.4,
+          0.08999994812793548,
+          0.003006204786919233,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.5,
+          0.08999996798710579,
+          0.0023616430505994726,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.6,
+          0.08999999516146621,
+          -0.0009181394859923588,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.7,
+          0.08999981327999493,
+          0.005703576550249614,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.8,
+          0.0899996126144457,
+          0.008215304044579725,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.9,
+          0.08999998158000673,
+          -0.001791416274544604,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.0,
+          0.0899999584610052,
+          -0.0026901703552398063,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.1,
+          0.08999986905522933,
+          -0.004776347397896404,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "NO_TACH"
+        ]
+      ]
+    },
+    {
+      "case": "驱动空转无位移",
+      "first_disabled": 2.4,
+      "final": "NO_PROGRESS",
+      "trace": [
+        [
+          0.1,
+          0.08999989148987393,
+          0.004347974136991965,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.2,
+          0.08999986665283198,
+          0.0048199632442961875,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.3,
+          0.08999975439486056,
+          -0.006541398370623868,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.4,
+          0.08999994812793548,
+          0.003006204786919233,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.5,
+          0.08999996798710579,
+          0.0023616430505994726,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.6,
+          0.08999999516146621,
+          -0.0009181394859923588,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.7,
+          0.08999981327999493,
+          0.005703576550249614,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.8,
+          0.0899996126144457,
+          0.008215304044579725,
+          true,
+          "DRIVE"
+        ],
+        [
+          0.9,
+          0.08999998158000673,
+          -0.001791416274544604,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.0,
+          0.0899999584610052,
+          -0.0026901703552398063,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.1,
+          0.08999986905522933,
+          -0.004776347397896404,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.2,
+          0.08999987517864208,
+          -0.00466333136111799,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.3,
+          0.08999995095010987,
+          -0.002923282680978862,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.4,
+          0.08999985216476274,
+          -0.0050750557247427105,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.5,
+          0.08999998060650796,
+          0.0018381450978202348,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.6,
+          0.08999999845419818,
+          -0.0005189537831306723,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.7,
+          0.0899997520918173,
+          -0.006571996220665785,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.8,
+          0.08999996699125913,
+          -0.0023980943555006956,
+          true,
+          "DRIVE"
+        ],
+        [
+          1.9,
+          0.08999966886265331,
+          -0.007595493386033925,
+          true,
+          "DRIVE"
+        ],
+        [
+          2.0,
+          0.08999982514682295,
+          -0.005519358561567001,
+          true,
+          "DRIVE"
+        ],
+        [
+          2.1,
+          0.08999997561393945,
+          0.0020612117430695064,
+          true,
+          "DRIVE"
+        ],
+        [
+          2.2,
+          0.08999977035308292,
+          -0.006325315267678053,
+          true,
+          "DRIVE"
+        ],
+        [
+          2.3,
+          0.08999999884100157,
+          -0.00044935874437638054,
+          true,
+          "DRIVE"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "NO_PROGRESS"
+        ]
+      ]
+    },
+    {
+      "case": "急停",
+      "first_disabled": 0.1,
+      "final": "INTERLOCK",
+      "trace": [
+        [
+          0.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          0.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          1.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.8,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          2.9,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.1,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.2,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.3,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.4,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.5,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.6,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ],
+        [
+          3.7,
+          0.0,
+          0.0,
+          false,
+          "INTERLOCK"
+        ]
+      ]
+    }
+  ],
+  "地图封死无路": true
+}

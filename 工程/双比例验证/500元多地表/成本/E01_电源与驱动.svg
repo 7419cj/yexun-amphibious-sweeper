@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1020" width="420mm" height="306mm"><defs><marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path fill="#276870" d="M0 0L8 3.5 0 7z"/></marker><style>text{font-family:Noto Sans CJK SC,Arial,sans-serif;fill:#193d44}</style></defs><rect width="1400" height="1020" fill="#fff"/>
+<text x="40" y="48" font-size="20" font-weight="bold" >叶巡　1:10 多地表单车</text>
+<text x="40" y="99" font-size="38" font-weight="bold" >供电、动力分配与充电</text>
+<text x="40" y="129" font-size="17" >E01　｜　候选线束拓扑　　实物接线以锁定的板卡、插接件和额定值复核为前提</text>
+<rect x="40" y="164" width="282" height="107" rx="8" fill="#fcf0dd" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="56" y="191" font-size="19" font-weight="bold" >车外 B3 平衡充</text>
+<text x="56" y="216" font-size="15" >断开车上 XT30 后接 2S 平衡口</text>
+<text x="56" y="240" font-size="15" >2S LiPo 8.4 V；逐芯核截止</text>
+<text x="56" y="264" font-size="15" >110–240 V AC 型，核电源线</text>
+<rect x="365" y="164" width="251" height="107" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="381" y="191" font-size="19" font-weight="bold" >GNB 2S 650 mAh</text>
+<text x="381" y="216" font-size="15" >7.4 V 标称，8.4 V 满充</text>
+<text x="381" y="240" font-size="15" >主线 XT30，BM 为中点</text>
+<text x="381" y="264" font-size="15" >包体 49 × 25 × 17 mm</text>
+<rect x="658" y="164" width="284" height="107" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="674" y="191" font-size="19" font-weight="bold" >车上 2S 放电保护</text>
+<text x="674" y="216" font-size="15" >主功率 B+ / B− 来自 XT30</text>
+<text x="674" y="240" font-size="15" >高阻采 BM 接 2S 中点</text>
+<text x="674" y="264" font-size="15" >P− 为负载回路公共地</text>
+<rect x="987" y="164" width="374" height="107" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="1003" y="191" font-size="19" font-weight="bold" >F1 与主断电开关 S1</text>
+<text x="1003" y="216" font-size="15" >电池正端近端串 DC 保险与开关</text>
+<text x="1003" y="240" font-size="15" >按线缆、连接器及启动曲线选 F1</text>
+<text x="1003" y="264" font-size="15" >基础 18 元包需核实额定和数量</text>
+<path d="M322 218H362" fill="none" stroke="#276870" stroke-width="2.7" marker-end="url(#arr)" stroke-dasharray="7 5"/>
+<path d="M616 218H655" fill="none" stroke="#276870" stroke-width="2.7" marker-end="url(#arr)"/>
+<path d="M942 218H984" fill="none" stroke="#276870" stroke-width="2.7" marker-end="url(#arr)"/>
+<path d="M1174 271V318" fill="none" stroke="#276870" stroke-width="2.7" marker-end="url(#arr)"/>
+<rect x="714" y="320" width="646" height="96" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="730" y="347" font-size="19" font-weight="bold" >PS1　5 V / 3 A UBEC</text>
+<text x="730" y="372" font-size="15" >2S 实际最低电压、密封温升及持续输出待台架检查。</text>
+<text x="730" y="396" font-size="15" >输出5V；转换器输入返回保护端 P−。ESP32禁直接接2S。</text>
+<path d="M1034 416V447H185" fill="none" stroke="#276870" stroke-width="3"/>
+<path d="M1034 447H1204" fill="none" stroke="#276870" stroke-width="3"/>
+<path d="M185 447V482" fill="none" stroke="#276870" stroke-width="2.7" marker-end="url(#arr)"/>
+<path d="M524 447V482" fill="none" stroke="#276870" stroke-width="2.7" marker-end="url(#arr)"/>
+<path d="M865 447V482" fill="none" stroke="#276870" stroke-width="2.7" marker-end="url(#arr)"/>
+<path d="M1204 447V482" fill="none" stroke="#276870" stroke-width="2.7" marker-end="url(#arr)"/>
+<rect x="40" y="483" width="290" height="154" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="56" y="510" font-size="19" font-weight="bold" >C1　逻辑支路</text>
+<text x="56" y="535" font-size="15" >5 V → ESP32 开发板 5V/VIN</text>
+<text x="56" y="559" font-size="15" >板上 3V3 → I²C与H桥VCC</text>
+<text x="56" y="583" font-size="15" >核板载稳压器及纹波余量</text>
+<text x="56" y="607" font-size="15" >近障、罗盘、探水详情见 E02</text>
+<rect x="379" y="483" width="290" height="154" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="395" y="510" font-size="19" font-weight="bold" >D1　陆用 TB6612FNG</text>
+<text x="395" y="535" font-size="15" >VM=5 V，VCC=3.3 V</text>
+<text x="395" y="559" font-size="15" >OUT A → 左轮，OUT B → 右轮</text>
+<text x="395" y="583" font-size="15" >每侧 #34：6V 堵转0.45A</text>
+<text x="395" y="607" font-size="15" >夹轮、软启动时实测两路</text>
+<rect x="718" y="483" width="290" height="154" rx="8" fill="#fcf0dd" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="734" y="510" font-size="19" font-weight="bold" >D2　水用 TB6612FNG</text>
+<text x="734" y="535" font-size="15" >仅在确认 M398 额定匹配</text>
+<text x="734" y="559" font-size="15" >且为两线有刷时，VM 才用5 V</text>
+<text x="734" y="583" font-size="15" >OUT A/B → 左/右水下桨</text>
+<text x="734" y="607" font-size="15" >若需独立电源或ESC，重核价</text>
+<rect x="1057" y="483" width="304" height="154" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="1073" y="510" font-size="19" font-weight="bold" >D3　刷电机及续流</text>
+<text x="1073" y="535" font-size="15" >5 V → INA219 VIN+ / VIN−</text>
+<text x="1073" y="559" font-size="15" >→ M+；M− → MOS漏极</text>
+<text x="1073" y="583" font-size="15" >AO3400A源极→GND，GPIO27</text>
+<text x="1073" y="607" font-size="15" >续流二极管阴极 M+、阳极 M−</text>
+<rect x="40" y="688" width="629" height="165" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="56" y="715" font-size="19" font-weight="bold" >H桥共用方向、PWM，动力输出独立</text>
+<text x="56" y="740" font-size="15" >GPIO18/19=A方向，25/26=B方向，32/33=两路PWM。</text>
+<text x="56" y="764" font-size="15" >GPIO16 RUN 经双刀三档开关第一刀只接选中桥的STBY；中位悬空。</text>
+<text x="56" y="788" font-size="15" >GPIO16、两个STBY分别10k下拉。拨钮第二刀用GPIO34回读。</text>
+<text x="56" y="812" font-size="15" >陆和水切换先清使能、待停、重新确认；急停按物理总开关断动力。</text>
+<rect x="718" y="688" width="643" height="165" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="734" y="715" font-size="19" font-weight="bold" >刷支路与快换口 JH（干侧）</text>
+<text x="734" y="740" font-size="15" >JH-1=M+，2=M−，3=Hall 5V，4=信号GND，5=Hall开集脉冲。</text>
+<text x="734" y="764" font-size="15" >刷电机只正转；续流管贴近电机端，支路脱开前先停机断电。</text>
+<text x="734" y="788" font-size="15" >磁钢装真实刷轴，一转一脉冲；INA219读刷支路平均电流。</text>
+<text x="734" y="812" font-size="15" >均不允许水下插拔，水头无用电元件；母端加防溅盖和应力消除。</text>
+<text x="42" y="903" font-size="19" font-weight="bold" >装配核对</text>
+<text x="42" y="931" font-size="16" >所有低压逻辑共用保护端地。大电流分支单独回流；信号线与桨、刷PWM线分开。核每块驱动板VM/VCC、去耦、线径与电机极性。</text>
+<text x="42" y="960" font-size="16" >上电先断动力测逻辑；插USB下载时拔车载电池，防止板端5V反灌。控制器的启停和过流判断不能替代保险与电池保护。</text>
+<text x="42" y="990" font-size="14" >详见《接线、复装与电气验收》及工作簿《电流与扭矩》《快速插接增配》。</text>
+</svg>

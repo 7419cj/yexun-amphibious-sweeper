@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="420mm" height="300mm"><defs><marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path fill="#276870" d="M0 0L8 3.5 0 7z"/></marker><style>text{font-family:Noto Sans CJK SC,Arial,sans-serif;fill:#193d44}</style></defs><rect width="1400" height="1000" fill="#fff"/>
+<text x="40" y="46" font-size="20" font-weight="bold" >叶巡　1:10 多地表单车</text>
+<text x="40" y="97" font-size="38" font-weight="bold" >控制器引脚、感知与物理停机</text>
+<text x="40" y="126" font-size="17" >E02　｜　ESP32-WROOM-32，30/38脚模块须实物核对。图示编号均为 GPIO，不是开发板排针的物理序号。</text>
+<rect x="40" y="164" width="410" height="155" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="56" y="191" font-size="19" font-weight="bold" >导航总线　I²C</text>
+<text x="56" y="216" font-size="15" >GPIO21 SDA，22 SCL，所有上拉接 3V3</text>
+<text x="56" y="240" font-size="15" >VL53L0X 前/左/右：0x30 / 31 / 32</text>
+<text x="56" y="264" font-size="15" >XSHUT 为 GPIO4 / 13 / 14，开漏驱动</text>
+<text x="56" y="288" font-size="15" >QMC5883L 0x0D，INA219 0x40</text>
+<rect x="496" y="164" width="410" height="155" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="512" y="191" font-size="19" font-weight="bold" >XSHUT 顺序与湿窗</text>
+<text x="512" y="216" font-size="15" >上电同时拉低三只 XSHUT。逐只释放</text>
+<text x="512" y="240" font-size="15" >到高阻，确认默认 7 位 0x29 后改址。</text>
+<text x="512" y="264" font-size="15" >查询三只互不冲突的测距与时戳。</text>
+<text x="512" y="288" font-size="15" >窗上沾水、反光、丢壁或罗盘异常停驱。</text>
+<rect x="952" y="164" width="410" height="155" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="968" y="191" font-size="19" font-weight="bold" >物理模式许可</text>
+<text x="968" y="216" font-size="15" >S2 双刀三掷，GPIO16 RUN 驱动第一刀。</text>
+<text x="968" y="240" font-size="15" >GPIO34 读第二刀：陆接0V、水接3V3，</text>
+<text x="968" y="264" font-size="15" >中位开路，由两只47k偏置到1.65V。</text>
+<text x="968" y="288" font-size="15" >模式模糊或变更时先禁止驱动并复位。</text>
+<rect x="40" y="356" width="645" height="169" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="56" y="383" font-size="19" font-weight="bold" >触边与漏水　GPIO35 / 36 / 39</text>
+<text x="56" y="408" font-size="15" >左右触边各自为常闭干触点：外置10k至3V3，开关至信号地。</text>
+<text x="56" y="432" font-size="15" >NC正常低，触碰或断线为高。按键输入无内部上拉，须实装偏置。</text>
+<text x="56" y="456" font-size="15" >漏水ADC39：近端10k至3V3，远端15k±1%跨在探针两端。</text>
+<text x="56" y="480" font-size="15" >干态约1.98V；传感线开路趋高，水/短路趋低。以本板ADC1原码</text>
+<text x="56" y="504" font-size="15" >标定干/开/短/使用水样；清洁低电导水可能产生弱响应。</text>
+<rect x="716" y="356" width="645" height="169" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="732" y="383" font-size="19" font-weight="bold" >刷堵与失效　GPIO17 / 27</text>
+<text x="732" y="408" font-size="15" >刷支路高侧INA219；核分流电阻和量程，读取周期含PWM平均。</text>
+<text x="732" y="432" font-size="15" >A3144霍尔供5V，开集输出外加上拉至3V3 → GPIO17。</text>
+<text x="732" y="456" font-size="15" >附在真实刷轴的磁钢每圈一脉冲，低电流掉带亦可检出。</text>
+<text x="732" y="480" font-size="15" >GPIO27经栅阻驱动AO3400A，栅极10k下拉；电机端设带滤波</text>
+<text x="732" y="504" font-size="15" >的续流通路。PWM=0/传感失效时停刷，人工清障并重新使能。</text>
+<rect x="40" y="562" width="645" height="168" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="56" y="589" font-size="19" font-weight="bold" >地线、布置与检修</text>
+<text x="56" y="614" font-size="15" >动力负线从保护板P−星形回流，I²C/ADC布线远离桨线和刷电机。</text>
+<text x="56" y="638" font-size="15" >罗盘与刷轴磁钢、电机、电池线分开；分别在五个电机负载下校准。</text>
+<text x="56" y="662" font-size="15" >三只测距窗加透明窗片及发射/接收区的黑色隔片，记录串扰。</text>
+<text x="56" y="686" font-size="15" >磁/光/电传感能否在实际湿窗和电机电流下保持有效，须测。</text>
+<text x="56" y="710" font-size="15" >线束夹和释力一并检查，干端可拔插；普通插头无湿态额定。</text>
+<rect x="716" y="562" width="645" height="168" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="732" y="589" font-size="19" font-weight="bold" >保护与首次上电</text>
+<text x="732" y="614" font-size="15" >F1直流额定及开关负载核准后接电。BMS是保护层；机壳保持干燥。</text>
+<text x="732" y="638" font-size="15" >拔电池后USB烧录，随后断开USB；空载检查STBY默认关、刷关。</text>
+<text x="732" y="662" font-size="15" >单个轮/刷在限流台架验证极性、机械间隙和电流，再带实际负载。</text>
+<text x="732" y="686" font-size="15" >M398获得型式/额定后在水槽系留测两路；带端口复验舱体检漏。</text>
+<text x="732" y="710" font-size="15" >物理总开关切断时无需依赖固件。该电路没有车载充电检测线。</text>
+<rect x="40" y="766" width="1322" height="140" rx="8" fill="#e8f2f1" stroke="#a7bebd" stroke-width="1.5"/>
+<text x="56" y="793" font-size="19" font-weight="bold" >固件与验收接口</text>
+<text x="56" y="818" font-size="15" >电机：18/19/25/26方向，32/33速度，16合使能，27刷PWM；传感：21/22 I²C、4/13/14 XSHUT、17刷轴脉冲、34模式、35/36触边、39漏水。</text>
+<text x="56" y="842" font-size="15" >启动时保持动力关闭。校准与复位由固件确认；切换陆水、掉线或人机请求互斥时，检查实际轮速和桨推力归零。</text>
+<text x="56" y="866" font-size="15" >VIN/3.3V及ADC耐压按实购开发板；不得将5V模块的I²C上拉、霍尔推挽高电平直接接ESP32。上电前测空闲总线为3.3V。</text>
+<text x="40" y="950" font-size="16" >本图与《接线、复装与电气验收》共同使用。固定线束需首次焊接，快速插接版仍需一次匹配排针和极性。</text>
+</svg>
