@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect x="0" y="0" width="420" height="297" rx="0" fill="#ffffff" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="277" rx="0" fill="none" stroke="#bfced3" stroke-width="0.28" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="22" rx="0" fill="#182c38" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="24.000" font-family="Noto Sans CJK SC" font-size="7.0" fill="#ffffff" text-anchor="start" font-weight="700">M01 外罩打印分块与可拆接缝</text>
+<text x="402.000" y="23.000" font-family="Noto Sans CJK SC" font-size="5.2" fill="#ffffff" text-anchor="end" font-weight="700">M01</text>
+<text x="17.000" y="40.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#526676" text-anchor="start" font-weight="400">外罩覆盖并排水，独立浮舱和电气盒提供各自密封边界。</text>
+<line x1="10.000" y1="273.000" x2="410.000" y2="273.000" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#182c38" text-anchor="start" font-weight="700">叶巡  /  RevM 水平换仓基线</text>
+<text x="143.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">1:10 外罩  ·  单位 mm  ·  按标注尺寸</text>
+<text x="402.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#a05225" text-anchor="end" font-weight="700">试制评审 A0  ·  实物试验后定版</text>
+<text x="18.000" y="52.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">面板编号与装配基准</text>
+<line x1="18.000" y1="54.000" x2="211.000" y2="54.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="19.0" y="113.14379999999998" width="57.30499999999999" height="51.143799999999985" rx="0" fill="#e4f1ed" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="47.652" y="139.716" font-family="Noto Sans CJK SC" font-size="3.0" fill="#176d63" text-anchor="middle" font-weight="700">M01-1R</text>
+<rect x="19.0" y="62.0" width="57.30499999999999" height="51.143799999999985" rx="0" fill="#e9eef0" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="47.652" y="88.572" font-family="Noto Sans CJK SC" font-size="3.0" fill="#176d63" text-anchor="middle" font-weight="700">M01-1L</text>
+<rect x="76.30499999999999" y="113.14379999999998" width="80.3" height="51.143799999999985" rx="0" fill="#e9eef0" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="116.455" y="139.716" font-family="Noto Sans CJK SC" font-size="3.0" fill="#176d63" text-anchor="middle" font-weight="700">M01-2R</text>
+<rect x="76.30499999999999" y="62.0" width="80.3" height="51.143799999999985" rx="0" fill="#e4f1ed" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="116.455" y="88.572" font-family="Noto Sans CJK SC" font-size="3.0" fill="#176d63" text-anchor="middle" font-weight="700">M01-2L</text>
+<rect x="156.605" y="113.14379999999998" width="21.899999999999977" height="51.143799999999985" rx="0" fill="#e4f1ed" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="167.555" y="139.716" font-family="Noto Sans CJK SC" font-size="3.0" fill="#176d63" text-anchor="middle" font-weight="700">M01-3R</text>
+<rect x="156.605" y="62.0" width="21.899999999999977" height="51.143799999999985" rx="0" fill="#e9eef0" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="167.555" y="88.572" font-family="Noto Sans CJK SC" font-size="3.0" fill="#176d63" text-anchor="middle" font-weight="700">M01-3L</text>
+<text x="19.000" y="169.588" font-family="Noto Sans CJK SC" font-size="2.8" fill="#526676" text-anchor="middle" font-weight="400">-121.5</text>
+<text x="76.305" y="169.588" font-family="Noto Sans CJK SC" font-size="2.8" fill="#526676" text-anchor="middle" font-weight="400">-43</text>
+<text x="156.605" y="169.588" font-family="Noto Sans CJK SC" font-size="2.8" fill="#526676" text-anchor="middle" font-weight="400">67</text>
+<text x="178.505" y="169.588" font-family="Noto Sans CJK SC" font-size="2.8" fill="#526676" text-anchor="middle" font-weight="400">97</text>
+<text x="18.000" y="177.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">X / Y 原点见总装，格线为分块索引。</text>
+<text x="18.000" y="182.400" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">模型版每段左右各一片，中央留装配缝。</text>
+<text x="18.000" y="187.800" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">STL 各件以自身最小坐标为原点；装配还原见部件表。</text>
+<text x="18.000" y="201.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">接缝剖面 B—B  /  按标注</text>
+<line x1="18.000" y1="203.000" x2="211.000" y2="203.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="20" y="220" width="57" height="5" rx="0" fill="#e4f1ed" stroke="#176d63" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="82" y="220" width="57" height="5" rx="0" fill="#e4f1ed" stroke="#176d63" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="51" y="226" width="58" height="4.5" rx="0" fill="#f5e7d7" stroke="#a05225" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="60.8" y="215" width="2.4" height="18" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="58.5" y="214" width="7" height="2.3" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="59.1" y="229" width="5.8" height="2.8" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="97.8" y="215" width="2.4" height="18" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="95.5" y="214" width="7" height="2.3" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="96.1" y="229" width="5.8" height="2.8" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<line x1="77.000" y1="209.700" x2="77.000" y2="220.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="82.000" y1="209.700" x2="82.000" y2="220.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="82.000" y1="211.000" x2="77.000" y2="211.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="77.0000,211.0000 78.8009,211.8699 78.8009,210.1301" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="77.000" y1="211.000" x2="82.000" y2="211.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="82.0000,211.0000 80.1991,210.1301 80.1991,211.8699" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="79.500" y="209.700" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="middle" font-weight="400">0.6</text>
+<line x1="62.000" y1="237.700" x2="62.000" y2="230.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="77.000" y1="237.700" x2="77.000" y2="230.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="77.000" y1="239.000" x2="62.000" y2="239.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="62.0000,239.0000 63.8009,239.8699 63.8009,238.1301" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="62.000" y1="239.000" x2="77.000" y2="239.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="77.0000,239.0000 75.1991,238.1301 75.1991,239.8699" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="69.500" y="237.700" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="middle" font-weight="400">≥1.2</text>
+<text x="143.000" y="222.000" font-family="Noto Sans CJK SC" font-size="3.05" fill="#526676" text-anchor="start" font-weight="400">M2 防松螺接 / Ø2.2 配作</text>
+<text x="143.000" y="227.200" font-family="Noto Sans CJK SC" font-size="3.05" fill="#526676" text-anchor="start" font-weight="400">可拆背衬条 8.4 × 1.5</text>
+<text x="143.000" y="232.400" font-family="Noto Sans CJK SC" font-size="3.05" fill="#526676" text-anchor="start" font-weight="400">选择性缩孔后配钻</text>
+<text x="18.000" y="254.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">外罩的湿夹层向下排水。避让排水孔、探头窗口和原检修盖。</text>
+<text x="18.000" y="259.400" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">先做带螺孔、接缝和热循环的试片，再决定打印工艺和加固。</text>
+<text x="223.000" y="52.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">打印件包络与装配表</text>
+<line x1="223.000" y1="54.000" x2="398.000" y2="54.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<text x="223.000" y="64.000" font-family="Noto Sans CJK SC" font-size="3.13" fill="#526676" text-anchor="start" font-weight="400">六块轻壁上罩为单独建模，保留主外形与基本检修分区。</text>
+<text x="223.000" y="70.100" font-family="Noto Sans CJK SC" font-size="3.13" fill="#526676" text-anchor="start" font-weight="400">名义壁厚 1.2，弧面采用连续厚壁。留导线窗和散热口位置。</text>
+<text x="223.000" y="76.200" font-family="Noto Sans CJK SC" font-size="3.13" fill="#526676" text-anchor="start" font-weight="400">建议选择轻量化外罩，浸水侧独立浮舱另做漏水试验。</text>
+<rect x="223" y="94.9" width="174" height="9.5" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="226.000" y="101.000" font-family="Noto Sans CJK SC" font-size="3.3" fill="#176d63" text-anchor="start" font-weight="700">M01-1R</text>
+<text x="253.000" y="101.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#182c38" text-anchor="start" font-weight="400">79.34 × 113.9 × 63.7</text>
+<rect x="223" y="107.2" width="174" height="9.5" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="226.000" y="113.300" font-family="Noto Sans CJK SC" font-size="3.3" fill="#176d63" text-anchor="start" font-weight="700">M01-1L</text>
+<text x="253.000" y="113.300" font-family="Noto Sans CJK SC" font-size="3.0" fill="#182c38" text-anchor="start" font-weight="400">79.34 × 113.9 × 63.7</text>
+<rect x="223" y="119.5" width="174" height="9.5" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="226.000" y="125.600" font-family="Noto Sans CJK SC" font-size="3.3" fill="#176d63" text-anchor="start" font-weight="700">M01-2R</text>
+<text x="253.000" y="125.600" font-family="Noto Sans CJK SC" font-size="3.0" fill="#182c38" text-anchor="start" font-weight="400">109.71 × 113.9 × 41.7</text>
+<rect x="223" y="131.8" width="174" height="9.5" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="226.000" y="137.900" font-family="Noto Sans CJK SC" font-size="3.3" fill="#176d63" text-anchor="start" font-weight="700">M01-2L</text>
+<text x="253.000" y="137.900" font-family="Noto Sans CJK SC" font-size="3.0" fill="#182c38" text-anchor="start" font-weight="400">109.71 × 113.9 × 41.7</text>
+<rect x="223" y="144.1" width="174" height="9.5" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="226.000" y="150.200" font-family="Noto Sans CJK SC" font-size="3.3" fill="#176d63" text-anchor="start" font-weight="700">M01-3R</text>
+<text x="253.000" y="150.200" font-family="Noto Sans CJK SC" font-size="3.0" fill="#182c38" text-anchor="start" font-weight="400">30.56 × 106.83 × 38.19</text>
+<rect x="223" y="156.4" width="174" height="9.5" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="226.000" y="162.500" font-family="Noto Sans CJK SC" font-size="3.3" fill="#176d63" text-anchor="start" font-weight="700">M01-3L</text>
+<text x="253.000" y="162.500" font-family="Noto Sans CJK SC" font-size="3.0" fill="#182c38" text-anchor="start" font-weight="400">30.56 × 106.83 × 38.19</text>
+<text x="223.000" y="258.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">STL 导入切片软件时选择 mm。</text>
+<text x="223.000" y="263.300" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">尺寸表同时列出拼装偏移，SVG 可单独编辑。</text>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "units": "CSV uses actual branch kg, mm, degrees and kPa. The model field case label 70kg represents 70g at 1:10.",
+  "first_iteration_foam_volume_ml": 374.13,
+  "first_iteration_foam_mass_g": 11.224,
+  "small_single_pontoon_full_kg": 0.378956,
+  "small_intact_waterline_analytic_mm": 62.0227,
+  "bag_half_submerged_mesh": [
+    [
+      16,
+      14.67139
+    ],
+    [
+      32,
+      14.84322
+    ],
+    [
+      64,
+      14.88639
+    ]
+  ],
+  "exact_bag_under_revm_plane_L": 14.90075,
+  "full_reference_head_kPa": {
+    "branch": "整机",
+    "case": "完好_气囊收拢",
+    "mass_kg": 520.0,
+    "cg_x_mm": -36.5988,
+    "cg_y_mm": 0.0,
+    "cg_z_mm": 680.0,
+    "converged": true,
+    "res_max": 0.0,
+    "water_z_at_world_origin_mm": 621.58,
+    "roll_deg": 0.0,
+    "trim_deg": 0.0,
+    "min_ref_dry_mm": 188.42,
+    "axle_head_kPa": 4.57715,
+    "battery_gland_head_kPa": 4.2338,
+    "receiver_bottom_head_kPa": 0.0,
+    "battery_lid_head_kPa": 3.62558
+  },
+  "pressure_compartment_delta_cooling_45to15_C_kPa": 9.554,
+  "case_count": 81,
+  "no_equilibrium": 11
+}

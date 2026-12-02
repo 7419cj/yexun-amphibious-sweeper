@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect x="0" y="0" width="420" height="297" rx="0" fill="#ffffff" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="277" rx="0" fill="none" stroke="#bfced3" stroke-width="0.28" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="22" rx="0" fill="#182c38" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="24.000" font-family="Noto Sans CJK SC" font-size="7.0" fill="#ffffff" text-anchor="start" font-weight="700">M03–M06 轮端、刷吸与水面收集</text>
+<text x="402.000" y="23.000" font-family="Noto Sans CJK SC" font-size="5.2" fill="#ffffff" text-anchor="end" font-weight="700">F03</text>
+<text x="17.000" y="40.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#526676" text-anchor="start" font-weight="400">三种清扫模式沿用各自入叶路径。维护时按模块隔离并更换易损件。</text>
+<line x1="10.000" y1="273.000" x2="410.000" y2="273.000" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#182c38" text-anchor="start" font-weight="700">叶巡  /  RevM 水平换仓基线</text>
+<text x="143.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">1:1 机械  ·  单位 mm  ·  按标注尺寸</text>
+<text x="402.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#a05225" text-anchor="end" font-weight="700">试制评审 A0  ·  实物试验后定版</text>
+<text x="18.000" y="52.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">硬地  /  侧刷 → 主刷 → 低筋斜带 → 集叶仓</text>
+<line x1="18.000" y1="54.000" x2="204.000" y2="54.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="26" y="130" width="163" height="5" rx="0" fill="#e9eef0" stroke="#526676" stroke-width="0.32" stroke-dasharray=""/>
+<ellipse cx="51" cy="113" rx="13" ry="13" fill="#f5e7d7" stroke="#a05225" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="142" cy="75" rx="6" ry="6" fill="#f5e7d7" stroke="#a05225" stroke-width=".36" stroke-dasharray=""/>
+<polygon points="54.0000,119.0000 145.0000,80.0000 140.0000,70.0000 55.0000,105.0000" fill="none" stroke="#a05225" stroke-width="0.65" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="67.000" y1="102.000" x2="131.000" y2="76.000" stroke="#a05225" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="131.0000,76.0000 129.0041,75.8719 129.6590,77.4838" fill="#a05225" stroke="#a05225" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<polygon points="144.0000,80.0000 184.0000,80.0000 181.0000,124.0000 151.0000,124.0000" fill="#e0f0f7" stroke="#126d92" stroke-width="0.35" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="27.000" y="150.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#182c38" text-anchor="start" font-weight="400">主刷基准 Ø190 × 730</text>
+<text x="27.000" y="157.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">中心 X -700 / Z 138</text>
+<text x="27.000" y="164.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">侧刷快换，保留滚刷与输送同步校核。</text>
+<text x="27.000" y="171.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">浅筋 6.5。对刷体压入量、带跑偏和剥料口逐段检查。</text>
+<text x="223.000" y="52.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">裸土  /  罩内吹松与负压回收</text>
+<line x1="223.000" y1="54.000" x2="396.000" y2="54.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="230" y="131" width="158" height="4" rx="0" fill="#f5e7d7" stroke="#a05225" stroke-width="0.32" stroke-dasharray=""/>
+<polygon points="242.0000,113.0000 250.0000,91.0000 294.0000,83.0000 303.0000,67.0000 330.0000,67.0000 325.0000,88.0000 297.0000,108.0000 265.0000,116.0000" fill="#e0f0f7" stroke="#126d92" stroke-width="0.35" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="250.000" y1="108.000" x2="269.000" y2="116.000" stroke="#a05225" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="269.0000,116.0000 267.6778,114.4994 267.0026,116.1029" fill="#a05225" stroke="#a05225" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="270.000" y1="120.000" x2="313.000" y2="81.000" stroke="#126d92" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="313.0000,81.0000 311.0816,81.5655 312.2505,82.8542" fill="#126d92" stroke="#126d92" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<rect x="279" y="110" width="39" height="7" rx="0" fill="#f5e7d7" stroke="#a05225" stroke-width="0.32" stroke-dasharray=""/>
+<text x="323.000" y="116.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#a05225" text-anchor="start" font-weight="400">沉砂盒</text>
+<text x="230.000" y="150.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">先建负压，再开罩内气刀。吸头快拆前托住并泄压。</text>
+<text x="230.000" y="156.200" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">沉砂盒与滤筛各自抽出，用相同投叶量比较纯吸与吹吸。</text>
+<text x="230.000" y="162.400" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">主吸路、气刀支路与湿舱各自独立，记录压差和阀位。</text>
+<text x="18.000" y="188.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">水面  /  双推进、浮堰、脱水仓</text>
+<line x1="18.000" y1="190.000" x2="204.000" y2="190.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<line x1="24.000" y1="211.000" x2="194.000" y2="211.000" stroke="#126d92" stroke-width="0.4" stroke-dasharray="3,1"/>
+<polyline points="38.0000,211.0000 57.0000,223.0000 70.0000,215.0000 76.0000,231.0000 131.0000,231.0000 141.0000,203.0000" fill="none" stroke="#126d92" stroke-width="0.7" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="24.000" y1="206.000" x2="52.000" y2="210.000" stroke="#176d63" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="52.0000,210.0000 50.3402,208.8841 50.0942,210.6065" fill="#176d63" stroke="#176d63" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="87.000" y1="228.000" x2="87.000" y2="242.000" stroke="#126d92" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="87.0000,242.0000 87.8699,240.1991 86.1301,240.1991" fill="#126d92" stroke="#126d92" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="112.000" y1="228.000" x2="112.000" y2="242.000" stroke="#126d92" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="112.0000,242.0000 112.8699,240.1991 111.1301,240.1991" fill="#126d92" stroke="#126d92" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="25.000" y="202.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#176d63" text-anchor="start" font-weight="400">尾向迎叶</text>
+<text x="22.000" y="251.000" font-family="Noto Sans CJK SC" font-size="3.05" fill="#526676" text-anchor="start" font-weight="400">仓口名义宽 792。底筛与侧筛可拆换。</text>
+<text x="22.000" y="257.200" font-family="Noto Sans CJK SC" font-size="3.05" fill="#526676" text-anchor="start" font-weight="400">双推进分别拆检。实测护网流量、收叶率和堵后恢复。</text>
+<text x="223.000" y="188.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">四轮  /  轮径、位置及可换盒</text>
+<line x1="223.000" y1="190.000" x2="396.000" y2="190.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<ellipse cx="243" cy="220" rx="13.5" ry="13.5" fill="#e9eef0" stroke="#182c38" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="243" cy="220" rx="6" ry="6" fill="#ffffff" stroke="#182c38" stroke-width=".36" stroke-dasharray=""/>
+<rect x="256.5" y="216.5" width="29" height="7" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="285.5" y="210" width="16" height="20" rx="0" fill="#f5e7d7" stroke="#a05225" stroke-width="0.32" stroke-dasharray=""/>
+<line x1="265.000" y1="234.000" x2="241.000" y2="234.000" stroke="#176d63" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="241.0000,234.0000 242.8009,234.8699 242.8009,233.1301" fill="#176d63" stroke="#176d63" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="309.000" y="207.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">麦轮 Ø310</text>
+<text x="309.000" y="213.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">轴距 946</text>
+<text x="309.000" y="219.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">轮距 1090</text>
+<text x="309.000" y="225.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">止口＋单独电插头</text>
+<text x="229.000" y="251.000" font-family="Noto Sans CJK SC" font-size="3.05" fill="#526676" text-anchor="start" font-weight="400">模型可用微型齿轮电机，验旋向和横移。</text>
+<text x="229.000" y="257.200" font-family="Noto Sans CJK SC" font-size="3.05" fill="#526676" text-anchor="start" font-weight="400">1:1 另测湿坡驻车、轴端密封与滚子积沙。</text>
+</svg>

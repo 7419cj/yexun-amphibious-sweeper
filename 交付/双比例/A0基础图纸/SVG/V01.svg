@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect x="0" y="0" width="420" height="297" rx="0" fill="#ffffff" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="277" rx="0" fill="none" stroke="#bfced3" stroke-width="0.28" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="22" rx="0" fill="#182c38" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="24.000" font-family="Noto Sans CJK SC" font-size="7.0" fill="#ffffff" text-anchor="start" font-weight="700">双比例核对与试制验收</text>
+<text x="402.000" y="23.000" font-family="Noto Sans CJK SC" font-size="5.2" fill="#ffffff" text-anchor="end" font-weight="700">V01</text>
+<text x="17.000" y="40.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#526676" text-anchor="start" font-weight="400">数字校核以已交付几何、图纸坐标和顺序逻辑为依据，功能性能由台架和样机记录确认。</text>
+<line x1="10.000" y1="273.000" x2="410.000" y2="273.000" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#182c38" text-anchor="start" font-weight="700">叶巡  /  RevM 水平换仓基线</text>
+<text x="143.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">两种比例共用  ·  单位 mm  ·  按标注尺寸</text>
+<text x="402.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#a05225" text-anchor="end" font-weight="700">试制评审 A0  ·  实物试验后定版</text>
+<rect x="18" y="50" width="379" height="10" rx="0" fill="#182c38" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="21.000" y="57.000" font-family="Noto Sans CJK SC" font-size="3.4" fill="#ffffff" text-anchor="start" font-weight="700">核对项目</text>
+<text x="97.000" y="57.000" font-family="Noto Sans CJK SC" font-size="3.4" fill="#ffffff" text-anchor="start" font-weight="700">1:1 整机</text>
+<text x="183.000" y="57.000" font-family="Noto Sans CJK SC" font-size="3.4" fill="#ffffff" text-anchor="start" font-weight="700">1:10 模型机</text>
+<text x="270.000" y="57.000" font-family="Noto Sans CJK SC" font-size="3.4" fill="#ffffff" text-anchor="start" font-weight="700">证据范围</text>
+<rect x="18" y="60" width="379" height="12" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="21.000" y="67.800" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">独立外罩 STL</text>
+<text x="97.000" y="67.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">32 件 / 490 × 565 × 402.6</text>
+<text x="183.000" y="67.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">6 件 / 109.7 × 113.9 × 63.7</text>
+<text x="270.000" y="67.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">最大三轴包络；见部件表和网格核对</text>
+<rect x="18" y="72" width="379" height="12" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="21.000" y="79.800" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">气囊收拢进站</text>
+<text x="97.000" y="79.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">单边名义 263</text>
+<text x="183.000" y="79.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">单边名义 26.3</text>
+<text x="270.000" y="79.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">站口矩形包络与两舷对称假设</text>
+<rect x="18" y="84" width="379" height="12" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="21.000" y="91.800" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">充电轴向间隙</text>
+<text x="97.000" y="91.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">16.5–22.5</text>
+<text x="183.000" y="91.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">2.2–3.8</text>
+<text x="270.000" y="91.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">机械止挡、零偏角；可耦合范围待测</text>
+<rect x="18" y="96" width="379" height="12" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="21.000" y="103.800" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">水平换仓</text>
+<text x="97.000" y="103.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">270 帧 / 仓口平面 258</text>
+<text x="183.000" y="103.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">仓口平面 25.8</text>
+<text x="270.000" y="103.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">整机复跑原几何；模型机名义尺寸链</text>
+<rect x="18" y="108" width="379" height="12" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="21.000" y="115.800" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">电池向下退出</text>
+<text x="97.000" y="115.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">原两侧托脚会占路径</text>
+<text x="183.000" y="115.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">托盘 50 × 45 × 16</text>
+<text x="270.000" y="115.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">全尺寸先拆托脚；整机需真实举升试装</text>
+<rect x="18" y="120" width="379" height="12" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="21.000" y="127.800" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">充电和气囊许可</text>
+<text x="97.000" y="127.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">送电撤销 18 项 / 充气故障 5 项</text>
+<text x="183.000" y="127.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">共用规则</text>
+<text x="270.000" y="127.800" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">Python 许可真值回放，不带硬件 I/O</text>
+<text x="18.000" y="146.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">并行实物验证</text>
+<line x1="18.000" y1="148.000" x2="397.000" y2="148.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<text x="19.000" y="157.000" font-family="Noto Sans CJK SC" font-size="3.3" fill="#176d63" text-anchor="start" font-weight="700">外壳与车架</text>
+<text x="58.000" y="157.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#182c38" text-anchor="start" font-weight="400">打印试片、螺接、热循环、两侧托脚可拆性。1:1 检查车架应变、舱体水密和湿坡制动。</text>
+<text x="19.000" y="169.000" font-family="Noto Sans CJK SC" font-size="3.3" fill="#176d63" text-anchor="start" font-weight="700">重量与功能</text>
+<text x="58.000" y="169.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#182c38" text-anchor="start" font-weight="400">两种比例均做空载、湿载、偏载称重和系留水测。比较硬地拾取、吹吸和浮堰收叶。</text>
+<text x="19.000" y="181.000" font-family="Noto Sans CJK SC" font-size="3.3" fill="#176d63" text-anchor="start" font-weight="700">气囊与岸站</text>
+<text x="58.000" y="181.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#182c38" text-anchor="start" font-weight="400">逐舷测气密、展开、压力差、收拢开关及失电；装满湿叶后做连续换仓和限位失效试验。</text>
+<text x="19.000" y="193.000" font-family="Noto Sans CJK SC" font-size="3.3" fill="#176d63" text-anchor="start" font-weight="700">防水充电</text>
+<text x="58.000" y="193.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#182c38" text-anchor="start" font-weight="400">喷淋后检漏和测绝缘；用实际线圈扫掠距离、偏心、温升与异物，逐项核实保护撤销。</text>
+<text x="18.000" y="211.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">1:10 成本和质量控制</text>
+<line x1="18.000" y1="213.000" x2="397.000" y2="213.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<text x="18.000" y="223.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">模型优先用小型麦轮、微型减速电机、轻壁浮舱、低压驱动板、小风机和低功率耦合模块。整机组件的功能和接口编号保留。</text>
+<text x="18.000" y="230.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">暂以名义 520 g 浮态总质量作预算起点。外罩约 94 g（1.20 g/cm³），其余至少预留给车架、浮舱、驱动、电池、软管与样料。</text>
+<text x="18.000" y="237.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">用小比例替代叶片先测试功能链，再用真实叶片在 1:1 上标定。吸力、浮稳、排水、轮滑移和线圈输出须按比例各自实测。</text>
+<text x="18.000" y="244.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">模型采购、湿叶载量、实际水线及量产成本未定。可换模块随实际器件更新安装板与线束端口。</text>
+</svg>

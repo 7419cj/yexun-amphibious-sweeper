@@ -1,0 +1,73 @@
+{
+  "基线": "叶巡_多地表清扫总装.blend",
+  "检验": "表中键为新顶面比旧顶面抬高 mm。新增材料区与现有可见网格的面交叉、顶点包含及封闭网格内的壁块包含。几何接触与结构连接需逐对复核。",
+  "相交或接触候选": {
+    "crossmember_0": {
+      "A2_抬高0": [
+        "front_guard"
+      ],
+      "A2_抬高12": [
+        "front_guard",
+        "rail_0",
+        "rail_1"
+      ],
+      "A2_抬高18": [
+        "rail_0",
+        "rail_1"
+      ],
+      "A2_抬高24": [
+        "rail_0",
+        "rail_1"
+      ],
+      "A5": []
+    },
+    "crossmember_1": {
+      "A2_抬高0": [],
+      "A2_抬高12": [
+        "rail_0",
+        "rail_1"
+      ],
+      "A2_抬高18": [
+        "rail_0",
+        "rail_1"
+      ],
+      "A2_抬高24": [
+        "rail_0",
+        "rail_1"
+      ],
+      "A5": []
+    },
+    "crossmember_2": {
+      "A2_抬高0": [
+        "lower_rear_rail-1",
+        "lower_rear_rail1"
+      ],
+      "A2_抬高12": [
+        "lower_rear_rail-1",
+        "lower_rear_rail1",
+        "receiver_roller_track-1",
+        "receiver_roller_track1"
+      ],
+      "A2_抬高18": [
+        "floor_fastener_768_-169",
+        "floor_fastener_768_169",
+        "floor_nut_768_-169",
+        "floor_nut_768_169",
+        "lower_rear_rail-1",
+        "lower_rear_rail1",
+        "receiver_roller_track-1",
+        "receiver_roller_track1"
+      ],
+      "A2_抬高24": [
+        "bin",
+        "floor_fastener_768_-169",
+        "floor_fastener_768_169",
+        "lower_rear_rail-1",
+        "lower_rear_rail1",
+        "receiver_roller_track-1",
+        "receiver_roller_track1"
+      ],
+      "A5": []
+    }
+  }
+}

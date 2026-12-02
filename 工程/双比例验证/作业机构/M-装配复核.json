@@ -1,0 +1,22 @@
+{
+  "scale": "M",
+  "installed_meshes": 30,
+  "ray_samples": 26100,
+  "total_slot_area_mm2": 417.6,
+  "direct_clear_area_mm2": 393.6,
+  "lift_sample_count": 93,
+  "lift_distance_mm": 46.0,
+  "lift_swept_neighbours": [
+    "bin_vacuum_fixed_roof.001",
+    "bin_rim.001",
+    "bin.001",
+    "screen_guide_spacer1｜RevM",
+    "screen_guide_spacer-1｜RevM",
+    "screen_guide_return1｜RevM",
+    "screen_guide_return-1｜RevM",
+    "inlet_float_weir｜RevM",
+    "dual_bay_partition｜RevM",
+    "M06｜固定仓壁支点 A1"
+  ],
+  "lift_contacts_mm": {}
+}

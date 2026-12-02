@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect x="0" y="0" width="420" height="297" rx="0" fill="#ffffff" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="277" rx="0" fill="none" stroke="#bfced3" stroke-width="0.28" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="22" rx="0" fill="#182c38" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="24.000" font-family="Noto Sans CJK SC" font-size="7.0" fill="#ffffff" text-anchor="start" font-weight="700">模块定位、紧固与更换接口</text>
+<text x="402.000" y="23.000" font-family="Noto Sans CJK SC" font-size="5.2" fill="#ffffff" text-anchor="end" font-weight="700">M09</text>
+<text x="17.000" y="40.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#526676" text-anchor="start" font-weight="400">模块以实装基准和插头编号定位。沿使用方向拆卸，按相同基准装回。</text>
+<line x1="10.000" y1="273.000" x2="410.000" y2="273.000" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#182c38" text-anchor="start" font-weight="700">叶巡  /  RevM 水平换仓基线</text>
+<text x="143.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">1:10 机械接口  ·  单位 mm  ·  按标注尺寸</text>
+<text x="402.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#a05225" text-anchor="end" font-weight="700">试制评审 A0  ·  实物试验后定版</text>
+<text x="18.000" y="54.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">A / 外罩背衬条试片</text>
+<line x1="18.000" y1="56.000" x2="200.000" y2="56.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="33" y="87" width="120" height="40" rx="0" fill="#e4f1ed" stroke="#176d63" stroke-width="0.32" stroke-dasharray=""/>
+<line x1="33.000" y1="107.000" x2="153.000" y2="107.000" stroke="#526676" stroke-width="0.26" stroke-dasharray="2,1"/>
+<ellipse cx="56.47826086956522" cy="96.28571428571429" rx="1.6" ry="1.6" fill="#ffffff" stroke="#182c38" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="56.47826086956522" cy="117.71428571428572" rx="1.6" ry="1.6" fill="#ffffff" stroke="#182c38" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="93.0" cy="96.28571428571429" rx="1.6" ry="1.6" fill="#ffffff" stroke="#182c38" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="93.0" cy="117.71428571428572" rx="1.6" ry="1.6" fill="#ffffff" stroke="#182c38" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="129.52173913043478" cy="96.28571428571429" rx="1.6" ry="1.6" fill="#ffffff" stroke="#182c38" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="129.52173913043478" cy="117.71428571428572" rx="1.6" ry="1.6" fill="#ffffff" stroke="#182c38" stroke-width=".36" stroke-dasharray=""/>
+<line x1="33.000" y1="74.700" x2="33.000" y2="87.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="153.000" y1="74.700" x2="153.000" y2="87.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="153.000" y1="76.000" x2="33.000" y2="76.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="33.0000,76.0000 34.8009,76.8699 34.8009,75.1301" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="33.000" y1="76.000" x2="153.000" y2="76.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="153.0000,76.0000 151.1991,75.1301 151.1991,76.8699" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="93.000" y="74.700" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="middle" font-weight="400">23</text>
+<line x1="158.700" y1="87.000" x2="153.000" y2="87.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="158.700" y1="127.000" x2="153.000" y2="127.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="160.000" y1="127.000" x2="160.000" y2="87.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="160.0000,87.0000 159.1301,88.8009 160.8699,88.8009" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="160.000" y1="87.000" x2="160.000" y2="127.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="160.0000,127.0000 160.8699,125.1991 159.1301,125.1991" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="162.000" y="108.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">8.4</text>
+<line x1="56.478" y1="137.700" x2="56.478" y2="127.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="93.000" y1="137.700" x2="93.000" y2="127.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="93.000" y1="139.000" x2="56.478" y2="139.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="56.4783,139.0000 58.2792,139.8699 58.2792,138.1301" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="56.478" y1="139.000" x2="93.000" y2="139.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="93.0000,139.0000 91.1991,138.1301 91.1991,139.8699" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="74.739" y="137.700" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="middle" font-weight="400">7</text>
+<text x="18.000" y="157.000" font-family="Noto Sans CJK SC" font-size="3.14" fill="#526676" text-anchor="start" font-weight="400">6 × Ø2.2；横向孔列相对条中心 ±2.25。DXF 为毫米单位试片。</text>
+<text x="18.000" y="163.300" font-family="Noto Sans CJK SC" font-size="3.14" fill="#526676" text-anchor="start" font-weight="400">背衬随曲面分段，装配靠模找正，钝化孔边并防松。</text>
+<text x="18.000" y="169.600" font-family="Noto Sans CJK SC" font-size="3.14" fill="#526676" text-anchor="start" font-weight="400">螺钉头与接触垫之间隔离异种金属。固定框座承载。</text>
+<text x="18.000" y="192.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">B / 车架与气囊模块的安装关系</text>
+<line x1="18.000" y1="194.000" x2="200.000" y2="194.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="42.63" y="209" width="10" height="20" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<line x1="47.630" y1="227.000" x2="47.630" y2="242.000" stroke="#526676" stroke-width="0.22" stroke-dasharray=""/>
+<rect x="120.65" y="209" width="10" height="20" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<line x1="125.650" y1="227.000" x2="125.650" y2="242.000" stroke="#526676" stroke-width="0.22" stroke-dasharray=""/>
+<rect x="40" y="218" width="99" height="8" rx="0" fill="#f5e7d7" stroke="#a05225" stroke-width="0.32" stroke-dasharray=""/>
+<line x1="125.650" y1="242.000" x2="47.630" y2="242.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="47.6300,242.0000 49.4309,242.8699 49.4309,241.1301" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="47.630" y1="242.000" x2="125.650" y2="242.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="125.6500,242.0000 123.8491,241.1301 123.8491,242.8699" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="86.640" y="240.700" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="middle" font-weight="400">94</text>
+<text x="18.000" y="255.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">两处横臂 X = -39 × 55；壳体开口及托脚按夹具实配。</text>
+<text x="18.000" y="260.500" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">支座间隔与定位销确认后再配钻；不穿独立浮舱。</text>
+<text x="218.000" y="54.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">定位与可换件验收</text>
+<line x1="218.000" y1="56.000" x2="396.000" y2="56.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="219" y="63" width="177" height="27" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="222.300" y="69.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">M02 / M03  框架 → 轮端</text>
+<text x="222.300" y="74.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">主架安装面、止口、轮轴与编码器同轴。</text>
+<text x="222.300" y="78.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">轮端复装后记录侧摆、滚辊游隙和极性。</text>
+<rect x="219" y="97" width="177" height="27" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="222.300" y="103.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">M04 / M05  架体 → 清扫/吸头</text>
+<text x="222.300" y="108.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">机械定位、动力/测速或风口分离。</text>
+<text x="222.300" y="112.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">先支承模块，再断能、松锁与检查进入导轨。</text>
+<rect x="219" y="131" width="177" height="27" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="222.300" y="137.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">M06 / M11  集叶仓 ↔ 岸站</text>
+<text x="222.300" y="142.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">双牵引销对称，确认抱爪和空满仓到位。</text>
+<text x="222.300" y="146.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">仓口宽 79.2，拆换时正常锁销先回退。</text>
+<rect x="219" y="165" width="177" height="27" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="222.300" y="171.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">M07 / M08  托盘 → 电池/电控</text>
+<text x="222.300" y="176.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">电池隔离、喇叭型导向与端子防误插。</text>
+<text x="222.300" y="180.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">工具空间按实购物料和服务插头试装。</text>
+<rect x="219" y="199" width="177" height="27" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="222.300" y="205.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">M09 / M10  气囊/充电盒 → 支座</text>
+<text x="222.300" y="210.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">机械定位独立，线束和软管单独断开。</text>
+<text x="222.300" y="214.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">供方接口、密封压紧和止挡应可单独复验。</text>
+<text x="219.000" y="243.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">装配接口给出名义基准。公差、支座孔型和材料随试配定版。</text>
+<text x="219.000" y="249.300" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">同一编号表示相同功能，不同尺寸规格须分别备件。</text>
+</svg>

@@ -1,0 +1,190 @@
+﻿比例,功能,试验工况,实际逻辑值,预期逻辑值,回放说明
+1:1,换仓,额定动作链,"('CLAMP', 'UNLOCK', 'EXTRACT', 'SHIFT', 'INSERT', 'LOCK', 'RELEASE')","('CLAMP', 'UNLOCK', 'EXTRACT', 'SHIFT', 'INSERT', 'LOCK', 'RELEASE')",完成于 33900 ms，轴速为场景假设
+1:1,换仓,CLAMP/isolated_dock,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/brake,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/push_zero,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/guarded,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/bags_stowed,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/aligned,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/link_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/no_leak,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/local_stop_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/afloat,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/充电回路仍有能量,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/托辊支承丢失,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/两仓占用反馈异常,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/BMS禁止,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/未来数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,CLAMP/过期数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,CLAMP/抽送两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/横移两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,CLAMP/反馈卡滞,动作超时,动作超时,1180 ms 时关闭全部动作请求
+1:1,换仓,UNLOCK/isolated_dock,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/brake,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/push_zero,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/guarded,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/bags_stowed,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/aligned,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/link_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/no_leak,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/local_stop_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/afloat,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/充电回路仍有能量,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/托辊支承丢失,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/两仓占用反馈异常,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/BMS禁止,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/未来数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,UNLOCK/过期数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,UNLOCK/抽送两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/横移两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,UNLOCK/反馈卡滞,动作超时,动作超时,1780 ms 时关闭全部动作请求
+1:1,换仓,EXTRACT/isolated_dock,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/brake,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/push_zero,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/guarded,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/bags_stowed,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/aligned,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/link_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/no_leak,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/local_stop_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/afloat,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/充电回路仍有能量,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/托辊支承丢失,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/两仓占用反馈异常,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/BMS禁止,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/未来数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,EXTRACT/过期数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,EXTRACT/抽送两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/横移两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/反馈卡滞,动作超时,动作超时,18220 ms 时关闭全部动作请求
+1:1,换仓,SHIFT/isolated_dock,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/brake,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/push_zero,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/guarded,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/bags_stowed,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/aligned,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/link_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/no_leak,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/local_stop_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/afloat,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/充电回路仍有能量,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/托辊支承丢失,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/两仓占用反馈异常,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/BMS禁止,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/未来数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,SHIFT/过期数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,SHIFT/抽送两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/横移两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,SHIFT/反馈卡滞,动作超时,动作超时,28720 ms 时关闭全部动作请求
+1:1,换仓,INSERT/isolated_dock,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/brake,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/push_zero,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/guarded,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/bags_stowed,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/aligned,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/link_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/no_leak,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/local_stop_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/afloat,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/充电回路仍有能量,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/托辊支承丢失,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/两仓占用反馈异常,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/BMS禁止,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/未来数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,INSERT/过期数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,INSERT/抽送两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/横移两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/反馈卡滞,动作超时,动作超时,39220 ms 时关闭全部动作请求
+1:1,换仓,LOCK/isolated_dock,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/brake,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/push_zero,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/guarded,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/bags_stowed,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/aligned,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/link_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/no_leak,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/local_stop_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/afloat,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/充电回路仍有能量,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/托辊支承丢失,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/两仓占用反馈异常,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/BMS禁止,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/未来数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,LOCK/过期数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,LOCK/抽送两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/横移两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,LOCK/反馈卡滞,动作超时,动作超时,33880 ms 时关闭全部动作请求
+1:1,换仓,RELEASE/isolated_dock,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/brake,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/push_zero,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/guarded,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/bags_stowed,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/aligned,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/link_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/no_leak,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/local_stop_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/afloat,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/充电回路仍有能量,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/托辊支承丢失,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/两仓占用反馈异常,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/BMS禁止,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/未来数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,RELEASE/过期数据,"('FAULT', 'OFF')","('FAULT', 'OFF')",反馈时间戳无效
+1:1,换仓,RELEASE/抽送两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/横移两端限位同时有效,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/反馈卡滞,动作超时,动作超时,34480 ms 时关闭全部动作请求
+1:1,换仓,SHIFT/抽仓端限位提前消失,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,INSERT/夹爪松脱,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/车锁未保持退出,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,RELEASE/车锁反馈掉线,"('FAULT', 'OFF')","('FAULT', 'OFF')",动作期间许可撤销
+1:1,换仓,EXTRACT/到位后无停稳反馈,"('动作超时', 'OFF')","('动作超时', 'OFF')",撤销轴驱动，等待停稳直至超时锁存
+1:1,换仓,SHIFT/到位后无停稳反馈,"('动作超时', 'OFF')","('动作超时', 'OFF')",撤销轴驱动，等待停稳直至超时锁存
+1:1,换仓,INSERT/到位后无停稳反馈,"('动作超时', 'OFF')","('动作超时', 'OFF')",撤销轴驱动，等待停稳直至超时锁存
+1:1,撤充,isolated_dock,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,brake,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,push_zero,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,guarded,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,bay_home,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,car_lock,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,jaws_released,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,axes_idle,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,bags_stowed,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,aligned,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,dry,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,no_metal,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,temperature_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,bms_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,no_leak,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,link_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,local_stop_ok,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,撤充,afloat,"('FAULT', 'OFF')","('FAULT', 'OFF')",恢复单个输入不会自动重新送电
+1:1,互斥,送电期间切为换仓,OFF,OFF,先撤充并锁存
+1:1,撤充,接收数据冻结超过窗口,OFF,OFF,超出候选反馈寿命
+1:1,复位,复位后再次明确申请,TX,TX,安全停驻初态
+1:1,气囊,regulated,HOLD,HOLD,两舷充气撤销，泄气阀关闭
+1:1,气囊,low_speed,HOLD,HOLD,两舷充气撤销，泄气阀关闭
+1:1,气囊,paired_pressure_ok,HOLD,HOLD,两舷充气撤销，泄气阀关闭
+1:1,气囊,link_ok,HOLD,HOLD,两舷充气撤销，泄气阀关闭
+1:1,气囊,local_stop_ok,HOLD,HOLD,两舷充气撤销，泄气阀关闭
+1:1,气囊,bms_ok,HOLD,HOLD,两舷充气撤销，泄气阀关闭
+1:1,气囊,两侧压力差异常,HOLD,HOLD,保持气量
+1:1,气囊,压力样本陈旧,HOLD,HOLD,保持气量
+1:1,气囊,正常水面双侧充气,INFLATE,INFLATE,允许限压泵
+1:1,气囊,水中请求泄气,HOLD,HOLD,需停止、岸上支承
+1:1,气囊,岸上服务放气,VENT,VENT,服务支承已落实
+1:1,水陆感知,LAND/模式可信且执行器归零,LAND,LAND,未知或陈旧输入撤销速度请求
+1:1,水陆感知,LAND/半浮状态不明确,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,LAND/陆地和浮态同时有效,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,LAND/切换前原驱动未归零,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,LAND/近障输入无效,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,LAND/数据在未来,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,LAND/指令无更新,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,LAND/传感器数据为非数,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,WATER/模式可信且执行器归零,WATER,WATER,未知或陈旧输入撤销速度请求
+1:1,水陆感知,WATER/半浮状态不明确,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,WATER/陆地和浮态同时有效,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,WATER/切换前原驱动未归零,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,WATER/近障输入无效,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,WATER/数据在未来,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,WATER/指令无更新,HOLD,HOLD,未知或陈旧输入撤销速度请求
+1:1,水陆感知,WATER/传感器数据为非数,HOLD,HOLD,未知或陈旧输入撤销速度请求

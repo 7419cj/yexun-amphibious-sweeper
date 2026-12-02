@@ -1,0 +1,118 @@
+[
+  {
+    "load_angle_deg": 0,
+    "force_N": [
+      0.0,
+      2148.59
+    ],
+    "reaction_N": [
+      -4.332356695613271e-11,
+      -2148.5900000003435
+    ],
+    "reaction_error_N": 3.433342499192804e-10,
+    "axial_cut_N": 2148.691208673189,
+    "shear_cut_N": 0.02780603522639047,
+    "section_moment_abs_Nmm": 4.247167829638158,
+    "expected_section_moment_abs_Nmm": 0.0,
+    "force_weighted_displacement_mm": 0.004589368170378731,
+    "load_direction_stiffness_N_mm": 468166.84132419276,
+    "hole_displacement_max_mm": 0.004977742743330472,
+    "rim_Mises_peak_MPa": 25.575650386560994,
+    "section12mm_Mises_peak_MPa": 4.201335771144383,
+    "domain_Mises_peak_MPa": 25.575650386560994,
+    "pin_cosine_pressure_peak_MPa": 13.678781601835869,
+    "strain_energy_Nmm": 4.93033527859702,
+    "version": "A0",
+    "h_target_mm": 0.6,
+    "nodes": 36297,
+    "elements": 71728,
+    "mass_model_kg": 0.5554731870644625
+  },
+  {
+    "load_angle_deg": 30,
+    "force_N": [
+      1240.4890148781378,
+      2148.59
+    ],
+    "reaction_N": [
+      -1240.4890148746017,
+      -2148.590000000364
+    ],
+    "reaction_error_N": 3.536115400493145e-09,
+    "axial_cut_N": 2147.406588775178,
+    "shear_cut_N": 1240.1132263761235,
+    "section_moment_abs_Nmm": 141410.11674524116,
+    "expected_section_moment_abs_Nmm": 141394.6593828547,
+    "force_weighted_displacement_mm": 0.026542306353523924,
+    "load_direction_stiffness_N_mm": 93472.58662120317,
+    "hole_displacement_max_mm": 0.05041831065586771,
+    "rim_Mises_peak_MPa": 34.59889481827912,
+    "section12mm_Mises_peak_MPa": 35.79384409962419,
+    "domain_Mises_peak_MPa": 70.9517491624631,
+    "pin_cosine_pressure_peak_MPa": 15.794896480012076,
+    "strain_energy_Nmm": 32.925439461076635,
+    "version": "A0",
+    "h_target_mm": 0.6,
+    "nodes": 36297,
+    "elements": 71728,
+    "mass_model_kg": 0.5554731870644625
+  },
+  {
+    "load_angle_deg": 0,
+    "force_N": [
+      0.0,
+      2148.59
+    ],
+    "reaction_N": [
+      -6.979128386319644e-11,
+      -2148.59000000009
+    ],
+    "reaction_error_N": 9.00399754755199e-11,
+    "axial_cut_N": 2148.705713129824,
+    "shear_cut_N": 0.08546313710250458,
+    "section_moment_abs_Nmm": 4.633312159723658,
+    "expected_section_moment_abs_Nmm": 0.0,
+    "force_weighted_displacement_mm": 0.004387926532000106,
+    "load_direction_stiffness_N_mm": 489659.5201243329,
+    "hole_displacement_max_mm": 0.0047756919367758326,
+    "rim_Mises_peak_MPa": 25.515018875246394,
+    "section12mm_Mises_peak_MPa": 3.4614755574501306,
+    "domain_Mises_peak_MPa": 25.515018875246394,
+    "pin_cosine_pressure_peak_MPa": 13.678781601835869,
+    "strain_energy_Nmm": 4.713927533695054,
+    "version": "A1",
+    "h_target_mm": 0.6,
+    "nodes": 38966,
+    "elements": 77044,
+    "mass_model_kg": 0.5981331870644626
+  },
+  {
+    "load_angle_deg": 30,
+    "force_N": [
+      1240.4890148781378,
+      2148.59
+    ],
+    "reaction_N": [
+      -1240.489014881474,
+      -2148.5900000021925
+    ],
+    "reaction_error_N": 3.336253939778544e-09,
+    "axial_cut_N": 2147.943506971682,
+    "shear_cut_N": 1240.588812066932,
+    "section_moment_abs_Nmm": 141387.8616560386,
+    "expected_section_moment_abs_Nmm": 141394.6593828547,
+    "force_weighted_displacement_mm": 0.019486215647191538,
+    "load_direction_stiffness_N_mm": 127319.6435201028,
+    "hole_displacement_max_mm": 0.03539030159903777,
+    "rim_Mises_peak_MPa": 34.32971006967576,
+    "section12mm_Mises_peak_MPa": 25.139915539722526,
+    "domain_Mises_peak_MPa": 46.466687626948136,
+    "pin_cosine_pressure_peak_MPa": 15.794896480012076,
+    "strain_energy_Nmm": 24.17243645188759,
+    "version": "A1",
+    "h_target_mm": 0.6,
+    "nodes": 38966,
+    "elements": 77044,
+    "mass_model_kg": 0.5981331870644626
+  }
+]

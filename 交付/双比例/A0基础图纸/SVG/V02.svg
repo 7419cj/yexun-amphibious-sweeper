@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect x="0" y="0" width="420" height="297" rx="0" fill="#ffffff" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="277" rx="0" fill="none" stroke="#bfced3" stroke-width="0.28" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="22" rx="0" fill="#182c38" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="24.000" font-family="Noto Sans CJK SC" font-size="7.0" fill="#ffffff" text-anchor="start" font-weight="700">GitHub 技术筛选与接入位置</text>
+<text x="402.000" y="23.000" font-family="Noto Sans CJK SC" font-size="5.2" fill="#ffffff" text-anchor="end" font-weight="700">V02</text>
+<text x="17.000" y="40.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#526676" text-anchor="start" font-weight="400">从外部仓库提取可复用的算法、接口或验证方式，接入叶巡的既有清扫与换仓结构。</text>
+<line x1="10.000" y1="273.000" x2="410.000" y2="273.000" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#182c38" text-anchor="start" font-weight="700">叶巡  /  RevM 水平换仓基线</text>
+<text x="143.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">两种比例共用  ·  单位 mm  ·  按标注尺寸</text>
+<text x="402.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#a05225" text-anchor="end" font-weight="700">试制评审 A0  ·  实物试验后定版</text>
+<text x="18.000" y="53.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">候选与当前基线的连接点</text>
+<line x1="18.000" y1="55.000" x2="397.000" y2="55.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="18" y="59.0" width="379" height="23" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="22.000" y="65.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#a05225" text-anchor="start" font-weight="700">第一批</text>
+<text x="45.000" y="65.000" font-family="Noto Sans CJK SC" font-size="3.7" fill="#182c38" text-anchor="start" font-weight="700">AprilTag 3</text>
+<text x="45.000" y="71.500" font-family="Noto Sans CJK SC" font-size="3.3" fill="#182c38" text-anchor="start" font-weight="400">岸站目标位姿。RevG 已用 Tag ID 7 作停车请求，两种比例可沿用标签语义并分别标定。</text>
+<a xlink:href="https://github.com/AprilRobotics/apriltag">
+<text x="45.000" y="77.500" font-family="Noto Sans CJK SC" font-size="2.8" fill="#126d92" text-anchor="start" font-weight="400">https://github.com/AprilRobotics/apriltag</text>
+</a>
+<rect x="18" y="84.7" width="379" height="23" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="22.000" y="90.700" font-family="Noto Sans CJK SC" font-size="3.2" fill="#a05225" text-anchor="start" font-weight="700">第一批</text>
+<text x="45.000" y="90.700" font-family="Noto Sans CJK SC" font-size="3.7" fill="#182c38" text-anchor="start" font-weight="700">ros2_controllers / mecanum</text>
+<text x="45.000" y="97.200" font-family="Noto Sans CJK SC" font-size="3.3" fill="#182c38" text-anchor="start" font-weight="400">用速度超时、四轮转速与里程计接口对照 RevL 四轮运动学，模型机可在 MCU 上实现相同接口。</text>
+<a xlink:href="https://github.com/ros-controls/ros2_controllers/tree/master/mecanum_drive_controller">
+<text x="45.000" y="103.200" font-family="Noto Sans CJK SC" font-size="2.8" fill="#126d92" text-anchor="start" font-weight="400">https://github.com/ros-controls/ros2_controllers/tree/master/mecanum_drive_controller</text>
+</a>
+<rect x="18" y="110.4" width="379" height="23" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="22.000" y="116.400" font-family="Noto Sans CJK SC" font-size="3.2" fill="#a05225" text-anchor="start" font-weight="700">第二批</text>
+<text x="45.000" y="116.400" font-family="Noto Sans CJK SC" font-size="3.7" fill="#182c38" text-anchor="start" font-weight="700">Fields2Cover</text>
+<text x="45.000" y="122.900" font-family="Noto Sans CJK SC" font-size="3.3" fill="#182c38" text-anchor="start" font-weight="400">对照 RevG 条带覆盖、凹区和障碍处理。两个比例分别以实际扫幅和边界余量生成轨迹。</text>
+<a xlink:href="https://github.com/Fields2Cover/Fields2Cover">
+<text x="45.000" y="128.900" font-family="Noto Sans CJK SC" font-size="2.8" fill="#126d92" text-anchor="start" font-weight="400">https://github.com/Fields2Cover/Fields2Cover</text>
+</a>
+<rect x="18" y="136.1" width="379" height="23" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="22.000" y="142.100" font-family="Noto Sans CJK SC" font-size="3.2" fill="#a05225" text-anchor="start" font-weight="700">第二批</text>
+<text x="45.000" y="142.100" font-family="Noto Sans CJK SC" font-size="3.7" fill="#182c38" text-anchor="start" font-weight="700">Nav2 Docking</text>
+<text x="45.000" y="148.600" font-family="Noto Sans CJK SC" font-size="3.3" fill="#182c38" text-anchor="start" font-weight="400">借用预对位、末端位姿修正、超时和重试；本机的夹持、换仓、送电许可走独立程序。</text>
+<a xlink:href="https://github.com/ros-navigation/navigation2/tree/main/nav2_docking">
+<text x="45.000" y="154.600" font-family="Noto Sans CJK SC" font-size="2.8" fill="#126d92" text-anchor="start" font-weight="400">https://github.com/ros-navigation/navigation2/tree/main/nav2_docking</text>
+</a>
+<rect x="18" y="161.8" width="379" height="23" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="22.000" y="167.800" font-family="Noto Sans CJK SC" font-size="3.2" fill="#a05225" text-anchor="start" font-weight="700">第二批</text>
+<text x="45.000" y="167.800" font-family="Noto Sans CJK SC" font-size="3.7" fill="#182c38" text-anchor="start" font-weight="700">Virtual RobotX</text>
+<text x="45.000" y="174.300" font-family="Noto Sans CJK SC" font-size="3.3" fill="#182c38" text-anchor="start" font-weight="400">给双推进、风浪扰动和尾向收叶航迹补仿真；使用叶巡自己测得的推力、阻力与水线。</text>
+<a xlink:href="https://github.com/osrf/vrx">
+<text x="45.000" y="180.300" font-family="Noto Sans CJK SC" font-size="2.8" fill="#126d92" text-anchor="start" font-weight="400">https://github.com/osrf/vrx</text>
+</a>
+<rect x="18" y="187.5" width="379" height="23" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="22.000" y="193.500" font-family="Noto Sans CJK SC" font-size="3.2" fill="#a05225" text-anchor="start" font-weight="700">工程参考</text>
+<text x="45.000" y="193.500" font-family="Noto Sans CJK SC" font-size="3.7" fill="#182c38" text-anchor="start" font-weight="700">OpenMower</text>
+<text x="45.000" y="200.000" font-family="Noto Sans CJK SC" font-size="3.3" fill="#182c38" text-anchor="start" font-weight="400">参考低成本室外机器人软硬件拆分、地图和回站方式。公开总入口的文档许可含非商业条件。</text>
+<a xlink:href="https://github.com/ClemensElflein/OpenMower">
+<text x="45.000" y="206.000" font-family="Noto Sans CJK SC" font-size="2.8" fill="#126d92" text-anchor="start" font-weight="400">https://github.com/ClemensElflein/OpenMower</text>
+</a>
+<rect x="18" y="213.2" width="379" height="23" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="22.000" y="219.200" font-family="Noto Sans CJK SC" font-size="3.2" fill="#a05225" text-anchor="start" font-weight="700">工程参考</text>
+<text x="45.000" y="219.200" font-family="Noto Sans CJK SC" font-size="3.7" fill="#182c38" text-anchor="start" font-weight="700">Cross-Domain-Aware</text>
+<text x="45.000" y="225.700" font-family="Noto Sans CJK SC" font-size="3.3" fill="#182c38" text-anchor="start" font-weight="400">参考把坡度与感知不确定度放入水陆切换判断；试制仍以已知坡道及实测信号为准。</text>
+<a xlink:href="https://github.com/qingyunbanjiu/Cross-Domain-Aware-Amphibious-Navigation">
+<text x="45.000" y="231.700" font-family="Noto Sans CJK SC" font-size="2.8" fill="#126d92" text-anchor="start" font-weight="400">https://github.com/qingyunbanjiu/Cross-Domain-Aware-Amphibious-Navigation</text>
+</a>
+<text x="18.000" y="247.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">接入顺序先做岸站标签闭环和四轮速度接口，再以同一测试任务比较覆盖、水面和失效行为。</text>
+<text x="18.000" y="253.200" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">本次交付为选型调研及工程图纸。软件源代码仍来自叶巡，未引入第三方仓库代码。</text>
+</svg>

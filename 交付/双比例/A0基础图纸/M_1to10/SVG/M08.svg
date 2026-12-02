@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect x="0" y="0" width="420" height="297" rx="0" fill="#ffffff" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="277" rx="0" fill="none" stroke="#bfced3" stroke-width="0.28" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="22" rx="0" fill="#182c38" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="24.000" font-family="Noto Sans CJK SC" font-size="7.0" fill="#ffffff" text-anchor="start" font-weight="700">M11 双工位水平换仓与岸站接口</text>
+<text x="402.000" y="23.000" font-family="Noto Sans CJK SC" font-size="5.2" fill="#ffffff" text-anchor="end" font-weight="700">M08</text>
+<text x="17.000" y="40.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#526676" text-anchor="start" font-weight="400">仓体全程同高。沿车辆 +X 抽仓，横移完成工位互换后再送回空仓。</text>
+<line x1="10.000" y1="273.000" x2="410.000" y2="273.000" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#182c38" text-anchor="start" font-weight="700">叶巡  /  RevM 水平换仓基线</text>
+<text x="143.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">1:10 岸站  ·  单位 mm  ·  按标注尺寸</text>
+<text x="402.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#a05225" text-anchor="end" font-weight="700">试制评审 A0  ·  实物试验后定版</text>
+<text x="18.000" y="53.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">双工位俯视  /  端位基准</text>
+<line x1="18.000" y1="55.000" x2="207.000" y2="55.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<polygon points="28.0000,200.2940 113.2600,200.2940 113.2600,67.7060 28.0000,67.7060" fill="#e9eef0" stroke="#526676" stroke-width="0.35" stroke-dasharray="" stroke-linejoin="round"/>
+<polygon points="71.9640,156.9680 110.2440,156.9680 110.2440,111.0320 71.9640,111.0320" fill="#e4f1ed" stroke="#176d63" stroke-width="0.35" stroke-dasharray="" stroke-linejoin="round"/>
+<polygon points="132.8640,156.9680 171.1440,156.9680 171.1440,111.0320 132.8640,111.0320" fill="#e4f1ed" stroke="#176d63" stroke-width="0.35" stroke-dasharray="" stroke-linejoin="round"/>
+<polygon points="132.8640,96.0680 171.1440,96.0680 171.1440,50.1320 132.8640,50.1320" fill="#f5e7d7" stroke="#a05225" stroke-width="0.35" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="111.230" y1="134.000" x2="131.820" y2="134.000" stroke="#176d63" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="131.8200,134.0000 130.0191,133.1301 130.0191,134.8699" fill="#176d63" stroke="#176d63" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="152.004" y1="98.620" x2="152.004" y2="109.060" stroke="#a05225" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="152.0040,109.0600 152.8739,107.2591 151.1341,107.2591" fill="#a05225" stroke="#a05225" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="37.280" y="134.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#526676" text-anchor="start" font-weight="400">车辆</text>
+<text x="134.024" y="144.440" font-family="Noto Sans CJK SC" font-size="3.25" fill="#176d63" text-anchor="start" font-weight="700">满仓 A</text>
+<text x="134.024" y="85.280" font-family="Noto Sans CJK SC" font-size="3.25" fill="#a05225" text-anchor="start" font-weight="700">空仓 B</text>
+<line x1="71.964" y1="214.700" x2="71.964" y2="158.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="132.864" y1="214.700" x2="132.864" y2="158.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="132.864" y1="216.000" x2="71.964" y2="216.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="71.9640,216.0000 73.7649,216.8699 73.7649,215.1301" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="71.964" y1="216.000" x2="132.864" y2="216.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="132.8640,216.0000 131.0631,215.1301 131.0631,216.8699" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="102.414" y="214.700" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="middle" font-weight="400">105</text>
+<line x1="180.000" y1="134.000" x2="180.000" y2="73.100" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="180.0000,73.1000 179.1301,74.9009 180.8699,74.9009" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="180.000" y1="73.100" x2="180.000" y2="134.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="180.0000,134.0000 180.8699,132.1991 179.1301,132.1991" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="182.000" y="104.550" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="start" font-weight="400">105</text>
+<text x="18.000" y="231.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">托辊工作面 Z30.4，仓口名义宽 79.2。</text>
+<text x="18.000" y="237.400" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">站口名义最窄宽 306。气囊收拢后对称单边余量 26.3。</text>
+<text x="18.000" y="243.800" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">导向条、托辊、驱动和抱爪采用分体支撑，以便独立调整和更换。</text>
+<text x="221.000" y="53.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">作业顺序与反馈</text>
+<line x1="221.000" y1="55.000" x2="398.000" y2="55.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<text x="223.000" y="67.000" font-family="Noto Sans CJK SC" font-size="3.5" fill="#176d63" text-anchor="start" font-weight="700">01</text>
+<text x="236.000" y="67.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#182c38" text-anchor="start" font-weight="400">定位标签和机械导向完成对位。驻车、挡护与占区有效。</text>
+<text x="223.000" y="80.000" font-family="Noto Sans CJK SC" font-size="3.5" fill="#176d63" text-anchor="start" font-weight="700">02</text>
+<text x="236.000" y="80.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#182c38" text-anchor="start" font-weight="400">抱爪扣牵引销，确认支承与夹持，车锁方可退出。</text>
+<text x="223.000" y="93.000" font-family="Noto Sans CJK SC" font-size="3.5" fill="#176d63" text-anchor="start" font-weight="700">03</text>
+<text x="236.000" y="93.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#182c38" text-anchor="start" font-weight="400">满仓水平抽出，确认长轴端位，两仓才可横移一个工位。</text>
+<text x="223.000" y="106.000" font-family="Noto Sans CJK SC" font-size="3.5" fill="#176d63" text-anchor="start" font-weight="700">04</text>
+<text x="236.000" y="106.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#182c38" text-anchor="start" font-weight="400">横移端位确认后送回空仓，锁车仓后站端抱爪释放。</text>
+<text x="223.000" y="119.000" font-family="Noto Sans CJK SC" font-size="3.5" fill="#176d63" text-anchor="start" font-weight="700">05</text>
+<text x="236.000" y="119.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#182c38" text-anchor="start" font-weight="400">双轴停止。若需充电，由充电页许可流程接管。</text>
+<rect x="223" y="137" width="175" height="46" rx="1.3" fill="#e0f0f7" stroke="#126d92" stroke-width="0.28" stroke-dasharray=""/>
+<text x="226.300" y="143.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#126d92" text-anchor="start" font-weight="700">原工程复核  /  水平换仓</text>
+<text x="226.300" y="148.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">复跑最新 1:1 原动画 270 帧，仓口同高、姿态保持水平。</text>
+<text x="226.300" y="152.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">仓口矩形名义最小余量 25.8；由原矩形比例推得。</text>
+<text x="226.300" y="157.300" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">磨损、偏载、失电保持、视线、真实限位与人员防护待试验。</text>
+<rect x="223" y="194" width="175" height="56" rx="1.3" fill="#f5e7d7" stroke="#a05225" stroke-width="0.28" stroke-dasharray=""/>
+<text x="226.300" y="200.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#a05225" text-anchor="start" font-weight="700">两种比例的采购区别</text>
+<text x="226.300" y="205.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">模型可用两个小型丝杠/同步带模块，保留双端限位。</text>
+<text x="226.300" y="209.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">抱爪和导向块独立拆修；光幕与维护门联锁独立于导航。</text>
+<text x="226.300" y="214.300" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">限位与反馈失效时阻断危险动作，保留机械端锁和手动复位。</text>
+<text x="226.300" y="218.900" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">整站断能后，由后侧服务口提供满仓交接和空仓补充。</text>
+</svg>

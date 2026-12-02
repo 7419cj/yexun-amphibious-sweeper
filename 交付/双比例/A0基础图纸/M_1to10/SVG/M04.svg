@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect x="0" y="0" width="420" height="297" rx="0" fill="#ffffff" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="277" rx="0" fill="none" stroke="#bfced3" stroke-width="0.28" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="22" rx="0" fill="#182c38" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="24.000" font-family="Noto Sans CJK SC" font-size="7.0" fill="#ffffff" text-anchor="start" font-weight="700">M08 / M12 供配电、信号与走线</text>
+<text x="402.000" y="23.000" font-family="Noto Sans CJK SC" font-size="5.2" fill="#ffffff" text-anchor="end" font-weight="700">M04</text>
+<text x="17.000" y="40.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#526676" text-anchor="start" font-weight="400">线束按电源、信号、气管分开。端口编号在两种比例上保持一致。</text>
+<line x1="10.000" y1="273.000" x2="410.000" y2="273.000" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#182c38" text-anchor="start" font-weight="700">叶巡  /  RevM 水平换仓基线</text>
+<text x="143.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">1:10 电气  ·  单位 mm  ·  按标注尺寸</text>
+<text x="402.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#a05225" text-anchor="end" font-weight="700">试制评审 A0  ·  实物试验后定版</text>
+<text x="18.000" y="51.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">电气单线图  /  连接定义按本表</text>
+<line x1="18.000" y1="53.000" x2="399.000" y2="53.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="19" y="60" width="51" height="23" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="22.300" y="66.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">电池 A01</text>
+<text x="22.300" y="71.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">受保护 2S 候选</text>
+<text x="22.300" y="75.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">电池管理＋检修断开</text>
+<line x1="70.000" y1="71.500" x2="78.000" y2="71.500" stroke="#9b302c" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="78.0000,71.5000 76.1991,70.6301 76.1991,72.3699" fill="#9b302c" stroke="#9b302c" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<rect x="79" y="60" width="57" height="23" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="82.300" y="66.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">总保护与开断</text>
+<text x="82.300" y="71.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">熔断、断开开关</text>
+<text x="82.300" y="75.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">端口电压和回读</text>
+<line x1="136.000" y1="71.500" x2="144.000" y2="71.500" stroke="#9b302c" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="144.0000,71.5000 142.1991,70.6301 142.1991,72.3699" fill="#9b302c" stroke="#9b302c" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<rect x="145" y="60" width="57" height="23" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="148.300" y="66.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">PDU / 母线</text>
+<text x="148.300" y="71.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">牵引、清扫、推进</text>
+<text x="148.300" y="75.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">逐支路保护</text>
+<line x1="202.000" y1="71.500" x2="210.000" y2="71.500" stroke="#9b302c" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="210.0000,71.5000 208.1991,70.6301 208.1991,72.3699" fill="#9b302c" stroke="#9b302c" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<rect x="211" y="60" width="57" height="23" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="214.300" y="66.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">逻辑供电</text>
+<text x="214.300" y="71.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">低压 DC/DC＋MCU</text>
+<text x="214.300" y="75.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">安全控制器单独供电</text>
+<line x1="268.000" y1="71.500" x2="276.000" y2="71.500" stroke="#126d92" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="276.0000,71.5000 274.1991,70.6301 274.1991,72.3699" fill="#126d92" stroke="#126d92" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<rect x="277" y="60" width="58" height="23" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="280.300" y="66.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">安全输入</text>
+<text x="280.300" y="71.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">急停 / 进水 / 盖锁</text>
+<text x="280.300" y="75.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">看门狗 / 驱动使能</text>
+<rect x="345" y="60" width="53" height="23" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="348.300" y="66.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">充电回路</text>
+<text x="348.300" y="71.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">隔离发射 → 接收</text>
+<text x="348.300" y="75.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">独立熔断入电池</text>
+<polyline points="371.5000,83.0000 371.5000,91.0000 44.5000,91.0000 44.5000,83.0000" fill="none" stroke="#126d92" stroke-width="0.5" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="19.000" y="101.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">牵引、刷/带/风机、双推进和气泵分别支路熔断。功率线与信号线交叉处采用正交布置。</text>
+<text x="19.000" y="106.400" font-family="Noto Sans CJK SC" font-size="3.15" fill="#526676" text-anchor="start" font-weight="400">独立安全回路直接撤销危险动作，软件仅发许可请求。电气针脚、熔断、线径与端接按实购件复核。</text>
+<text x="18.000" y="122.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">俯视线槽与穿舱端口</text>
+<line x1="18.000" y1="124.000" x2="202.000" y2="124.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<polygon points="88.7830,245.9580 110.0147,245.9580 132.1431,244.9780 143.2514,242.4937 150.9493,239.5292 151.0179,239.4949 157.9122,233.5659 157.9514,233.5022 157.9514,146.4978 157.9122,146.4341 151.0179,140.5051 150.9493,140.4708 143.2514,137.5063 132.1431,135.0220 110.0147,134.0420 88.7830,134.0420 75.0581,134.0469 75.0042,134.0616 64.4888,139.0939 64.4594,139.1233 56.0804,152.4660 49.9064,163.8291 49.9064,216.1709 56.0804,227.5340 64.4594,240.8767 64.4888,240.9061 75.0042,245.9384 75.0581,245.9531" fill="#e9eef0" stroke="#526676" stroke-width="0.38" stroke-dasharray="" stroke-linejoin="round"/>
+<polygon points="61.0000,243.4100 155.5700,243.4100 155.5700,227.2400 61.0000,227.2400" fill="#e4f1ed" stroke="#176d63" stroke-width="0.38" stroke-dasharray="" stroke-linejoin="round"/>
+<polygon points="61.0000,152.7600 155.5700,152.7600 155.5700,136.5900 61.0000,136.5900" fill="#e4f1ed" stroke="#176d63" stroke-width="0.38" stroke-dasharray="" stroke-linejoin="round"/>
+<polygon points="87.1709,227.6320 140.6691,227.6320 140.6985,227.6222 140.7181,227.6075 140.7230,227.6026 140.7377,227.5830 149.1510,207.4685 149.1510,172.5315 140.7377,152.4170 140.7230,152.3974 140.7181,152.3925 140.6985,152.3778 140.6691,152.3680 87.1709,152.3680 87.1415,152.3778 87.1219,152.3925 87.1170,152.3974 67.3700,172.3600 67.3700,207.6400 87.1170,227.6026 87.1219,227.6075 87.1415,227.6222" fill="#ffffff" stroke="#182c38" stroke-width="0.38" stroke-dasharray="" stroke-linejoin="round"/>
+<polygon points="99.2200,171.8700 119.3100,171.8700 119.3100,157.6600 99.2200,157.6600" fill="#f5e7d7" stroke="#a05225" stroke-width="0.38" stroke-dasharray="" stroke-linejoin="round"/>
+<polygon points="88.4400,201.0250 112.9400,201.0250 112.9400,178.9750 88.4400,178.9750" fill="#fae9e5" stroke="#9b302c" stroke-width="0.35" stroke-dasharray="" stroke-linejoin="round"/>
+<polyline points="102.8460,179.4160 102.8460,176.7700 102.8460,175.9370 102.8460,175.9370 102.8460,168.8320 102.8460,166.9700" fill="none" stroke="#9b302c" stroke-width="0.74" stroke-dasharray="" stroke-linejoin="round"/>
+<ellipse cx="102.846" cy="179.416" rx="0.9" ry="0.9" fill="#ffffff" stroke="#9b302c" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="102.846" cy="166.97" rx="0.9" ry="0.9" fill="#ffffff" stroke="#9b302c" stroke-width=".36" stroke-dasharray=""/>
+<polyline points="102.8460,166.9700 110.7350,166.7250 120.0450,166.8720 136.2640,166.8720" fill="none" stroke="#9b302c" stroke-width="0.74" stroke-dasharray="" stroke-linejoin="round"/>
+<ellipse cx="102.846" cy="166.97" rx="0.9" ry="0.9" fill="#ffffff" stroke="#9b302c" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="136.264" cy="166.872" rx="0.9" ry="0.9" fill="#ffffff" stroke="#9b302c" stroke-width=".36" stroke-dasharray=""/>
+<polyline points="96.7700,217.1460 121.7600,217.1460 139.8900,217.1460 150.0820,217.1460" fill="none" stroke="#126d92" stroke-width="0.74" stroke-dasharray="" stroke-linejoin="round"/>
+<ellipse cx="96.77" cy="217.14600000000002" rx="0.9" ry="0.9" fill="#ffffff" stroke="#126d92" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="150.082" cy="217.14600000000002" rx="0.9" ry="0.9" fill="#ffffff" stroke="#126d92" stroke-width=".36" stroke-dasharray=""/>
+<polyline points="157.0400,218.9100 155.0800,218.9100 148.2200,218.1260 143.8100,216.2150" fill="none" stroke="#126d92" stroke-width="0.74" stroke-dasharray="" stroke-linejoin="round"/>
+<ellipse cx="157.04000000000002" cy="218.91" rx="0.9" ry="0.9" fill="#ffffff" stroke="#126d92" stroke-width=".36" stroke-dasharray=""/>
+<ellipse cx="143.81" cy="216.215" rx="0.9" ry="0.9" fill="#ffffff" stroke="#126d92" stroke-width=".36" stroke-dasharray=""/>
+<rect x="100.86" y="171.3" width="12.8" height="5.5" rx="1" fill="#ffffff" stroke="#9b302c" stroke-width="0.3" stroke-dasharray=""/>
+<text x="107.260" y="175.300" font-family="Noto Sans CJK SC" font-size="2.7" fill="#9b302c" text-anchor="middle" font-weight="700">J01</text>
+<rect x="125.85000000000001" y="161.5" width="12.8" height="5.5" rx="1" fill="#ffffff" stroke="#9b302c" stroke-width="0.3" stroke-dasharray=""/>
+<text x="132.250" y="165.500" font-family="Noto Sans CJK SC" font-size="2.7" fill="#9b302c" text-anchor="middle" font-weight="700">J02</text>
+<rect x="135.16" y="211.97" width="12.8" height="5.5" rx="1" fill="#ffffff" stroke="#126d92" stroke-width="0.3" stroke-dasharray=""/>
+<text x="141.560" y="215.970" font-family="Noto Sans CJK SC" font-size="2.7" fill="#126d92" text-anchor="middle" font-weight="700">J03</text>
+<rect x="151.08499999999998" y="218.34" width="12.8" height="5.5" rx="1" fill="#ffffff" stroke="#126d92" stroke-width="0.3" stroke-dasharray=""/>
+<text x="157.485" y="222.340" font-family="Noto Sans CJK SC" font-size="2.7" fill="#126d92" text-anchor="middle" font-weight="700">J06</text>
+<text x="20.000" y="251.000" font-family="Noto Sans CJK SC" font-size="2.9" fill="#526676" text-anchor="start" font-weight="400">红 = 电源干线。蓝 = 控制及充电信号。走线详细高程见 CSV。</text>
+<text x="20.000" y="258.000" font-family="Noto Sans CJK SC" font-size="2.9" fill="#526676" text-anchor="start" font-weight="400">湿舱穿线以密封板和滴水弯终止。就近夹持，拆模块前拔除插头。</text>
+<text x="218.000" y="122.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">连接编号与拆换边界</text>
+<line x1="218.000" y1="124.000" x2="399.000" y2="124.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="218" y="128.0" width="181" height="10.6" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="221.000" y="134.000" font-family="Noto Sans CJK SC" font-size="3.35" fill="#176d63" text-anchor="start" font-weight="700">J01</text>
+<text x="239.000" y="134.000" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">电池 ↔ PDU</text>
+<text x="286.000" y="134.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">独立功率与 BMS，防误插并可断开</text>
+<rect x="218" y="142.0" width="181" height="10.6" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="221.000" y="148.000" font-family="Noto Sans CJK SC" font-size="3.35" fill="#176d63" text-anchor="start" font-weight="700">J02</text>
+<text x="239.000" y="148.000" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">PDU ↔ 各负载</text>
+<text x="286.000" y="148.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">四轮、两推进、清扫各有编号与回读</text>
+<rect x="218" y="156.0" width="181" height="10.6" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="221.000" y="162.000" font-family="Noto Sans CJK SC" font-size="3.35" fill="#176d63" text-anchor="start" font-weight="700">J03</text>
+<text x="239.000" y="162.000" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">控制/安全</text>
+<text x="286.000" y="162.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">急停独立回路，小型有锁信号插头</text>
+<rect x="218" y="170.0" width="181" height="10.6" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="221.000" y="176.000" font-family="Noto Sans CJK SC" font-size="3.35" fill="#176d63" text-anchor="start" font-weight="700">J04</text>
+<text x="239.000" y="176.000" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">气囊盒 L / R</text>
+<text x="286.000" y="176.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">泵阀电源、压力与收拢状态</text>
+<rect x="218" y="184.0" width="181" height="10.6" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="221.000" y="190.000" font-family="Noto Sans CJK SC" font-size="3.35" fill="#176d63" text-anchor="start" font-weight="700">J05</text>
+<text x="239.000" y="190.000" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">水密穿舱</text>
+<text x="286.000" y="190.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">湿端防渗，干端可检修与锚固</text>
+<rect x="218" y="198.0" width="181" height="10.6" rx="0" fill="#e9eef0" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="221.000" y="204.000" font-family="Noto Sans CJK SC" font-size="3.35" fill="#176d63" text-anchor="start" font-weight="700">J06</text>
+<text x="239.000" y="204.000" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">充电接收 / BMS</text>
+<text x="286.000" y="204.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">接收盒线束独立，留服务弯</text>
+<rect x="218" y="212.0" width="181" height="10.6" rx="0" fill="#e4f1ed" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="221.000" y="218.000" font-family="Noto Sans CJK SC" font-size="3.35" fill="#176d63" text-anchor="start" font-weight="700">J07</text>
+<text x="239.000" y="218.000" font-family="Noto Sans CJK SC" font-size="3.25" fill="#182c38" text-anchor="start" font-weight="700">岸站夹持与移台</text>
+<text x="286.000" y="218.000" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">限位、抱爪、车锁、维护盖</text>
+<text x="218.000" y="248.000" font-family="Noto Sans CJK SC" font-size="3.05" fill="#526676" text-anchor="start" font-weight="400">模型板可集成多路小驱动，但保留硬件停机和分段插接。</text>
+<text x="218.000" y="253.400" font-family="Noto Sans CJK SC" font-size="3.05" fill="#526676" text-anchor="start" font-weight="400">图示走线用于布置。振动、最小弯曲半径与湿区绝缘待实装。</text>
+</svg>

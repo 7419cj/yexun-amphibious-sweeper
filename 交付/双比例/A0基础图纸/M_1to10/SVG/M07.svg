@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect x="0" y="0" width="420" height="297" rx="0" fill="#ffffff" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="277" rx="0" fill="none" stroke="#bfced3" stroke-width="0.28" stroke-dasharray=""/>
+<rect x="10" y="10" width="400" height="22" rx="0" fill="#182c38" stroke="none" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="24.000" font-family="Noto Sans CJK SC" font-size="7.0" fill="#ffffff" text-anchor="start" font-weight="700">M10 防水感应充电与站端浮动座</text>
+<text x="402.000" y="23.000" font-family="Noto Sans CJK SC" font-size="5.2" fill="#ffffff" text-anchor="end" font-weight="700">M07</text>
+<text x="17.000" y="40.000" font-family="Noto Sans CJK SC" font-size="3.2" fill="#526676" text-anchor="start" font-weight="400">车端接收盒固定，站端发射盒浮动补偿。车辆驻停于岸站干区后才申请送电。</text>
+<line x1="10.000" y1="273.000" x2="410.000" y2="273.000" stroke="#bfced3" stroke-width="0.32" stroke-dasharray=""/>
+<text x="17.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#182c38" text-anchor="start" font-weight="700">叶巡  /  RevM 水平换仓基线</text>
+<text x="143.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">1:10 充电  ·  单位 mm  ·  按标注尺寸</text>
+<text x="402.000" y="282.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#a05225" text-anchor="end" font-weight="700">试制评审 A0  ·  实物试验后定版</text>
+<text x="18.000" y="52.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">耦合横剖 C—C  /  车尾 +X 为耦合轴</text>
+<line x1="18.000" y1="54.000" x2="208.000" y2="54.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="26" y="77" width="49" height="87" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="74" y="91" width="34" height="61" rx="0" fill="#e4f1ed" stroke="#176d63" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="101" y="95" width="7" height="53" rx="0" fill="#e0f0f7" stroke="#126d92" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="124" y="95" width="7" height="53" rx="0" fill="#e0f0f7" stroke="#126d92" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="131" y="91" width="42" height="61" rx="0" fill="#e4f1ed" stroke="#176d63" stroke-width="0.32" stroke-dasharray=""/>
+<rect x="186" y="77" width="16" height="87" rx="0" fill="#e9eef0" stroke="#182c38" stroke-width="0.32" stroke-dasharray=""/>
+<polyline points="174.0000,105.0000 176.0000,101.0000 179.0000,111.0000 183.0000,101.0000 186.0000,105.0000" fill="none" stroke="#126d92" stroke-width="0.7" stroke-dasharray="" stroke-linejoin="round"/>
+<polyline points="174.0000,136.0000 176.0000,132.0000 179.0000,142.0000 183.0000,132.0000 186.0000,136.0000" fill="none" stroke="#126d92" stroke-width="0.7" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="59.000" y1="122.000" x2="202.000" y2="122.000" stroke="#526676" stroke-width="0.25" stroke-dasharray="3,1"/>
+<line x1="159.000" y1="168.000" x2="137.000" y2="168.000" stroke="#126d92" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="137.0000,168.0000 138.8009,168.8699 138.8009,167.1301" fill="#126d92" stroke="#126d92" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="137.000" y1="168.000" x2="159.000" y2="168.000" stroke="#126d92" stroke-width="0.48" stroke-dasharray=""/>
+<polygon points="159.0000,168.0000 157.1991,167.1301 157.1991,168.8699" fill="#126d92" stroke="#126d92" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="108.000" y1="81.700" x2="108.000" y2="95.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="124.000" y1="81.700" x2="124.000" y2="95.000" stroke="#526676" stroke-width="0.2" stroke-dasharray=""/>
+<line x1="124.000" y1="83.000" x2="108.000" y2="83.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="108.0000,83.0000 109.8009,83.8699 109.8009,82.1301" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<line x1="108.000" y1="83.000" x2="124.000" y2="83.000" stroke="#526676" stroke-width="0.23" stroke-dasharray=""/>
+<polygon points="124.0000,83.0000 122.1991,82.1301 122.1991,83.8699" fill="#526676" stroke="#526676" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="116.000" y="81.700" font-family="Noto Sans CJK SC" font-size="3.1" fill="#182c38" text-anchor="middle" font-weight="400">3</text>
+<text x="23.000" y="174.000" font-family="Noto Sans CJK SC" font-size="3.15" fill="#182c38" text-anchor="start" font-weight="400">车架定位面</text>
+<text x="70.000" y="159.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#126d92" text-anchor="start" font-weight="400">接收盒</text>
+<text x="135.000" y="159.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#126d92" text-anchor="start" font-weight="400">发射盒</text>
+<text x="153.000" y="177.000" font-family="Noto Sans CJK SC" font-size="3.05" fill="#176d63" text-anchor="start" font-weight="400">浮动座和止挡</text>
+<text x="18.000" y="200.000" font-family="Noto Sans CJK SC" font-size="3.13" fill="#526676" text-anchor="start" font-weight="400">接收外端面 X98.3；中心 Y-59 / Z75.7。</text>
+<text x="18.000" y="206.300" font-family="Noto Sans CJK SC" font-size="3.13" fill="#526676" text-anchor="start" font-weight="400">轴向 ±0.8、横向 ±2、竖向 ±2、角度 ±4°，均为机械候选止边。</text>
+<text x="18.000" y="212.600" font-family="Noto Sans CJK SC" font-size="3.13" fill="#526676" text-anchor="start" font-weight="400">零偏角轴向距离 2.2–3.8。实购线圈允许间距、偏置及温升必须试验。</text>
+<text x="18.000" y="218.900" font-family="Noto Sans CJK SC" font-size="3.13" fill="#526676" text-anchor="start" font-weight="400">非金属窗压密封；永久封装腔与外部排水槽分离。</text>
+<text x="18.000" y="225.200" font-family="Noto Sans CJK SC" font-size="3.13" fill="#526676" text-anchor="start" font-weight="400">外侧弹性支座、俘获止挡及线束服务弯独立可换。</text>
+<text x="223.000" y="52.000" font-family="Noto Sans CJK SC" font-size="4.35" fill="#176d63" text-anchor="start" font-weight="700">送电请求及失效返回</text>
+<line x1="223.000" y1="54.000" x2="399.000" y2="54.000" stroke="#bfced3" stroke-width="0.3" stroke-dasharray=""/>
+<rect x="224" y="63" width="174" height="16" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="227.300" y="69.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">01  岸站到位</text>
+<text x="227.300" y="74.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">驻车、推进停、车体固定、气囊收拢</text>
+<line x1="306.000" y1="79.000" x2="306.000" y2="83.300" stroke="#126d92" stroke-width="0.35" stroke-dasharray=""/>
+<polygon points="306.0000,83.3000 306.8699,81.4991 305.1301,81.4991" fill="#126d92" stroke="#126d92" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<rect x="224" y="84" width="174" height="16" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="227.300" y="90.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">02  换仓确认</text>
+<text x="227.300" y="95.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">仓已到位锁住、抱爪释放、换仓轴静止</text>
+<line x1="306.000" y1="100.000" x2="306.000" y2="104.300" stroke="#126d92" stroke-width="0.35" stroke-dasharray=""/>
+<polygon points="306.0000,104.3000 306.8699,102.4991 305.1301,102.4991" fill="#126d92" stroke="#126d92" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<rect x="224" y="105" width="174" height="16" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="227.300" y="111.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">03  耦合许可</text>
+<text x="227.300" y="116.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">窗面干燥、位姿有效、异物与温度通过</text>
+<line x1="306.000" y1="121.000" x2="306.000" y2="125.300" stroke="#126d92" stroke-width="0.35" stroke-dasharray=""/>
+<polygon points="306.0000,125.3000 306.8699,123.4991 305.1301,123.4991" fill="#126d92" stroke="#126d92" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<rect x="224" y="126" width="174" height="16" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="227.300" y="132.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">04  隔离送电</text>
+<text x="227.300" y="137.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">BMS 握手与充电保护通过后送电</text>
+<line x1="306.000" y1="142.000" x2="306.000" y2="146.300" stroke="#126d92" stroke-width="0.35" stroke-dasharray=""/>
+<polygon points="306.0000,146.3000 306.8699,144.4991 305.1301,144.4991" fill="#126d92" stroke="#126d92" stroke-width="0.1" stroke-dasharray="" stroke-linejoin="round"/>
+<rect x="224" y="147" width="174" height="16" rx="1.3" fill="#e4f1ed" stroke="#176d63" stroke-width="0.28" stroke-dasharray=""/>
+<text x="227.300" y="153.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#176d63" text-anchor="start" font-weight="700">05  断能离站</text>
+<text x="227.300" y="158.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">许可撤销时停充，确认断能再解锁</text>
+<rect x="224" y="178" width="174" height="52" rx="1.3" fill="#f5e7d7" stroke="#a05225" stroke-width="0.28" stroke-dasharray=""/>
+<text x="227.300" y="184.000" font-family="Noto Sans CJK SC" font-size="3.6" fill="#a05225" text-anchor="start" font-weight="700">验证顺序</text>
+<text x="227.300" y="189.100" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">先试安装止挡、盖窗与线缆格兰，再试干态功率和错位保护。</text>
+<text x="227.300" y="193.700" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">喷淋后检查渗漏与绝缘，确认干燥后再上电。</text>
+<text x="227.300" y="198.300" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">试逐一撤销窗面干燥、BMS、急停、异物、温度和驻车反馈。</text>
+<text x="227.300" y="202.900" font-family="Noto Sans CJK SC" font-size="3.0" fill="#526676" text-anchor="start" font-weight="400">每次确认实际断能和人工恢复条件，然后记录误停或温升。</text>
+<text x="224.000" y="245.000" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">1:10 选有外置低压电源的小尺寸感应模组和匹配充电板。</text>
+<text x="224.000" y="251.200" font-family="Noto Sans CJK SC" font-size="3.1" fill="#526676" text-anchor="start" font-weight="400">充电盒包络与窗口为结构布置，线圈与电池组合须供应件实配。</text>
+</svg>
