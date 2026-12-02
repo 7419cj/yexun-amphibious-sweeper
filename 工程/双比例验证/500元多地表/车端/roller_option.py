@@ -38,6 +38,18 @@ def run():
         b=local.BoundingBox()
         local=local.translate((-b.xmin,-b.ymin,-b.zmin))
         cq.exporters.export(local,str(folder/(name+'.stl')),tolerance=.03,angularTolerance=.12)
+    for group,path in [('干舱',ROOT.parent/'干舱/干舱_托盘与元件包络.step'),
+                       ('传动',ROOT.parent/'传动/传动装车_毫米.step'),
+                       ('感知',ROOT.parent/'感知支架/共用感知桥_含部件包络.step'),
+                       ('S浮条',ROOT.parent/'配载/舷侧可拆闭孔浮条_S.step')]:
+        assembly=cq.Assembly.importStep(str(path))
+        base.update({group+'_'+n:o.toCompound() for n,o in assembly.traverse() if o.obj is not None})
+    sweep=cyl(66,-3,15,15,6,(0,1,0)).cut(cyl(66,-3.1,15,2.15,6.2,(0,1,0)))
+    for name,part in {**base,**kit}.items():
+        if name=='Ø30滚轮':continue
+        a,b=sweep.BoundingBox(),part.BoundingBox()
+        if any(min(getattr(a,k+'max'),getattr(b,k+'max'))<=max(getattr(a,k+'min'),getattr(b,k+'min'))+1.e-6 for k in 'xyz'):continue
+        assert sweep.intersect(part).Volume()<1.e-5,('车轮整周扫掠',name)
     rows=[]; bad=[]
     for key,shape in kit.items():
         for other,obj in {**base,**kit}.items():
@@ -49,7 +61,7 @@ def run():
             if shape.distance(obj)<1e-6:rows.append([key,other,volume])
     assert not bad,bad
     weights={name:round(p.Volume()*(.00127 if i<2 else .0085),3) for i,(name,p) in enumerate(kit.items())}
-    result={'零件质量_g_两打印件取实心PETG_金属套取黄铜':weights,'零位实体体积穿入':bad,'名义接触':rows,
+    result={'零件质量_g_两打印件取实心PETG_金属套取黄铜':weights,'零位实体体积穿入':bad,'名义接触':rows,'整轮360度回转物质外包与车架及新驱动、干舱、感知、泡条正体积交叠':0,
             '自保持轮轴':'X66 Y0 Z15；Ø30滚轮宽6、孔Ø4.3、定距套外径4内径3.2长7.2，左右转动余量各0.6',
             '增配硬件':'1根M3×18或20贯穿轴螺钉、1个M3防松螺母与2片垫圈、1根金属定距套、2个M2×12装架螺钉与螺母垫圈。'}
     (folder/'替换件校核.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')

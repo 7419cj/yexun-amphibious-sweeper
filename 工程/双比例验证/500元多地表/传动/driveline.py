@@ -15,7 +15,7 @@ from build_carrier import fixed_parts, block, cyl
 WHEEL_X, WHEEL_Z=-82.,21.5
 MOTOR_X=-77.
 BELT_Y=44.5
-SMALL,BIG=16/math.pi,20/math.pi
+SMALL=BIG=16/math.pi
 def belt_length(c):
     dr=BIG-SMALL
     return 2*math.sqrt(c*c-dr*dr)+math.pi*(SMALL+BIG)+2*dr*math.asin(dr/c)
@@ -54,11 +54,12 @@ def ground():
     base=union(*feet)
     # Clear shaft entire length and match both bearing seats across all support material.
     base=base.cut(Y(WHEEL_X,7,WHEEL_Z,2.1,36))
-    base=base.cut(Y(WHEEL_X,27.26,WHEEL_Z,4.05,5))
+    base=base.cut(Y(WHEEL_X,36.35,WHEEL_Z,4.05,4.1))
+    base=base.cut(Y(WHEEL_X,27.26,WHEEL_Z,2.4,9.2))
     for y0 in (8.55,23.2):
         base=base.cut(Y(WHEEL_X,y0,WHEEL_Z,5.03,4.11))
     for x in (-77,-52):
-        base=base.cut(Z(x,33.2,21.9,1.7,4))
+        base=base.cut(Z(x,33.2,21.9,1.7,4)).cut(Z(x,33.2,18.8,3.5,3.4))
     slot_cz=MOTOR_Z-4.6
     for x in (-90.9,-63.1):
         a,b=slot_cz-2.75,slot_cz+2.75
@@ -83,7 +84,7 @@ def cradle():
         pieces.append(block(a-3.6,a+3.6,36.6,40.25,z-7.3,z-.8))
     part=union(*pieces)
     for a in (-90.9,-63.1):
-        part=part.cut(Y(a,36.45,z-4.6,1.4,4))
+        part=part.cut(Y(a,36.45,z-4.6,1.4,4)).cut(Y(a,33.2,z-4.6,3.20,3.4))
     # Cable tie loops wrap around a complete saddle section; locating grooves
     # are clear of the motor and leave the supporting floor continuous.
     for y in (13,24.5):
@@ -113,7 +114,7 @@ def tail():
         pieces.append(block(82.8,85,y1,y2,31.2,34))
     q=union(*pieces,ring,*ribs)
     for a in (54,79):
-        for h in (32,40):q=q.cut(Y(a,37.9,h,1.4,3.3))
+        for h in (32,40):q=q.cut(Y(a,37.9,h,1.4,3.3)).cut(Y(a,40.7,h,3.15,3.8))
     for a in (64,78.5):
         # Two slots in each cheek accept a tie that passes below the V and over the pod.
         for y in (44.2,64.6):
@@ -122,8 +123,8 @@ def tail():
 
 def pulley(x,z,R):
     # Free purchase envelope, tooth zone and flanges; requires a smooth rotating shaft.
-    p=union(Y(x,34.5,z,4.5,6.3),Y(x,40.8,z,R+1.2,.55),Y(x,41.35,z,R-.32,6.3),
-            Y(x,47.65,z,R+1.2,.55))
+    p=union(Y(x,34.5,z,4.5,6.3),Y(x,40.8,z,6.55,.55),Y(x,41.35,z,R-.32,6.3),
+            Y(x,47.65,z,6.55,.55))
     return p.cut(Y(x,34.45,z,1.5,14))
 
 def belt():
@@ -148,10 +149,11 @@ def components():
     r={'G01_motor_25mm':block(-83,-71,9,34,MOTOR_Z-5,MOTOR_Z+5),
        'G02_motor_D3_shaft':Y(MOTOR_X,34,MOTOR_Z,1.5,8),
        'G03_16T_pulley':pulley(MOTOR_X,MOTOR_Z,SMALL),
-       'G04_20T_pulley':pulley(WHEEL_X,WHEEL_Z,BIG).mirror('XZ',(0,BELT_Y,0)),'G05_172_2GT_belt':belt(),
+       'G04_16T_pulley':pulley(WHEEL_X,WHEEL_Z,BIG).mirror('XZ',(0,BELT_Y,0)),'G05_172_2GT_belt':belt(),
        'G06_wet_axle':Y(WHEEL_X,4.0,WHEEL_Z,1.5,59),'G07_43x19_wheel':Y(WHEEL_X,55,WHEEL_Z,21.5,19).cut(Y(WHEEL_X,54.9,WHEEL_Z,1.5,19.4)),
        'G08_collar':Y(WHEEL_X,4.0,WHEEL_Z,3.5,4).cut(Y(WHEEL_X,3.9,WHEEL_Z,1.5,4.3)),
-       'G10_outer_collar':Y(WHEEL_X,27.48,WHEEL_Z,3.5,4).cut(Y(WHEEL_X,27.38,WHEEL_Z,1.5,4.3)),
+       'G10_outer_collar':Y(WHEEL_X,36.4,WHEEL_Z,3.5,4).cut(Y(WHEEL_X,36.3,WHEEL_Z,1.5,4.3)),
+       'G11_outer_spacer':Y(WHEEL_X,27.48,WHEEL_Z,2.05,8.92).cut(Y(WHEEL_X,27.42,WHEEL_Z,1.55,9.04)),
        'W02_pod_OD18_trial':X(58,55,37,9,31),
        'W03_prop_disk_D24_trial':X(99,55,37,12,1),
        'W04_prop_shaft_trial':X(89,55,37,1.0,10)}

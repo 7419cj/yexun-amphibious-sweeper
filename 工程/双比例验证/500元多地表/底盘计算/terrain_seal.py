@@ -26,7 +26,7 @@ def compare(input_file=None):
             y=mass*float(entry['重心Y_mm'])/total
             front=total*(66-x)/148
             # Moments about fore-aft axis account for lateral asymmetry.
-            left=(front+total*y/59)/2
+            left=(front+total*y/64.5)/2
             load.append({'工况':'硬地刷头','来源':'低价模块独立合账_'+entry['情景'],'未装头基车_g':round(mass-96.32,3),
                          '叶仓额外载荷_g':leaves,'总质量_g':round(total,3),'左驱动轮静载_gf':left,
                          '右驱动轮静载_gf':front-left,'后随动轮静载_gf':total-front})

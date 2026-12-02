@@ -1,0 +1,21 @@
+{
+  "实体数": 92,
+  "L条X_mm": [
+    -94,
+    59
+  ],
+  "桨中心Z_mm": 29,
+  "变更件": [
+    "L_port",
+    "L_starboard",
+    "P_W01_pod_mount",
+    "P_W02_pod_OD18_trial",
+    "P_W03_prop_disk_D24_trial",
+    "P_W04_prop_shaft_trial",
+    "S_W01_pod_mount",
+    "S_W02_pod_OD18_trial",
+    "S_W03_prop_disk_D24_trial",
+    "S_W04_prop_shaft_trial"
+  ],
+  "变更件与全车正体积干涉": []
+}

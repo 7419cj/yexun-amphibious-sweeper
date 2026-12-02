@@ -1,6 +1,6 @@
 """Run with CadQuery Python and Blender executable on PATH to compare against the A1 model scene."""
 from pathlib import Path
-import sys, json
+import sys, json, hashlib
 
 
 def check(mesh_dir):
@@ -53,7 +53,7 @@ def check(mesh_dir):
                     reason='新件采样点在原闭合件内'
                 result[name].append([obj.name,reason])
         finally:ev.to_mesh_clear()
-    (Path(__file__).resolve().parent/'原A1相交核对.json').write_text(json.dumps({'受检实际网格与曲线':count,'检测输入':Path(bpy.data.filepath).name,'逐件发现':result},ensure_ascii=False,indent=2)+'\n')
+    (Path(__file__).resolve().parent/'原A1相交核对.json').write_text(json.dumps({'受检实际网格与曲线':count,'检测输入':Path(bpy.data.filepath).name,'输入装配SHA256':hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest(),'候选三角网格SHA256':hashlib.sha256((mesh_dir/'候选.json').read_bytes()).hexdigest(),'逐件发现':result},ensure_ascii=False,indent=2)+'\n')
     print({k:len(v) for k,v in result.items()})
 
 

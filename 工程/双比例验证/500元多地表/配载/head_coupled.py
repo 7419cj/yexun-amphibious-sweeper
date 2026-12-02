@@ -173,8 +173,8 @@ def main():
                   '人工可定位达到1至3mm': lip_manual(h,R),
                   '高置电机底Z85最小净空_mm': round(min(-w([x,y,85]) for x,y in motorxy),3),
                   '两桨顶Z49最小浸深_mm':round(min(w([100,y,49]) for y in (-55,55)),3),
-                  '横向复原系数_mm每弧度':round(righting[0,0],3),'纵向复原系数_mm每弧度':round(righting[1,1],3),
-                  '耦合最小复原系数_mm每弧度':round(principal[0],3), '浮唇力矩斜率取负_gmm每弧度':round(hinge_stability,3),
+                  '横向复原系数_mm每弧度':(round(righting[0,0],3) if full_metrics else ''),'纵向复原系数_mm每弧度':(round(righting[1,1],3) if full_metrics else ''),
+                  '耦合最小复原系数_mm每弧度':(round(principal[0],3) if full_metrics else ''), '浮唇力矩斜率取负_gmm每弧度':(round(hinge_stability,3) if full_metrics else ''),
                   '限位承受的有符号力矩_gmm':round(res[3]*70,3)})
         return r
     if '--ledger' in sys.argv:

@@ -1,9 +1,11 @@
 """Integrate the actual land and water CAD with the bolted common vehicle carrier."""
 from hashlib import sha256
 import json
+import argparse
 from itertools import product
 import cadquery as cq
 from build_carrier import fixed_parts,outlines,block,ROOT
+from fastener_fit import hardware
 
 
 def nears(a,b,epsilon=2e-5):
@@ -12,7 +14,7 @@ def nears(a,b,epsilon=2e-5):
                max(getattr(aa,k+'min'),getattr(bb,k+'min'))>=-epsilon for k in 'xyz')
 
 
-def place():
+def place(only=None):
     files={'硬地':ROOT.parent/'陆用/CAD/陆用_硬地总装.step','短草':ROOT.parent/'陆用/CAD/陆用_短草总装.step',
            '水面':ROOT.parent/'水用/前置水面撇叶头_毫米.step'}
     folder=ROOT/'三工况整车STEP';folder.mkdir(exist_ok=True)
@@ -56,8 +58,10 @@ def place():
             v=fs.intersect(vs).Volume()
             if fs.distance(vs)<1e-5:foam_touch.append([fn,vn,round(v,5)])
     if any(t[2]>.0001 for t in foam_touch):raise RuntimeError(('foam',foam_touch))
-    result={}
+    summary_file=ROOT/'三工况装配干涉.json'
+    result=json.loads(summary_file.read_text()) if only and summary_file.exists() else {}
     for title,source in files.items():
+        if only and title!=only:continue
         head=cq.Assembly.importStep(str(source))
         head_parts={name:o.toCompound() for name,o in head.traverse() if o.obj is not None}
         pairs=[]
@@ -91,21 +95,36 @@ def place():
         ass.add(dry,name='electronics_compartment')
         ass.add(sensor,name='range_sensors')
         ass.add(head,name='interchangeable_head')
+        # These screws are removed for the extraction sweep. The nuts and bent-end
+        # retention wire stay on the vehicle; only the straight wire span is modelled.
+        steel=cq.Assembly(name='M3_head_interface')
+        for side in (-1,1):
+            for tag,part in zip(('nut','wire','washer','screw'),hardware(side*45,2.4 if title=='水面' else 4.0)):
+                for cn,cs in {**vehicle,**sensor_parts,**dry_parts,**head_parts}.items():
+                    if nears(part,cs):assert part.intersect(cs).Volume()<1e-4,(title,tag,cn)
+                steel.add(part,name=f'{tag}_{side}',color=cq.Color('#69797d'))
+        ass.add(steel,name='quick_change_fasteners')
         target=folder/(title+'_整车配置.step')
-        ass.export(str(target))
-        reopened=cq.importers.importStep(str(target)).solids().vals()
-        expected=len(all_parts)+len(dry_parts)+len(sensor_parts)+len(drive_parts)+len(scenario_foam)+sum(len(p.Solids()) for p in head_parts.values())
+        staging=target.with_name('.'+target.stem+'.writing.step')
+        ass.export(str(staging))
+        reopened=cq.importers.importStep(str(staging)).solids().vals()
+        expected=8+len(all_parts)+len(dry_parts)+len(sensor_parts)+len(drive_parts)+len(scenario_foam)+sum(len(p.Solids()) for p in head_parts.values())
         assert len(reopened)==expected and all(p.isValid() for p in reopened)
+        staging.replace(target)
         b=ass.toCompound().BoundingBox()
         result[title]={'作业头源文件':source.name,'作业头源SHA256':sha256(source.read_bytes()).hexdigest(),
                        '干舱源SHA256':sha256(dry_file.read_bytes()).hexdigest(),'干舱与载体相接':dry_touches,
                        '传动源SHA256':sha256(drive_file.read_bytes()).hexdigest(),'传动与载体相接':drive_touches,
                        '感知源SHA256':sha256(sensor_file.read_bytes()).hexdigest(),'感知与载体相接':sensor_touches,
                        'S外置浮条SHA256_水用':sha256(foam_file.read_bytes()).hexdigest() if scenario_foam else None,
-                       '水面示例S泡条接触':foam_touch if scenario_foam else [],'作业头实体数':sum(len(t.Solids()) for t in head_parts.values()),'整车装配回读闭合实体':len(reopened),
+                       '水面示例S泡条接触':foam_touch if scenario_foam else [],
+                       '示例S泡条X范围_mm':([round(getattr(foam.toCompound().BoundingBox(),k),3) for k in ('xmin','xmax')] if scenario_foam else None),'作业头实体数':sum(len(t.Solids()) for t in head_parts.values()),'整车装配回读闭合实体':len(reopened),
                        '整车外廓XY_Zmm':[[round(getattr(b,k+f),3) for k in 'xyz'] for f in ('min','max')],
                        '名义实接触或重合件及其相交体积_mm3':pairs,
                        '头轴向抽出位置_mm':[0,-2,-8,-20],'核查到的穿入对':0,'两托肩0至3.8mm初始拆装连续扫掠实体交叠':0}
-    (ROOT/'三工况装配干涉.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    summary_file.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(result)
-if __name__=='__main__':place()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--only',choices=('硬地','短草','水面'))
+    place(parser.parse_args().only)

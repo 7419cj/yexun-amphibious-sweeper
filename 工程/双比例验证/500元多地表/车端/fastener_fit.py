@@ -10,6 +10,16 @@ def touching(s,other):
     return s.intersect(other).Volume()
 
 
+def hardware(y,thickness):
+    nut=yz_hex(-116,y,48,5.5,2.4).cut(cyl(-116.1,y,48,1.5,2.7,(1,0,0)))
+    pin=cyl(-114.66,y-6.5,51.38,.4,13,(0,1,0))
+    x=-120-thickness-.5
+    washer=cyl(x,y,48,3.,.5,(1,0,0)).cut(cyl(x-.1,y,48,1.6,.7,(1,0,0)))
+    bolt=cyl(x,y,48,1.5,12,(1,0,0)).fuse(cyl(x-3,y,48,2.75,3,(1,0,0)))
+    bolt=bolt.cut(yz_hex(x-3.01,y,48,2.5,1.61))
+    return nut,pin,washer,bolt
+
+
 def main():
     bridge=make_bridge()
     geometries={'硬地':(ROOT.parent/'陆用/CAD/陆用_硬地总装.step',4),
@@ -20,11 +30,8 @@ def main():
         head=cq.importers.importStep(str(filename)).val()
         rows=[]
         for y in (-45,45):
-            nut=yz_hex(-116,y,48,5.5,2.4).cut(cyl(-116.1,y,48,1.5,2.7,(1,0,0)))
-            pin=cyl(-114.66,y-6.5,51.38,.4,13,(0,1,0))
+            nut,pin,washer,bolt=hardware(y,thickness)
             washer_at=-120-thickness-.5
-            washer=cyl(washer_at,y,48,3.0,.5,(1,0,0)).cut(cyl(washer_at-.1,y,48,1.6,.7,(1,0,0)))
-            bolt=cyl(washer_at,y,48,1.5,12,(1,0,0)).fuse(cyl(washer_at-3,y,48,2.75,3,(1,0,0)))
             # Centred tool path through the 2.5-mm socket; after insertion the long
             # key shank stays straight up to the first tool bend.
             tool=cyl(washer_at-3-16,y,48,1.46,16,(1,0,0))

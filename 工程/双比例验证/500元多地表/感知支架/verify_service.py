@@ -2,7 +2,6 @@
 import json
 import cadquery as cq
 from sensor_bridge import ROOT,build
-from verify_sight import hits
 bridge,_=build()
 results={}
 def check(path,prefixes,height,final,starts):
@@ -13,16 +12,21 @@ def check(path,prefixes,height,final,starts):
     # The head clamp is the only stationary component in the land module.
     if height:
         fixed={k:v.translate((0,0,0 if k.startswith('L01_') else height)) for k,v in fixed.items()}
-    vehicle={}
-    for fpath in [ROOT.parent/'车端/车架与行走浮舱_占位总装.step',ROOT.parent/'干舱/干舱_托盘与元件包络.step']:
-        frame=cq.Assembly.importStep(str(fpath))
-        vehicle.update({k:o.toCompound() for k,o in frame.traverse() if o.obj is not None})
+    scenario='水面' if 'Basket' in prefixes else ('短草' if '短草' in path.stem else '硬地')
+    frame=cq.Assembly.importStep(str(ROOT.parent/'车端/三工况整车STEP'/(scenario+'_整车配置.step')))
+    vehicle={k:o.toCompound() for k,o in frame.traverse()
+             if o.obj is not None and k not in comps and not k.startswith('S0')}
     targets={**bridge,**fixed,**vehicle}
+    bounds={k:v.BoundingBox() for k,v in targets.items()}
     blocked={}
     def collision(dx,dz):
         if (dx,dz) not in blocked:
             q=basket.moved(cq.Location(cq.Vector(dx,0,dz+height)))
-            blocked[(dx,dz)]=[k for k,v in targets.items() if hits(q,v)>1e-4]
+            b=q.BoundingBox()
+            def near(c):
+                return all(min(getattr(b,t+'max'),getattr(c,t+'max')) -
+                           max(getattr(b,t+'min'),getattr(c,t+'min'))>.001 for t in 'xyz')
+            blocked[(dx,dz)]=[k for k,v in targets.items() if near(bounds[k]) and q.intersect(v).Volume()>1e-4]
         return blocked[(dx,dz)]
     trials=[]
     for transition in starts:

@@ -8,7 +8,7 @@ import numpy as np
 
 DIR=Path(__file__).resolve().parent
 DATA=DIR.parent/'陆用/实体与质量预算.json'
-CONTACT=np.array([[-82.,59.],[-82.,-59.],[66.,0.]])
+CONTACT=np.array([[-82.,64.5],[-82.,-64.5],[66.,0.]])
 LEAF=np.array([-156.,0,20.])
 BASE_CG=np.array([-1.8124,0.,67.1658])
 def main():

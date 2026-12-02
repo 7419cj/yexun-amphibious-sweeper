@@ -1,4 +1,4 @@
-"""350/500-class 1:10 dry assembly interface, millimetres. All coordinates in vehicle datum."""
+"""500-yuan 1:10 wet/dry vehicle interface, millimetres. All coordinates in vehicle datum."""
 from itertools import product
 import csv
 import json
@@ -28,11 +28,6 @@ def xy_hex(x,y,z,across,depth):
 def yz_hex(x,y,z,across,depth):
     diameter=2*across/(3**.5)
     return cq.Workplane('YZ',origin=(x,y,z)).polygon(6,diameter).extrude(depth).val()
-
-
-def slotted_plate(plate, x, y, length, diameter):
-    slot=cq.Workplane('XY',origin=(x,y,24)).slot2D(length,diameter).extrude(10).val()
-    return plate.cut(slot)
 
 
 def make_bridge():
@@ -140,16 +135,16 @@ def outlines():
             lo,hi=sorted((side*y0,side*y1))
             return block(x0,x1,lo,hi,z0,z1)
         suff='左' if side>0 else '右'
-        out['普通轮_'+suff]=cyl(-82,side*59-9,21.5,21.5,18,(0,1,0))
+        out['普通轮_'+suff]=cyl(-82,side*64.5-9.5,21.5,21.5,19,(0,1,0))
         out['浮舱长方包络_'+suff]=rect(-100,93,76,109,21.2,80.7)
-        out['高位N20候选机身_'+suff]=rect(-83,-71,14,44,85,95)
+        out['高位N20候选机身_'+suff]=rect(-83,-71,9,34,86.321,96.321)
         out['湿轴_'+suff]=cyl(-82,side*50-7,21.5,1.5,13,(0,1,0))
-        out['上皮带轮_'+suff]=cyl(-77,side*44.5-1.5,90,5.5,3,(0,1,0))
+        out['上皮带轮_'+suff]=cyl(-77,side*44.5-1.5,91.321,5.5,3,(0,1,0))
         out['下皮带轮_'+suff]=cyl(-82,side*44.5-1.5,21.5,6.5,3,(0,1,0))
         # Provision for two straight strands; pulley diameters need measured parts.
         for a in (-1,1):
             xlow,xhigh=-82+a*6,-77+a*6
-            outline=[(xlow-.55,21.5),(xlow+.55,21.5),(xhigh+.55,90),(xhigh-.55,90)]
+            outline=[(xlow-.55,21.5),(xlow+.55,21.5),(xhigh+.55,91.321),(xhigh-.55,91.321)]
             out[f'皮带直段{a}_'+suff]=cq.Workplane('XZ',origin=(0,side*44.5+1,0)).polyline(outline).close().extrude(2).val()
         out['尾部桨盘_'+suff]=cyl(99.5,side*55,37,12,1,(1,0,0))
     out['后滚珠_尺寸参考Pololu952']=cq.Solid.makeSphere(6.35,cq.Vector(66,0,6.35),cq.Vector(0,0,1),-90,90)

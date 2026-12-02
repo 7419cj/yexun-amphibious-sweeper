@@ -15,7 +15,7 @@ def foam(x0,x1,b,z0,z1):
             (block((x0,-109-b,z0),(x1,-109,z1)),1.)]
 def evaluate(scenario,attachments,parts):
     frame=meshes(P/'车端/车架与快换桥_安装.step')
-    frame_g=[35.403,50.582,15.754,15.754,1.216]
+    frame_g=[35.403,50.807,15.754,15.754,1.216]
     assert len(frame)==len(frame_g)
     chassis=[]
     # Use each printed item's actual center and bound heights. Below the waterline all resin
@@ -59,7 +59,7 @@ def evaluate(scenario,attachments,parts):
     print('trial done',len(results),flush=True)
 
 def qualify(scenario,attachments,rows,chassis,dryvol):
-    choices={'无浮条':None,'S':(-62,70,15,48,78),'L':(-72,81,40,32,77)}
+    choices={'无浮条':None,'S':(-142,48,15,48,78),'L':(-84,69,40,32,77)}
     stats=[]
     for name,x in choices.items():
         if x is None:continue
@@ -67,7 +67,11 @@ def qualify(scenario,attachments,rows,chassis,dryvol):
         parts=[prism((x0,109 if y>0 else -109-b,z0),(x1,109+b if y>0 else -109,z1)) for y in (-1,1)]
         asm=cq.Assembly(name='strap_float_'+name)
         for side,sh in zip(('starboard','port'),parts):asm.add(sh,name=side)
-        path=DIR/('舷侧可拆闭孔浮条_'+name+'.step');asm.export(str(path))
+        path=DIR/('舷侧可拆闭孔浮条_'+name+'.step')
+        def ends(sh):
+            box=sh.BoundingBox();return tuple(round(v,3) for v in (box.xmin,box.xmax,box.ymin,box.ymax,box.zmin,box.zmax))
+        if not path.exists() or sorted(ends(s) for s in meshes(path))!=sorted(ends(s) for s in parts):
+            asm.export(str(path))
         r=meshes(path); vol=sum(s.Volume() for s in r)/1000
         assert len(r)==2 and abs(vol-2*(x1-x0)*b*(z1-z0)/1000)<.001
         stats.append({'尺寸级':name,'单件长宽高_mm':f'{x1-x0} × {b} × {z1-z0}','两件体积_mL':round(vol,2),
@@ -85,12 +89,63 @@ def qualify(scenario,attachments,rows,chassis,dryvol):
             attach=attach+foam(*spec)
         attachments[key]=attach
         return scenario(leaf,case,m,0,1.,-146.,False,tuple(mom/m),key,False)
+    if '--geometry' in sys.argv:return
+    if '--mark' in sys.argv:
+        out=[]
+        q=next(r for r in rows if r['情景']=='初装' and r['模式']=='裸基车' and r['装饰外罩']=='False')
+        cg=np.array([float(q['重心'+k+'_mm']) for k in 'XYZ']);m=float(q['质量_g'])
+        choices['L初装位']=(-94,59,40,32,77)
+        # Lower both motor envelopes, the V cradles and attached ties. Side mount screws stay in the chassis.
+        cg[2]-=(36+19.2946+1.2)*8/m
+        for leaf in (0,10,20):
+            for bound in ('双舱','计密闭干舱与底架'):
+                for case in ('完好','前格破损','中格破损','后格破损'):
+                    rr=dict(one('L初装位',bound,m,*cg,leaf,case))
+                    cc=math.cos(math.radians(rr['横倾_deg']))*math.cos(math.radians(rr['纵倾正为尾沉_deg']))
+                    rr['Z29实际选档桨顶浸深_mm']=round(rr['两桨顶Z49最小浸深_mm']+8*cc,3)
+                    out.append({'L安装前端X_mm':-94,'L安装后端X_mm':59,'浮力口径':bound,**rr})
+        save_table(DIR/'L初装位含低桨实际重心及破舱.csv',out)
+        return
+    if '--Lmid' in sys.argv:
+        out=[]
+        q=next(r for r in rows if r['情景']=='初装' and r['模式']=='裸基车' and r['装饰外罩']=='False')
+        for dx in (-2,-4,-6,-8,-10,2,4):
+            n='Lmid'+str(dx);choices[n]=(-84+dx,69+dx,40,32,77)
+            for leaf in (0,10,20):
+                for bound in ('双舱','计密闭干舱与底架'):
+                    rr=one(n,bound,float(q['质量_g']),*(float(q['重心'+k+'_mm']) for k in 'XYZ'),leaf,'完好')
+                    out.append({'浮条前移负_mm':dx,'口径':bound,**rr})
+        save_table(DIR/'L初装量水标记筛选.csv',out);return
+    if '--assembly' in sys.argv:
+        results=[]
+        for tier in ('轻','初装','重'):
+            q=next(r for r in rows if r['情景']==tier and r['模式']=='裸基车' and r['装饰外罩']=='False')
+            for nm in ('S','L'):
+                for leaf in (0,10,20):
+                    for bound in ('双舱','计密闭干舱与底架'):
+                        rr=one(nm,bound,float(q['质量_g']),*(float(q['重心'+k+'_mm']) for k in 'XYZ'),leaf,'完好')
+                        results.append({'档':tier,'浮条':nm,'口径':bound,**rr})
+        save_table(DIR/'两档实装工况快速回读.csv',results)
+        return
+    if '--length' in sys.argv:
+        out=[]
+        q=next(r for r in rows if r['情景']=='初装' and r['模式']=='裸基车' and r['装饰外罩']=='False')
+        cg=[float(q['重心'+k+'_mm']) for k in 'XYZ'];m=float(q['质量_g'])
+        for x0 in (-96,-106,-116,-126,-136,-142,-148):
+            for x1 in (48,58):
+                n=f'S{x0}_{x1}';choices[n]=(x0,x1,15,48,78)
+                for wet in (0,10,20):
+                    for bound in ('双舱','计密闭干舱与底架'):
+                        rr=one(n,bound,m,*cg,wet,'完好')
+                        out.append({'前缘X':x0,'后缘X':x1,'浮力口径':bound,**rr})
+        save_table(DIR/'S长度与两端位置筛选.csv',out)
+        return
     if '--shift' in sys.argv:
         out=[]
         for name,tier in [('S','初装'),('L','重')]:
             orig={'S':(-50,82,15,48,78),'L':(-60,93,40,32,77)}[name];q=next(r for r in rows if r['情景']==tier and r['模式']=='裸基车' and r['装饰外罩']=='False')
             cg=[float(q['重心'+k+'_mm']) for k in 'XYZ'];m=float(q['质量_g'])
-            for drift in (0,-4,-8,-12,-16,-20):
+            for drift in (-12,-16,-20,-24,-28,-32,-36,-40,-44):
                 x0,x1,w,a,b=orig;n=f'{name}{drift}';choices[n]=(x0+drift,x1+drift,w,a,b)
                 for wet in (0,10,20):
                     for bound in ('双舱','计密闭干舱与底架'):
@@ -98,7 +153,7 @@ def qualify(scenario,attachments,rows,chassis,dryvol):
                         out.append({'浮条':name,'位置平移_mm':drift,'浮力口径':bound,**rr})
         save_table(DIR/'前后配平位置筛选.csv',out)
         return
-    for tier in ('轻','初装','重'):
+    for tier in (() if '--gates' in sys.argv else ('轻','初装','重')):
         for cover in (False,True):
             q=next(r for r in rows if r['情景']==tier and r['模式']=='裸基车' and r['装饰外罩']==str(cover))
             qm=float(q['质量_g']); c=[float(q['重心'+k+'_mm']) for k in 'XYZ']
@@ -107,12 +162,15 @@ def qualify(scenario,attachments,rows,chassis,dryvol):
                     for leaf in (0,10,20):
                         for case in ('完好','前格破损','中格破损','后格破损'):
                             rr=dict(one(name,boundary,qm,*c,leaf,case))
+                            if name=='无浮条':
+                                expected=next(float(r['质量_g']) for r in rows if r['情景']==tier and r['模式']=='水面' and r['装饰外罩']==str(cover))+leaf
+                                assert abs(rr['总质量_g']-expected)<.035,(rr['总质量_g'],expected)
                             if rr['浮唇状态']!='平衡未解':
                                 # A lowered prop apex at Z41, h-world difference includes cos(roll)*cos(trim).
                                 cc=math.cos(math.radians(rr['横倾_deg']))*math.cos(math.radians(rr['纵倾正为尾沉_deg']))
                                 rr['降档Z29两桨尖最小浸深_mm']=round(rr['两桨顶Z49最小浸深_mm']+8*cc,3)
                             full.append({'质量情景':tier,'外罩':str(cover),'浮条配置':name,'浮力口径':boundary,**rr})
-    save_table(DIR/'实称总账与舷侧浮条_运行矩阵.csv',full)
+    if full:save_table(DIR/'实称总账与舷侧浮条_运行矩阵.csv',full)
     print('final matrix done',len(full),flush=True)
     # For a gross allowable limit, hold the intact budget's bare CG and apply additional
     # trim ballast at that CG; single breached chamber is recovery only. Use 10g wet load.
@@ -124,11 +182,12 @@ def qualify(scenario,attachments,rows,chassis,dryvol):
         spec=choices[name];x0,x1,b,z0,z1=spec;grams=2*(x1-x0)*b*(z1-z0)*.00003+5
         water_r=next(r for r in rows if r['情景']==tier and r['模式']=='水面' and r['装饰外罩']=='False')
         head=float(water_r['质量_g'])-float(q['质量_g'])
-        def margins(gross):
+        def margins(gross,active=None):
             remaining=gross-10-head-grams
             values=[]
             for bound in ('双舱','计密闭干舱与底架'):
                 for case in ('完好','前格破损','中格破损','后格破损'):
+                    if active and (bound,case)!=active:continue
                     rr=one(name,bound,remaining,*cg,10,case)
                     values.append((rr.get('最低浮舱顶角干舷_mm',-999.)-(10 if case=='完好' else 5),bound,case))
             return min(values)
@@ -137,11 +196,20 @@ def qualify(scenario,attachments,rows,chassis,dryvol):
         assert margins(low)[0]>=0,('门槛搜索起点已经越界',name,low)
         while margins(high)[0]>=0 and high<1500:high+=50
         assert margins(high)[0]<0,('无法夹住上限',name)
+        active=margins(high)[1:]
+        initial_low=low
         while high-low>1.:
             mid=(low+high)/2
-            if margins(mid)[0]>=0:low=mid
+            if margins(mid,active)[0]>=0:low=mid
             else:high=mid
+        if margins(low)[0]<0:
+            high,low=low,initial_low
+            while high-low>1.:
+                mid=(high+low)/2
+                if margins(mid)[0]>=0:low=mid
+                else:high=mid
         v,bound,case=margins(low)
+        assert v>=0 and margins(high)[0]<0
         lines.append({'浮条配置':name,'给定裸车重心_mm':str(cg),'10g前篮已计入':True,'通过的最高搜索下界_g':round(low,2),
                       '首次越界相邻上界_g':round(high,2),'按5g向下取整的静水试验上限_g':math.floor(low/5)*5,
                       '控制部位':case,'控制浮力口径':bound,'边界':'完好顶角>=10mm、破任一格>=5mm；还需复核入口、桨尖与实测漏水。'})
