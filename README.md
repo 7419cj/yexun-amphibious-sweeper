@@ -26,6 +26,10 @@ A1 整机和原型模型机共用一份工程包，含两个比例的图纸与�
 
 [看两页 A3 展板](工程/RevM/外观展板迭代/课程产品展板/Yexun_Product_A3.pdf) · [下载 Blender 整机与换仓站](工程/RevM/外观展板迭代/课程产品展板/Yexun_Recovery_Blender.zip) · [打开 RevM 源文件与复核记录](工程/RevM/外观展板迭代/课程产品展板/README.md)
 
+[30 mm 低速越坎试验总装、回放与台架控制](工程/RevM/越坎/README.md)
+
+[1:10 低成本模型：打印件、接线与制作手册](工程/RevM/十分之一模型/README.md)
+
 ## 当前设计 · RevM
 
 | 产品与创新 | 三种清扫工况 |
